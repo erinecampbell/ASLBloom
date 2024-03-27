@@ -1,37 +1,44 @@
-library(dplyr)
+library(tidyverse)
 library(here)
 library(lme4)
 library(stats)
+library(readxl)
+library(ggpubr)
 
-AoACategories <- read.csv("ASLCDI_AoA_categories.csv")
-
-# convert aoa_category columns to character vectors so that we can group by category
-AoACategories$BGLM_aoa_category <- as.character(AoACategories$BGLM_aoa_category)
-AoACategories$Empirical_aoa_category <- as.character(AoACategories$Empirical_aoa_category)
-
+AoACategories <- read_excel("ASLCDI_AoA_categories.xlsx") %>%
+  # convert aoa_category columns to factors so that we can group by category
+  mutate(BGLM_aoa_category = as.factor(BGLM_aoa_category),
+         BGLM_aoa_category_evenbins = as.factor(BGLM_aoa_category_evenbins),
+         Empirical_aoa_category = as.factor(Empirical_aoa_category),
+         Empirical_aoa_category_evenbins = as.factor(Empiral_aoa_category_evenbins)) %>%
 # remove NA values of Age.Of.Acquisition
-
-AoACategories <- AoACategories %>% na.omit(AoACategories$Age.Of.Acquisition)
+na.omit(Age.Of.Acquisition)%>%
+  rename("Sign" = `Entry ID`)
 
 # create new dfs that include one randomly selected sign from each aoa category
 
 BGLM_random_signs <- AoACategories %>%
   group_by(BGLM_aoa_category) %>%
   sample_n(1) %>%
-  ungroup()
+  ungroup()%>%
+  mutate(in_BGLM = "yes")
+BGLM_evenbins_random_signs <- AoACategories %>%
+  group_by(BGLM_aoa_category_evenbins) %>%
+  sample_n(1) %>%
+  ungroup()%>%
+  mutate(in_BGLM_evenbins = "yes")
 
 Empirical_random_signs <- AoACategories %>%
   group_by(Empirical_aoa_category) %>%
   sample_n(1) %>%
-  ungroup()
+  ungroup() %>%
+  mutate(in_Empirical = "yes")
+Empirical_evenbins_random_signs <- AoACategories %>%
+  group_by(Empirical_aoa_category_evenbins) %>%
+  sample_n(1) %>%
+  ungroup()%>%
+  mutate(in_Empirical_evenbins = "yes")
 
-# rename Entry.ID as Sign
-
-BGLM_random_signs <- BGLM_random_signs %>%
-  rename("Sign" = Entry.ID)
-
-Empirical_random_signs <- Empirical_random_signs %>%
-  rename("Sign" = Entry.ID)
 
 # load/wrangle/clean full CDI data
 
@@ -234,18 +241,10 @@ CDILEX$CaregiverHearingStatus <- recode(
 
 CDILEX$ComprehendsAndProduces <- as.factor(CDILEX$ComprehendsAndProduces)
 
-## READING IN BECAUSE PULLING FROM KNACK ISN'T WORKING
+## READING IN BECAUSE PULLING FROM KNACK ISN'T WORKING ----
 
-CDILEX <- read.csv("~/Documents/ASLBloom/CDILEX.csv")
-
-# create columns to indicate presence in BGLM and Empirical
-
-
-BGLM_random_signs <- BGLM_random_signs %>%
-  mutate(in_BGLM = "yes")
-
-Empirical_random_signs <- Empirical_random_signs %>%
-  mutate(in_Empirical = "yes")
+CDILEX <- read.csv("CDILEX.csv") %>%
+  mutate(ComprehendsAndProduces = as.factor(ComprehendsAndProduces))
 
 # merge CDILEX columns with random sign dfs
 
@@ -253,16 +252,15 @@ CDILEX <- full_join(CDILEX, BGLM_random_signs, by = "Sign")
 
 CDILEX <- full_join(CDILEX, Empirical_random_signs, by = "Sign")
 
-CDILEX <- CDILEX %>% 
-  mutate(in_BGLM = ifelse(is.na(in_BGLM), "no", in_BGLM))
+CDILEX <- full_join(CDILEX, BGLM_evenbins_random_signs, by = "Sign")
+
+CDILEX <- full_join(CDILEX, Empirical_evenbins_random_signs, by = "Sign")
 
 CDILEX <- CDILEX %>% 
-  mutate(in_Empirical = ifelse(is.na(in_Empirical), "no", in_Empirical))
-
-
-# fit models of AoA, using ND2
-
-CDILEX$ComprehendsAndProduces <- as.factor(CDILEX$ComprehendsAndProduces)
+  mutate(in_BGLM = ifelse(is.na(in_BGLM), "no", in_BGLM),
+         in_BGLM_evenbins = ifelse(is.na(in_BGLM_evenbins), "no", in_BGLM_evenbins),
+         in_Empirical = ifelse(is.na(in_Empirical), "no", in_Empirical_evenbins),
+         in_Empirical_evenbins = ifelse(is.na(in_Empirical_evenbins), "no", in_Empirical_evenbins))
 
 
 ## x - % correct/30 y, % correct/total, each dot is a kid or a test, if a kid has multiple tests
@@ -278,6 +276,10 @@ ProportionsCorrect <-
     
     num_words_Empirical = sum(in_Empirical == "yes", na.rm = TRUE),
     
+    num_words_BGLM_evenbins = sum(in_BGLM_evenbins == "yes", na.rm = TRUE),
+    
+    num_words_Empirical_evenbins = sum(in_Empirical_evenbins == "yes", na.rm = TRUE),
+    
     num_known_words_CDI = sum(ComprehendsAndProduces == "TRUE", na.rm = TRUE),
     
     num_known_words_BGLM = sum(ComprehendsAndProduces == "TRUE" & in_BGLM == "yes",
@@ -286,21 +288,55 @@ ProportionsCorrect <-
     num_known_words_Empirical = sum(ComprehendsAndProduces == "TRUE" & 
                                       in_Empirical == "yes", na.rm = TRUE),
     
+    num_known_words_BGLM_evenbins = sum(ComprehendsAndProduces == "TRUE" & in_BGLM_evenbins == "yes",
+                               na.rm = TRUE),
+    
+    num_known_words_Empirical_evenbins = sum(ComprehendsAndProduces == "TRUE" & 
+                                      in_Empirical_evenbins == "yes", na.rm = TRUE),
+    
     known_prop_CDI = num_known_words_CDI / num_words_CDI,
     
     known_prop_BGLM = num_known_words_BGLM / num_words_BGLM,
     
-    known_prop_Empirical = num_known_words_Empirical / num_words_Empirical
+    known_prop_Empirical = num_known_words_Empirical / num_words_Empirical,
+    
+    known_prop_BGLM_evenbins = num_known_words_BGLM_evenbins / num_words_BGLM_evenbins,
+    
+    known_prop_Empirical_evenbins = num_known_words_Empirical_evenbins / num_words_Empirical_evenbins
 
   )
 
-BGLMbyCDIplot <- plot(known_prop_BGLM ~ known_prop_CDI, data = ProportionsCorrect)
+BGLMbyCDIplot <- ggplot(ProportionsCorrect, aes(x=known_prop_CDI,
+                                                y=known_prop_BGLM)) +
+  geom_point(alpha=.3) +
+  theme_classic() +
+  stat_cor() +
+  xlab("Proportion known on full CDI") +
+  ylab("Proportion known on 30-word CDI\n(Selected by BGLM AoA)")
+BGLMbyCDIplot  
 
-EmpiricalbyCDIplot <- plot(known_prop_Empirical ~ known_prop_CDI, data = ProportionsCorrect)
+BGLMbyCDIplot_evenbins <- ggplot(ProportionsCorrect, aes(x=known_prop_CDI,
+                                                y=known_prop_BGLM_evenbins)) +
+  geom_point(alpha=.3) +
+  theme_classic() +
+  stat_cor() +
+  xlab("Proportion known on full CDI") +
+  ylab("Proportion known on 30-word CDI\n(Selected by BGLM AoA, even-sized AoA bins)")
+BGLMbyCDIplot_evenbins  
 
-cor(ProportionsCorrect$known_prop_CDI, 
-    ProportionsCorrect$known_prop_BGLM, use = "complete.obs")
-
-cor(ProportionsCorrect$known_prop_CDI, 
-    ProportionsCorrect$known_prop_Empirical, use = "complete.obs")
-
+EmpiricalbyCDIplot <- ggplot(ProportionsCorrect, aes(x=known_prop_CDI,
+                                                     y=known_prop_Empirical)) +
+  geom_point(alpha=.3) +
+  theme_classic() +
+  stat_cor()+
+  xlab("Proportion known on full CDI") +
+  ylab("Proportion known on 30-word CDI\n(Selected by Empirical AoA)")
+EmpiricalbyCDIplot
+EmpiricalbyCDIplot_evenbins <- ggplot(ProportionsCorrect, aes(x=known_prop_CDI,
+                                                     y=known_prop_Empirical_evenbins)) +
+  geom_point(alpha=.3) +
+  theme_classic() +
+  stat_cor()+
+  xlab("Proportion known on full CDI") +
+  ylab("Proportion known on 30-word CDI\n(Selected by Empirical AoA, even-sized AoA bins)")
+EmpiricalbyCDIplot_evenbins
