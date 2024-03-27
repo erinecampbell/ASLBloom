@@ -244,28 +244,30 @@ CDILEX$ComprehendsAndProduces <- as.factor(CDILEX$ComprehendsAndProduces)
 ## READING IN BECAUSE PULLING FROM KNACK ISN'T WORKING ----
 
 CDILEX <- read.csv("CDILEX.csv") %>%
-  mutate(ComprehendsAndProduces = as.factor(ComprehendsAndProduces))
-
-# merge CDILEX columns with random sign dfs
-
-CDILEX <- full_join(CDILEX, BGLM_random_signs, by = "Sign")
-
-CDILEX <- full_join(CDILEX, Empirical_random_signs, by = "Sign")
-
-CDILEX <- full_join(CDILEX, BGLM_evenbins_random_signs, by = "Sign")
-
-CDILEX <- full_join(CDILEX, Empirical_evenbins_random_signs, by = "Sign")
-
-CDILEX <- CDILEX %>% 
-  mutate(in_BGLM = ifelse(is.na(in_BGLM), "no", in_BGLM),
-         in_BGLM_evenbins = ifelse(is.na(in_BGLM_evenbins), "no", in_BGLM_evenbins),
-         in_Empirical = ifelse(is.na(in_Empirical), "no", in_Empirical_evenbins),
-         in_Empirical_evenbins = ifelse(is.na(in_Empirical_evenbins), "no", in_Empirical_evenbins))
-
+  mutate(ComprehendsAndProduces = as.factor(ComprehendsAndProduces)) %>%
+  mutate(
+    in_BGLM = as.factor(case_when(
+      Sign %in% BGLM_random_signs$Sign ~ "yes",
+      TRUE ~ "no"
+    )),
+    in_BGLM_evenbins = as.factor(
+      case_when(Sign %in% BGLM_evenbins_random_signs$Sign ~ "yes",
+                TRUE ~ "no")
+    ),
+    in_Empirical = as.factor(
+      case_when(Sign %in% Empirical_random_signs$Sign ~ "yes",
+                TRUE ~ "no")
+    ),
+    in_Empirical_evenbins = as.factor(
+      case_when(
+        Sign %in% Empirical_evenbins_random_signs$Sign ~ "yes",
+        TRUE ~ "no"
+      )
+    )
+  )
 
 ## x - % correct/30 y, % correct/total, each dot is a kid or a test, if a kid has multiple tests
 
-CDILEX$in_BGLM <- as.factor(CDILEX$in_BGLM)
 
 ProportionsCorrect <- 
   CDILEX %>% dplyr::group_by(ID) %>% dplyr::summarise(
@@ -340,3 +342,4 @@ EmpiricalbyCDIplot_evenbins <- ggplot(ProportionsCorrect, aes(x=known_prop_CDI,
   xlab("Proportion known on full CDI") +
   ylab("Proportion known on 30-word CDI\n(Selected by Empirical AoA, even-sized AoA bins)")
 EmpiricalbyCDIplot_evenbins
+
