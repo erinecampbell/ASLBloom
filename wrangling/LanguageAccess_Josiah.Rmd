@@ -1,0 +1,111 @@
+---
+title: "Language Access"
+author: "Josiah Shaffer"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+library(janitor)
+# Read and clean the data
+LanguageAccess <- read_csv("data/raw/responses_3LanguageAccess.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "13 years", 
+                "15 years", "18 years or older")
+
+child_data <- LanguageAccess %>%
+  select(database_id, submit_date_utc, num_children, 
+         # Child names and ages
+         matches("child\\d_name$"), matches("child\\d_age$"),
+         # Parent learning age for each child
+         matches("how_old_was_hidden_child\\d_name_when_you_first_started_learning_sign_language"),
+         # Child learning age for each child
+         matches("how_old_was_hidden_child\\d_name_when_they_first_started_learning_sign_language"),
+         # Who taught sign language to each child
+         matches("who_did_hidden_child\\d_name_first_see_sign_language_from"),
+         # Hearing aid information for each child
+         matches("does_hidden_child\\d_name_wear_hearing_aids_or_bahas"),
+         matches("how_old_was_hidden_child\\d_name_when_they_first_received_hearing_aids_or_bahas"),
+         # Cochlear implant information for each child
+         matches("does_hidden_child\\d_name_wear_cochlear_implants"),
+         matches("how_old_was_hidden_child\\d_name_when_they_first_received_cochlear_implants"),
+         # Language preferences and methods
+         matches("spoken_language$"), matches("sign_language$"), 
+         matches("spoken_language_and_sign_language_at_the_same_time$")
+  ) %>%
+  # Pivot longer to create one row per child
+  pivot_longer(
+    cols = -c(database_id, submit_date_utc, num_children),
+    names_to = "question",
+    values_to = "response"
+  ) %>%
+  filter(!is.na(response), response != "") %>%
+  # Extract child number and question type
+  mutate(
+    child_number = str_extract(question, "child\\d") %>% 
+      str_remove("child") %>% 
+      as.integer(),
+    # Categorize the question type
+    question_type = case_when(
+      str_detect(question, "_name$") ~ "child_name",
+      str_detect(question, "_age$") ~ "child_age",
+      str_detect(question, "how_old.*when_you.*") ~ "parent_learning_age",
+      str_detect(question, "how_old.*when_they.*") ~ "child_learning_age",
+      str_detect(question, "who_did.*first_see.*") ~ "first_sign_exposure",
+      str_detect(question, "does.*wear_hearing_aids") ~ "hearing_aids_use",
+      str_detect(question, "how_old.*received_hearing_aids") ~ "hearing_aids_age",
+      str_detect(question, "does.*wear_cochlear_implants") ~ "cochlear_implants_use",
+      str_detect(question, "how_old.*received_cochlear_implants") ~ "cochlear_implants_age",
+      str_detect(question, "spoken_language$") ~ "spoken_language_use",
+      str_detect(question, "sign_language$") ~ "sign_language_use",
+      str_detect(question, "spoken_language_and_sign_language") ~ "simultaneous_use",
+      TRUE ~ "other"
+    )
+  ) %>%
+  # Pivot wider to create a clean child-level dataset
+  pivot_wider(
+    id_cols = c(database_id, submit_date_utc, num_children, child_number),
+    names_from = question_type,
+    values_from = response,
+    values_fn = ~paste(.x, collapse = "; ")  # Handle cases with multiple responses
+  )
+# FILTER OUT BLANK CHILD NAMES
+child_data <- child_data %>%
+  filter(!is.na(child_name) & 
+         child_name != "" & 
+         !child_name %in% c("___", "____", "_____", "no response"))
+
+
+
+# Convert age columns to ordered factors - only for columns that exist
+age_columns <- c("parent_learning_age", "child_learning_age", "hearing_aids_age", "cochlear_implants_age")
+existing_age_columns <- age_columns[age_columns %in% colnames(child_data)]
+
+child_data <- child_data %>%
+  mutate(across(any_of(existing_age_columns),
+               ~factor(if_else(is.na(.x), "no response", .x), 
+                      levels = age_levels, ordered = TRUE))
+  )
+
+# Now join with the non-child-specific information from the original dataset
+non_child_cols <- LanguageAccess %>%
+  select(-matches("child\\d"), -num_children) %>%
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
+
+complete_dataset <- child_data %>%
+  left_join(non_child_cols, by = c("database_id", "submit_date_utc"))
+
+# KEEP COLUMNS 1-24 AND 133-138
+complete_dataset <- complete_dataset %>%
+  select(1:24, 133:138)
+
+view(complete_dataset)
+```
+
+
+
+

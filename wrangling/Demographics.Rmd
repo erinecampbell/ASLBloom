@@ -1,0 +1,796 @@
+---
+title: "DemographicsASLBloom"
+author: "Josiah Shaffer"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r Intial Attempt}
+library(tidyverse)
+library(janitor)
+
+# Read and clean the data
+Demographics <- read_csv("data/raw/responses_1Demographics.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+# Define age levels for consistent ordering
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "12 years", "13 years",
+                "14 years", "15 years", "16 years", "17 years", "18 years or older")
+
+# Create child-level dataset starting with names
+child_data <- Demographics %>%
+  select(database_id, submit_date_utc, 
+         # Start with child names as the foundation
+         child1_name = what_is_your_childs_name_if_you_have_multiple_children_start_with_your_oldest_deaf_hard_of_hearing_child,
+         child2_name = what_is_your_second_deaf_hard_of_hearing_childs_name,
+         child3_name = what_is_your_third_deaf_hard_of_hearing_childs_name,
+         child4_name = what_is_your_fourth_deaf_hard_of_hearing_childs_name,
+         child5_name = what_is_your_fifth_deaf_hard_of_hearing_childs_name) %>%
+  # Pivot to get one row per child name
+  pivot_longer(
+    cols = starts_with("child"),
+    names_to = "child_number_str",
+    values_to = "child_name",
+    names_pattern = "child(\\d)_name"
+  ) %>%
+  mutate(child_number = as.integer(child_number_str)) %>%
+  select(-child_number_str) %>%
+  # Remove empty child names
+  filter(!is.na(child_name) & 
+         child_name != "" & 
+         !child_name %in% c("___", "____", "_____", "no response"))
+
+# Now let's get all the data and pivot it properly
+all_child_data <- Demographics %>%
+  select(database_id, submit_date_utc,
+         # Child 1 data
+         matches("field_bf01c1c2"),
+         # Child 2 data  
+         matches("field_b66a8972"),
+         # Child 3 data
+         matches("field_c8389149"),
+         # Child 4 data
+         matches("field_5607f66f"),
+         # Child 5 data
+         matches("field_a8fb4b30")) %>%
+  pivot_longer(
+    cols = -c(database_id, submit_date_utc),
+    names_to = "question",
+    values_to = "response"
+  ) %>%
+  filter(!is.na(response)) %>%
+  # Extract child number and question type from field IDs
+  mutate(
+    child_number = case_when(
+      str_detect(question, "field_bf01c1c2") ~ 1,
+      str_detect(question, "field_b66a8972") ~ 2,
+      str_detect(question, "field_c8389149") ~ 3,
+      str_detect(question, "field_5607f66f") ~ 4,
+      str_detect(question, "field_a8fb4b30") ~ 5,
+      TRUE ~ NA_real_
+    ),
+    question_type = case_when(
+      str_detect(question, "how_old_is") ~ "age",
+      str_detect(question, "how_old_was.*identified") ~ "diagnosis_age",
+      str_detect(question, "autism") ~ "autism",
+      str_detect(question, "blind_low_vision") ~ "blind_low_vision",
+      str_detect(question, "language_related_diagnosis") ~ "language_disorder",
+      str_detect(question, "learning_related_diagnosis") ~ "learning_disorder",
+      str_detect(question, "mental_health_related_diagnosis") ~ "mental_health",
+      str_detect(question, "intellectual_disability") ~ "intellectual_disability",
+      TRUE ~ "other"
+    )
+  ) %>%
+  filter(!is.na(child_number)) %>%
+  # Remove duplicates
+  distinct(database_id, submit_date_utc, child_number, question_type, .keep_all = TRUE) %>%
+  select(-question) %>%
+  # Pivot wider to get one row per child
+  pivot_wider(
+    id_cols = c(database_id, submit_date_utc, child_number),
+    names_from = question_type,
+    values_from = response
+  )
+
+# Join the names with the child data
+complete_child_data <- child_data %>%
+  left_join(all_child_data, by = c("database_id", "submit_date_utc", "child_number"))
+
+# Convert age columns to ordered factors
+age_columns <- c("age", "language_age")
+existing_age_columns <- age_columns[age_columns %in% colnames(complete_child_data)]
+
+if(length(existing_age_columns) > 0) {
+  complete_child_data <- complete_child_data %>%
+    mutate(across(all_of(existing_age_columns),
+                 ~factor(if_else(is.na(.x), "no response", .x), 
+                        levels = age_levels, ordered = TRUE))
+    )
+}
+
+# Join with parent/household demographics (KEEP child condition columns)
+parent_columns <- Demographics %>%
+  select(-matches("what_is_your_.*childs_name"),
+         -matches("how_old_is"),
+         -matches("how_old_was.*identified"),
+         -how_many_deaf_hard_of_hearing_children_are_in_your_household) %>%  # Only remove these specific columns
+  names()
+
+parent_demographics <- Demographics %>%
+  select(all_of(parent_columns)) %>%
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
+
+final_dataset <- complete_child_data %>%
+  left_join(parent_demographics, by = c("database_id", "submit_date_utc"))
+
+
+# Removing empty columns information contained in renamed columns so were all empty before removing
+final_dataset <- final_dataset[, -c(23:46)]
+# Print Result
+view(final_dataset)
+```
+```{r First Send to Erin}
+library(tidyverse)
+library(janitor)
+
+# Read and clean the data
+Demographics <- read_csv("data/raw/responses_1Demographics.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+# Define age levels for consistent ordering
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "12 years", "13 years",
+                "14 years", "15 years", "16 years", "17 years", "18 years or older")
+
+# Create child-level dataset starting with names
+child_data <- Demographics %>%
+  select(database_id, submit_date_utc, 
+         # Start with child names as the foundation
+         child1_name = what_is_your_childs_name_if_you_have_multiple_children_start_with_your_oldest_deaf_hard_of_hearing_child,
+         child2_name = what_is_your_second_deaf_hard_of_hearing_childs_name,
+         child3_name = what_is_your_third_deaf_hard_of_hearing_childs_name,
+         child4_name = what_is_your_fourth_deaf_hard_of_hearing_childs_name,
+         child5_name = what_is_your_fifth_deaf_hard_of_hearing_childs_name) %>%
+  # Pivot to get one row per child name
+  pivot_longer(
+    cols = starts_with("child"),
+    names_to = "child_number_str",
+    values_to = "child_name",
+    names_pattern = "child(\\d)_name"
+  ) %>%
+  mutate(child_number = as.integer(child_number_str)) %>%
+  select(-child_number_str) %>%
+  # Remove empty child names
+  filter(!is.na(child_name) & 
+         child_name != "" & 
+         !child_name %in% c("___", "____", "_____", "no response"))
+
+# Now let's get all the data and pivot it properly
+all_child_data <- Demographics %>%
+  select(database_id, submit_date_utc,
+         # Child 1 data
+         matches("field_bf01c1c2"),
+         # Child 2 data  
+         matches("field_b66a8972"),
+         # Child 3 data
+         matches("field_c8389149"),
+         # Child 4 data
+         matches("field_5607f66f"),
+         # Child 5 data
+         matches("field_a8fb4b30")) %>%
+  pivot_longer(
+    cols = -c(database_id, submit_date_utc),
+    names_to = "question",
+    values_to = "response"
+  ) %>%
+  filter(!is.na(response)) %>%
+  # Extract child number and question type from field IDs
+  mutate(
+    child_number = case_when(
+      str_detect(question, "field_bf01c1c2") ~ 1,
+      str_detect(question, "field_b66a8972") ~ 2,
+      str_detect(question, "field_c8389149") ~ 3,
+      str_detect(question, "field_5607f66f") ~ 4,
+      str_detect(question, "field_a8fb4b30") ~ 5,
+      TRUE ~ NA_real_
+    ),
+    question_type = case_when(
+      str_detect(question, "how_old_is") ~ "age",
+      str_detect(question, "how_old_was.*identified") ~ "language_age",
+      str_detect(question, "autism") ~ "autism",
+      str_detect(question, "blind_low_vision") ~ "blind_low_vision",
+      str_detect(question, "language_related_diagnosis") ~ "language_disorder",
+      str_detect(question, "learning_related_diagnosis") ~ "learning_disorder",
+      str_detect(question, "mental_health_related_diagnosis") ~ "mental_health",
+      str_detect(question, "intellectual_disability") ~ "intellectual_disability",
+      TRUE ~ "other"
+    )
+  ) %>%
+  filter(!is.na(child_number)) %>%
+  # Remove duplicates
+  distinct(database_id, submit_date_utc, child_number, question_type, .keep_all = TRUE) %>%
+  select(-question) %>%
+  # Pivot wider to get one row per child
+  pivot_wider(
+    id_cols = c(database_id, submit_date_utc, child_number),
+    names_from = question_type,
+    values_from = response
+  )
+
+# Join the names with the child data
+complete_child_data <- child_data %>%
+  left_join(all_child_data, by = c("database_id", "submit_date_utc", "child_number"))
+
+# Convert age columns to ordered factors
+age_columns <- c("age", "language_age")
+existing_age_columns <- age_columns[age_columns %in% colnames(complete_child_data)]
+
+if(length(existing_age_columns) > 0) {
+  complete_child_data <- complete_child_data %>%
+    mutate(across(all_of(existing_age_columns),
+                 ~factor(if_else(is.na(.x), "no response", .x), 
+                        levels = age_levels, ordered = TRUE))
+    )
+}
+
+# Join with parent/household demographics (KEEP child condition columns)
+parent_columns <- Demographics %>%
+  select(-matches("what_is_your_.*childs_name"),
+         -matches("how_old_is"),
+         -matches("how_old_was.*identified"),
+         -how_many_deaf_hard_of_hearing_children_are_in_your_household) %>%  # Only remove these specific columns
+  names()
+
+parent_demographics <- Demographics %>%
+  select(all_of(parent_columns)) %>%
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
+
+final_dataset <- complete_child_data %>%
+  left_join(parent_demographics, by = c("database_id", "submit_date_utc"))
+
+# Remove columns 23-46
+final_dataset <- final_dataset[, -c(23:46)]
+
+# Check current column names
+print("Current column names:")
+print(colnames(final_dataset))
+
+# Rename the column if it exists
+if("would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for" %in% colnames(final_dataset)) {
+  final_dataset <- final_dataset %>%
+    rename("future contact?" = "would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for")
+} else {
+  print("Column not found for renaming")
+}
+
+# Print Result
+view(final_dataset)
+```
+```{r WORKS with Diagnosis?}
+library(tidyverse)
+library(janitor)
+
+# Read and clean the data
+Demographics <- read_csv("data/raw/responses_1Demographics.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+# First, let's see what columns we actually have
+print("All available columns:")
+print(names(Demographics))
+
+# Define age levels for consistent ordering
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "12 years", "13 years",
+                "14 years", "15 years", "16 years", "17 years", "18 years or older")
+
+# Create child-level dataset starting with names - using exact CSV column names
+child_data <- Demographics %>%
+  select(database_id, submit_date_utc, 
+         # These are the exact column names from the CSV
+         child1_name = what_is_your_childs_name_if_you_have_multiple_children_start_with_your_oldest_deaf_hard_of_hearing_child,
+         child2_name = what_is_your_second_deaf_hard_of_hearing_childs_name,
+         child3_name = what_is_your_third_deaf_hard_of_hearing_childs_name,
+         child4_name = what_is_your_fourth_deaf_hard_of_hearing_childs_name,
+         child5_name = what_is_your_fifth_deaf_hard_of_hearing_childs_name)
+
+# Now pivot longer only if we have child name columns beyond the first two
+if(ncol(child_data) > 2) {
+  child_data <- child_data %>%
+    pivot_longer(
+      cols = starts_with("child"),
+      names_to = "child_number_str",
+      values_to = "child_name",
+      names_pattern = "child(\\d)_name"
+    ) %>%
+    mutate(child_number = as.integer(child_number_str)) %>%
+    select(-child_number_str) %>%
+    # Remove empty child names
+    filter(!is.na(child_name) & 
+           child_name != "" & 
+           !child_name %in% c("___", "____", "_____", "no response"))
+} else {
+  # If no child name columns exist, create empty dataframe
+  child_data <- tibble(database_id = character(), submit_date_utc = character(), 
+                      child_number = integer(), child_name = character())
+}
+
+# Now let's get ALL the data that might be related to children
+# First, identify all columns that contain child-specific data
+all_columns <- names(Demographics)
+child_related_columns <- all_columns[str_detect(all_columns, "how_old|autism|blind|vision|language|learning|mental|disability")]
+
+print("Child-related columns found:")
+print(child_related_columns)
+
+# Extract all child-related data
+if(length(child_related_columns) > 0) {
+  all_child_data <- Demographics %>%
+    select(database_id, submit_date_utc, all_of(child_related_columns)) %>%
+    pivot_longer(
+      cols = -c(database_id, submit_date_utc),
+      names_to = "question",
+      values_to = "response"
+    ) %>%
+    filter(!is.na(response) & response != "") %>%
+    # Extract child number from question names
+    mutate(
+      child_number = case_when(
+        str_detect(question, "field_bf01c1c2") ~ 1,
+        str_detect(question, "field_b66a8972") ~ 2,
+        str_detect(question, "field_c8389149") ~ 3,
+        str_detect(question, "field_5607f66f") ~ 4,
+        str_detect(question, "field_a8fb4b30") ~ 5,
+        # For diagnosis columns with numbers
+        str_detect(question, "autism_1|blind_1|vision_1|language_1|learning_1|mental_1|disability_1") ~ 2,
+        str_detect(question, "autism_2|blind_2|vision_2|language_2|learning_2|mental_2|disability_2") ~ 3,
+        str_detect(question, "autism_3|blind_3|vision_3|language_3|learning_3|mental_3|disability_3") ~ 4,
+        str_detect(question, "autism_4|blind_4|vision_4|language_4|learning_4|mental_4|disability_4") ~ 5,
+        TRUE ~ 1  # Default to child 1 if no number detected
+      ),
+      question_type = case_when(
+        str_detect(question, "how_old_is") ~ "current_age",
+        str_detect(question, "how_old_was") ~ "identified_age",
+        str_detect(question, "autism") ~ "autism",
+        str_detect(question, "blind|vision") ~ "blind_low_vision",
+        str_detect(question, "language") ~ "language_disorder",
+        str_detect(question, "learning") ~ "learning_disorder",
+        str_detect(question, "mental") ~ "mental_health",
+        str_detect(question, "disability") ~ "intellectual_disability",
+        TRUE ~ "other"
+      )
+    ) %>%
+    filter(!is.na(child_number)) %>%
+    # Remove duplicates
+    distinct(database_id, submit_date_utc, child_number, question_type, .keep_all = TRUE) %>%
+    select(-question) %>%
+    # Pivot wider to get one row per child
+    pivot_wider(
+      id_cols = c(database_id, submit_date_utc, child_number),
+      names_from = question_type,
+      values_from = response
+    )
+} else {
+  all_child_data <- tibble(database_id = character(), submit_date_utc = character(), 
+                          child_number = integer())
+}
+
+print("All child data after processing:")
+print(head(all_child_data))
+
+# Join the names with the child data
+complete_child_data <- child_data %>%
+  left_join(all_child_data, by = c("database_id", "submit_date_utc", "child_number"))
+
+# Convert age columns to ordered factors
+age_columns <- c("current_age", "identified_age")
+existing_age_columns <- age_columns[age_columns %in% colnames(complete_child_data)]
+
+if(length(existing_age_columns) > 0) {
+  complete_child_data <- complete_child_data %>%
+    mutate(across(all_of(existing_age_columns),
+                 ~factor(if_else(is.na(.x), "no response", .x), 
+                        levels = age_levels, ordered = TRUE))
+    )
+}
+
+# Get parent/household demographics (all columns except child-specific ones)
+parent_demographics <- Demographics %>%
+  select(-matches("what_is_your_.*childs_name"),
+         -all_of(child_related_columns)) %>%
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
+
+# Join with parent demographics
+final_dataset <- complete_child_data %>%
+  left_join(parent_demographics, by = c("database_id", "submit_date_utc"))
+
+# Rename the future contact column if it exists
+if("would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for" %in% colnames(final_dataset)) {
+  final_dataset <- final_dataset %>%
+    rename("future_contact" = "would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for")
+}
+
+# Print final result
+view(final_dataset)
+```
+```{r Before}
+library(tidyverse)
+library(janitor)
+
+# Read and clean the data
+Demographics <- read_csv("data/raw/responses_1Demographics.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+# First, let's see what columns we actually have
+print("All available columns:")
+print(names(Demographics))
+
+# Define age levels for consistent ordering
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "12 years", "13 years",
+                "14 years", "15 years", "16 years", "17 years", "18 years or older")
+
+# Create child-level dataset starting with names - using exact CSV column names
+child_data <- Demographics %>%
+  select(database_id, submit_date_utc, 
+         # These are the exact column names from the CSV
+         child1_name = what_is_your_childs_name_if_you_have_multiple_children_start_with_your_oldest_deaf_hard_of_hearing_child,
+         child2_name = what_is_your_second_deaf_hard_of_hearing_childs_name,
+         child3_name = what_is_your_third_deaf_hard_of_hearing_childs_name,
+         child4_name = what_is_your_fourth_deaf_hard_of_hearing_childs_name,
+         child5_name = what_is_your_fifth_deaf_hard_of_hearing_childs_name)
+
+# Now pivot longer only if we have child name columns beyond the first two
+if(ncol(child_data) > 2) {
+  child_data <- child_data %>%
+    pivot_longer(
+      cols = starts_with("child"),
+      names_to = "child_number_str",
+      values_to = "child_name",
+      names_pattern = "child(\\d)_name"
+    ) %>%
+    mutate(child_number = as.integer(child_number_str)) %>%
+    select(-child_number_str) %>%
+    # Remove empty child names
+    filter(!is.na(child_name) & 
+           child_name != "" & 
+           !child_name %in% c("___", "____", "_____", "no response"))
+} else {
+  # If no child name columns exist, create empty dataframe
+  child_data <- tibble(database_id = character(), submit_date_utc = character(), 
+                      child_number = integer(), child_name = character())
+}
+
+# Now let's get ALL the data that might be related to children
+# First, identify all columns that contain child-specific data
+all_columns <- names(Demographics)
+child_related_columns <- all_columns[str_detect(all_columns, "how_old|autism|blind|vision|language|learning|mental|disability")]
+
+print("Child-related columns found:")
+print(child_related_columns)
+
+# Extract all child-related data
+if(length(child_related_columns) > 0) {
+  all_child_data <- Demographics %>%
+    select(database_id, submit_date_utc, all_of(child_related_columns)) %>%
+    pivot_longer(
+      cols = -c(database_id, submit_date_utc),
+      names_to = "question",
+      values_to = "response"
+    ) %>%
+    filter(!is.na(response) & response != "") %>%
+    # Extract child number from question names
+    mutate(
+      child_number = case_when(
+        str_detect(question, "field_bf01c1c2") ~ 1,
+        str_detect(question, "field_b66a8972") ~ 2,
+        str_detect(question, "field_c8389149") ~ 3,
+        str_detect(question, "field_5607f66f") ~ 4,
+        str_detect(question, "field_a8fb4b30") ~ 5,
+        # For diagnosis columns with numbers
+        str_detect(question, "autism_1|blind_1|vision_1|language_1|learning_1|mental_1|disability_1") ~ 2,
+        str_detect(question, "autism_2|blind_2|vision_2|language_2|learning_2|mental_2|disability_2") ~ 3,
+        str_detect(question, "autism_3|blind_3|vision_3|language_3|learning_3|mental_3|disability_3") ~ 4,
+        str_detect(question, "autism_4|blind_4|vision_4|language_4|learning_4|mental_4|disability_4") ~ 5,
+        TRUE ~ 1  # Default to child 1 if no number detected
+      ),
+      question_type = case_when(
+        str_detect(question, "how_old_is") ~ "current_age",
+        str_detect(question, "how_old_was") ~ "identified_age",
+        str_detect(question, "autism") ~ "autism",
+        str_detect(question, "blind|vision") ~ "blind_low_vision",
+        str_detect(question, "language") ~ "language_disorder",
+        str_detect(question, "learning") ~ "learning_disorder",
+        str_detect(question, "mental") ~ "mental_health",
+        str_detect(question, "disability") ~ "intellectual_disability",
+        TRUE ~ "other"
+      )
+    ) %>%
+    filter(!is.na(child_number)) %>%
+    # Remove duplicates
+    distinct(database_id, submit_date_utc, child_number, question_type, .keep_all = TRUE) %>%
+    select(-question) %>%
+    # Pivot wider to get one row per child
+    pivot_wider(
+      id_cols = c(database_id, submit_date_utc, child_number),
+      names_from = question_type,
+      values_from = response
+    )
+} else {
+  all_child_data <- tibble(database_id = character(), submit_date_utc = character(), 
+                          child_number = integer())
+}
+
+print("All child data after processing:")
+print(head(all_child_data))
+
+# Join the names with the child data
+complete_child_data <- child_data %>%
+  left_join(all_child_data, by = c("database_id", "submit_date_utc", "child_number"))
+
+# Convert age columns to ordered factors
+age_columns <- c("current_age", "identified_age")
+existing_age_columns <- age_columns[age_columns %in% colnames(complete_child_data)]
+
+if(length(existing_age_columns) > 0) {
+  complete_child_data <- complete_child_data %>%
+    mutate(across(all_of(existing_age_columns),
+                 ~factor(if_else(is.na(.x), "no response", .x), 
+                        levels = age_levels, ordered = TRUE))
+    )
+}
+
+# Get parent/household demographics (all columns except child-specific ones)
+# REMOVE stage_date_utc and tags from the final output
+parent_demographics <- Demographics %>%
+  select(-matches("what_is_your_.*childs_name"),
+         -all_of(child_related_columns),
+         -stage_date_utc,  # Remove stage_date_utc
+         -tags) %>%        # Remove tags
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
+
+# Join with parent demographics
+final_dataset <- complete_child_data %>%
+  left_join(parent_demographics, by = c("database_id", "submit_date_utc"))
+
+# Rename the future contact column if it exists
+if("would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for" %in% colnames(final_dataset)) {
+  final_dataset <- final_dataset %>%
+    rename("future_contact" = "would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for")
+}
+
+# Check if blind_low_vision column exists and has any data
+if("blind_low_vision" %in% colnames(final_dataset)) {
+  print("Blind/low vision data summary:")
+  print(table(final_dataset$blind_low_vision, useNA = "always"))
+} else {
+  print("Note: blind_low_vision column not found in final dataset")
+}
+
+# Print final column names to confirm removal
+print("Final dataset columns:")
+print(names(final_dataset))
+
+# Print final result
+view(final_dataset)
+```
+```{r OUTPUT?!}
+library(tidyverse)
+library(janitor)
+
+# Read and clean the data
+Demographics <- read_csv("data/raw/responses_1Demographics.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+
+# Define age levels for consistent ordering
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "12 years", "13 years",
+                "14 years", "15 years", "16 years", "17 years", "18 years or older")
+
+# Create child-level dataset starting with names - using exact CSV column names
+child_data <- Demographics %>%
+  select(database_id, submit_date_utc, 
+         # These are the exact column names from the CSV
+         child1_name = what_is_your_childs_name_if_you_have_multiple_children_start_with_your_oldest_deaf_hard_of_hearing_child,
+         child2_name = what_is_your_second_deaf_hard_of_hearing_childs_name,
+         child3_name = what_is_your_third_deaf_hard_of_hearing_childs_name,
+         child4_name = what_is_your_fourth_deaf_hard_of_hearing_childs_name,
+         child5_name = what_is_your_fifth_deaf_hard_of_hearing_childs_name)
+
+# Now pivot longer only if we have child name columns beyond the first two
+if(ncol(child_data) > 2) {
+  child_data <- child_data %>%
+    pivot_longer(
+      cols = starts_with("child"),
+      names_to = "child_number_str",
+      values_to = "child_name",
+      names_pattern = "child(\\d)_name"
+    ) %>%
+    mutate(child_number = as.integer(child_number_str)) %>%
+    select(-child_number_str) %>%
+    # Remove empty child names
+    filter(!is.na(child_name) & 
+           child_name != "" & 
+           !child_name %in% c("___", "____", "_____", "no response"))
+} else {
+  # If no child name columns exist, create empty dataframe
+  child_data <- tibble(database_id = character(), submit_date_utc = character(), 
+                      child_number = integer(), child_name = character())
+}
+
+# Now let's get ALL the data that might be related to children
+# First, identify all columns that contain child-specific data
+all_columns <- names(Demographics)
+child_related_columns <- all_columns[str_detect(all_columns, "how_old|autism|blind|vision|language|learning|mental|disability")]
+
+# Extract all child-related data
+if(length(child_related_columns) > 0) {
+  all_child_data <- Demographics %>%
+    select(database_id, submit_date_utc, all_of(child_related_columns)) %>%
+    pivot_longer(
+      cols = -c(database_id, submit_date_utc),
+      names_to = "question",
+      values_to = "response"
+    ) %>%
+    filter(!is.na(response) & response != "") %>%
+    # Extract child number from question names
+    mutate(
+      child_number = case_when(
+        str_detect(question, "field_bf01c1c2") ~ 1,
+        str_detect(question, "field_b66a8972") ~ 2,
+        str_detect(question, "field_c8389149") ~ 3,
+        str_detect(question, "field_5607f66f") ~ 4,
+        str_detect(question, "field_a8fb4b30") ~ 5,
+        # For diagnosis columns with numbers
+        str_detect(question, "autism_1|blind_1|vision_1|language_1|learning_1|mental_1|disability_1") ~ 2,
+        str_detect(question, "autism_2|blind_2|vision_2|language_2|learning_2|mental_2|disability_2") ~ 3,
+        str_detect(question, "autism_3|blind_3|vision_3|language_3|learning_3|mental_3|disability_3") ~ 4,
+        str_detect(question, "autism_4|blind_4|vision_4|language_4|learning_4|mental_4|disability_4") ~ 5,
+        TRUE ~ 1  # Default to child 1 if no number detected
+      ),
+      question_type = case_when(
+        str_detect(question, "how_old_is") ~ "current_age",
+        str_detect(question, "how_old_was") ~ "identified_age",
+        str_detect(question, "autism") ~ "autism",
+        str_detect(question, "blind|vision") ~ "blind_low_vision",
+        str_detect(question, "language") ~ "language_disorder",
+        str_detect(question, "learning") ~ "learning_disorder",
+        str_detect(question, "mental") ~ "mental_health",
+        str_detect(question, "disability") ~ "intellectual_disability",
+        TRUE ~ "other"
+      )
+    ) %>%
+    filter(!is.na(child_number)) %>%
+    # Remove duplicates
+    distinct(database_id, submit_date_utc, child_number, question_type, .keep_all = TRUE) %>%
+    select(-question) %>%
+    # Pivot wider to get one row per child
+    pivot_wider(
+      id_cols = c(database_id, submit_date_utc, child_number),
+      names_from = question_type,
+      values_from = response
+    )
+} else {
+  all_child_data <- tibble(database_id = character(), submit_date_utc = character(), 
+                          child_number = integer())
+}
+
+
+# Join the names with the child data
+complete_child_data <- child_data %>%
+  left_join(all_child_data, by = c("database_id", "submit_date_utc", "child_number"))
+
+
+# Only look in specific columns that might contain diagnosis data
+diagnosis_columns <- names(Demographics)[str_detect(names(Demographics), 
+  "blind|vision|autism|language|learning|mental|disability|child|name")]
+
+# Filter to only include columns that are likely to contain diagnosis info
+diagnosis_columns <- diagnosis_columns[str_detect(diagnosis_columns, 
+  "field_bf01c1c2|field_b66a8972|field_c8389149|field_5607f66f|field_a8fb4b30|
+   blind|vision|autism|language|learning|mental|disability|
+   childs_name|childs_name_2|childs_name_3|childs_name_4|childs_name_5")]
+
+
+# Extract blind/low vision data from specific columns only
+blind_data_corrected <- Demographics %>%
+  select(database_id, all_of(diagnosis_columns)) %>%
+  mutate(across(where(is.numeric), as.character)) %>%  # Convert numeric to character for pivoting
+  pivot_longer(
+    cols = -database_id,
+    names_to = "column_name",
+    values_to = "value"
+  ) %>%
+  filter(!is.na(value) & value != "") %>%
+  mutate(
+    # Extract child number from column names
+    child_number = case_when(
+      str_detect(column_name, "field_bf01c1c2|child1|first") ~ 1,
+      str_detect(column_name, "field_b66a8972|child2|second") ~ 2,
+      str_detect(column_name, "field_c8389149|child3|third") ~ 3,
+      str_detect(column_name, "field_5607f66f|child4|fourth") ~ 4,
+      str_detect(column_name, "field_a8fb4b30|child5|fifth") ~ 5,
+      TRUE ~ 1
+    ),
+    # Check if this value indicates blind/low vision
+    is_blind_low_vision = str_detect(value, "[Bb]lind/[Ll]ow|[Bb]lind.*[Vv]ision")
+  ) %>%
+  filter(is_blind_low_vision) %>%
+  select(database_id, child_number, blind_low_vision = value) %>%
+  distinct()
+
+# Update the complete_child_data with the corrected blind/low vision info
+if(nrow(blind_data_corrected) > 0) {
+  complete_child_data <- complete_child_data %>%
+    select(-any_of("blind_low_vision")) %>%  # Remove old column if exists
+    left_join(blind_data_corrected, by = c("database_id", "child_number"))
+  print("Successfully added blind/low vision data to complete_child_data")
+} else {
+  complete_child_data$blind_low_vision <- NA_character_
+  print("No blind/low vision data found - created empty column")
+}
+
+# Convert age columns to ordered factors (again after updating data)
+age_columns <- c("current_age", "identified_age")
+existing_age_columns <- age_columns[age_columns %in% colnames(complete_child_data)]
+
+if(length(existing_age_columns) > 0) {
+  complete_child_data <- complete_child_data %>%
+    mutate(across(all_of(existing_age_columns),
+                 ~factor(if_else(is.na(.x), "no response", .x), 
+                        levels = age_levels, ordered = TRUE))
+    )
+}
+
+# Get parent/household demographics (all columns except child-specific ones)
+# REMOVE stage_date_utc and tags from the final output
+parent_demographics <- Demographics %>%
+  select(-matches("what_is_your_.*childs_name"),
+         -all_of(child_related_columns),
+         -stage_date_utc,  # Remove stage_date_utc
+         -tags) %>%        # Remove tags
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
+
+# Join with parent demographics
+final_dataset <- complete_child_data %>%
+  left_join(parent_demographics, by = c("database_id", "submit_date_utc"))
+
+# Rename the future contact column if it exists
+if("would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for" %in% colnames(final_dataset)) {
+  final_dataset <- final_dataset %>%
+    rename("future_contact" = "would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for")
+}
+  
+  # Show detailed results
+  blind_final <- final_dataset %>%
+    filter(!is.na(blind_low_vision) & blind_low_vision != "")
+
+
+# REMOVE columns from final output if it exists and has redundant information to dataset_id so removed column from output along with number of children in household as child number represents same value
+if("number" %in% colnames(final_dataset)) {
+  final_dataset <- final_dataset %>%
+    select(-number)
+  print("Removed 'number' column from final output")
+}
+if("how_many_deaf_hard_of_hearing_children_are_in_your_household" %in% colnames(final_dataset)) {
+  final_dataset <- final_dataset %>%
+    select(-how_many_deaf_hard_of_hearing_children_are_in_your_household)
+  print("Removed 'number of children in household' column from final output")
+}
+# Print final result
+view(final_dataset)
+```
+
+
+

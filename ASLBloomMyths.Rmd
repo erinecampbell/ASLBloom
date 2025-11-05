@@ -1,0 +1,182 @@
+---
+title : "Prevalence of Anti-Sign Advice to Parents of Deaf Children"
+shorttitle : "x"
+
+author:
+  - name          : "Erin Campbell"
+    affiliation   : "1"
+    corresponding : yes
+    address       : "2 Silber Way, Boston, MA, 02215"
+    email         : "[eecamp@bu.edu](mailto:eecamp@bu.edu){.email}"
+    
+  - name          : "Josiah Shaffer"
+    affiliation   : "1"
+
+  - name          : "Amelia Becker"
+    affiliation   : "1"   
+
+  - name          : "Endre Elvestad"
+    affiliation   : "2"    
+
+  - name          : "Jennie Pyers"
+    affiliation   : "3"
+
+  - name          : "Naomi Caselli"
+    affiliation   : "1"
+
+
+
+affiliation:
+  - id            : "1"
+    institution   : "Boston University, Deaf Center"
+  - id            : "2"
+    institution   : "ASL Bloom"
+  - id            : "3"
+    institution   : "Wellesley"
+
+authornote: |
+ **Conflicts of Interest**: Endre and ASL Bloom
+
+abstract: |
+  x
+
+
+keywords          : "x"
+link-citations    : true
+floatsintext      : yes
+linenumbers       : yes
+draft             : no
+mask              : no
+
+figurelist        : no
+tablelist         : no
+footnotelist      : no
+header-includes:
+   - \usepackage{float}
+classoption : "doc"
+output : papaja::apa6_pdf
+bibliography: BloomMyths.bib
+---
+
+```{r libraries}
+library(tidyverse)
+
+```
+
+```{r get-data}
+source("demographics_wrangling.R")
+source("advice_wrangling.R")
+source("access_wrangling.R")
+```
+<!-- journal options: JSLHR (then JDSDE? or JEHDI?)-->
+
+# Introduction
+
+The vast majority of deaf children [90-95%; CITE] are born to hearing parents, into households where spoken languages are used for communication. In the United States, hearing parents are overwhelmingly and increasingly opting for a spoken-language-only approach [cite; cite]. Only x% of hearing parents learn sign language with their deaf child [cite]. While some of these deaf children will learn spoken language facilely and fluently, many deaf children exhibit persistent spoken language delays [cite; cite; cite].
+
+By contrast, deaf children with deaf caregivers have immediate, complete access to the language in their home environment. Sign language development among these children parallels spoken language development among hearing children. Deaf children in signing households babble in sign language [cite], produce their first words earlier than spoken language learners [cite], and otherwise go on to acquire the intricacies of their language at a similar timeline to their hearing peers [cite; cite]. 
+
+entails decision-making around their child's language. spoken language, sign language, both, and/or other communication systems, such as cued speech, xxx, and xxx. 
+
+For hearing parents, learning to sign is not a trivial undertaking. For one, relative infants--for whom learning is the primary occupation--, parents have many more demands on their time, including work, childrearing, chores, and taxes. Adult language learners do bring literacy and meta-linguistic skills to the table, and these skills may even give adults a boost relative to younger learners [cite; cite].
+
+While it is difficult to obtain reliable statistics on the percent of parents who sign, the Gallaudet Research Institute report from 2013 to 2014 (the most recent year for which data is available) states that only 22.9% of families with deaf children regularly sign at home (Office of Research Support and International Affairs 2014).
+
+The information provided to parents and the attitudes of service professionals are two of the most influential factors contributing to parents' selection of language(s) for their deaf child [@eleweke2000; @decker2012]
+
+## The Present Study
+
+In what follows, we first document the language advice that parents of deaf children receive, including advice prevalence, sources, and demographic patterns in exposure to different types of advice. Second, we identify factors that predict parents’ belief in this advice. Third, we examine how the advice parents receive relates to their language decisions for their deaf child. 
+
+
+
+# Methods
+
+were from the United States or Canada.
+```{r demographics}
+
+```
+
+# Results
+
+```{r advice}
+
+# This should be a side-by-side-by-side plot of the advice prevalence bar graphs, stacked (horizontal) bars of who the advice was from, and ridgeline (density) plots of belief ratings
+
+```
+
+```{r from-whom}
+
+```
+
+We now focus specifically on the anti-sign advice. Were certain 
+
+```{r predictors-of-myths}
+# likelihood of receiving advice (yes/no) ~ demographics?
+# is that unethical? how to make it not unethical
+# put child age in here
+```
+
+
+
+```{r predictors-of-trust}
+summary(source_to_belief)
+```
+
+```{r myths-and-asl-timing}
+ggplot(advice_and_ASLage, aes(x = learning_sign_language_can_impede_your_child_s_spoken_language_development, 
+                              y = when_child_ASL, 
+                              color = learning_sign_language_can_impede_your_child_s_spoken_language_development,
+                              fill = learning_sign_language_can_impede_your_child_s_spoken_language_development)) +
+  geom_jitter() +
+  geom_violin(alpha=.3) +
+  theme_classic() +
+  stat_summary(color = "black") +
+  theme(legend.position = "none") +
+  coord_flip()
+                                    
+
+ggplot(advice_and_ASLage, aes(x = your_child_can_wait_to_learn_sign_language, 
+                              y = when_child_ASL, 
+                              color = your_child_can_wait_to_learn_sign_language,
+                              fill = your_child_can_wait_to_learn_sign_language)) +
+  geom_jitter() +
+  geom_violin(alpha=.3) +
+  theme_classic() +
+  stat_summary(color = "black")  +
+  theme(legend.position = "none") +
+  coord_flip()
+
+ggplot(advice_and_ASLage, aes(x = it_is_risky_for_your_child_to_learn_more_than_one_language, 
+                              y = when_child_ASL, 
+                              color = it_is_risky_for_your_child_to_learn_more_than_one_language,
+                              fill = it_is_risky_for_your_child_to_learn_more_than_one_language)) +
+  geom_jitter() +
+  geom_violin(alpha=.3) +
+  theme_classic() +
+  stat_summary(color = "black") +
+  theme(legend.position = "none") +
+  coord_flip()
+
+ggplot(advice_and_ASLage, aes(x = you_will_not_be_able_to_learn_sign_language_well_enough_to_support_your_child_in_learning_sign_language, 
+                              y = when_parent_ASL, 
+                              color = you_will_not_be_able_to_learn_sign_language_well_enough_to_support_your_child_in_learning_sign_language,
+                              fill = you_will_not_be_able_to_learn_sign_language_well_enough_to_support_your_child_in_learning_sign_language)) +
+  geom_jitter() +
+  geom_violin(alpha=.3) +
+  theme_classic() +
+  xlab("You will not be able to learn sign language well enough\nto support your child in learning sign language") +
+  ylab("Age of child (years) when parent started ASL") +
+  stat_summary(color = "black") +
+  theme(legend.position = "none") +
+  coord_flip() 
+# add year-level ticks and stats summary
+
+```
+
+
+# Discussion
+
+"A desire to learn ASL is a starting point, but to be successful parents must have ample opportunities and resources available to them. In Weaver and Starner’s (2011) study, hearing parents reported that they relied on early intervention services, including sign language classes, as the most helpful resource for learning ASL. Parents who had access to Deaf Mentors found them extremely helpful as well (Hamilton and Clark 2020). Additional resources parents report using include books, DVDs, and websites. Chen Pichler (2021) found that parents benefitted from an ASL teacher or mentor who visited their home, but as this was only provided one to two hours per week, they sought additional support through evening classes and online resources or DVDs."
+
+## Challenges and barriers for parents learning ASL
