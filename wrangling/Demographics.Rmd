@@ -243,13 +243,14 @@ all_child_data <- Demographics_raw %>%
     age_years_approx = age_map[current_age] |> as.numeric(),
   diagnosis_years_approx = age_map[identified_age] |> as.numeric()
   ) %>%
-  left_join(child_data,
+  left_join(child_names,
             by = c("database_id", "submit_date_utc", "child_number")) 
 View(all_child_data)
   
 demographics_data <- parent_data %>%
   left_join(all_child_data,by = join_by(submit_date_utc, database_id))
 
+write_csv(demographics_data, "data/wrangled/demographics_data.csv")
 
 ```
 
