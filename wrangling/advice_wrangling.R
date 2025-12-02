@@ -1,8 +1,50 @@
 library(tidyverse)
 library(janitor)
+library(lme4)
 
 responses_2AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv")
 
+
+antiASL_advice <- c(
+  "Learning sign language can impede your child's spoken language development",
+  "It is risky for your child to learn more than one language",
+  "You will not be able to learn sign language well enough to support your child in learning sign language")
+
+proASL_advice <- c(
+  "Learning sign language can benefit your child's spoken language development",
+  "Learning sign language early is crucial",
+  "Learning sign language will support strong academic outcomes",
+  "Learning sign language will support your child's cognitive development",
+  "Learning sign language will support your child's social emotional development"
+  
+)
+
+prospeech_advice <- c(
+  "Learning spoken language early is crucial",
+  "Learning spoken language will support strong academic outcomes",
+  "Learning spoken language will support your child's cognitive development",
+  "Learning spoken language will support your child's social emotional development"
+)
+
+timing_advice <- c("Your child can wait to learn sign language",
+                   "Your child can wait to learn spoken language",
+                   "You should provide sign language at the beginning but you can stop once your child learns spoken language",
+                   "You should start with spoken language and only use sign language if your child'struggles to learn spoken language"
+)
+
+timing_color <- "#1e4d59"
+antiASL_color <- "#cc0000"
+proASL_color <- "#3b9ab2"
+prospeech_color <- "#ebcc2a"
+default_color <- "#d4d4d4"
+
+category_colors <- c(
+  "Anti-ASL advice"   = antiASL_color,
+  "Pro-ASL advice"    = proASL_color,
+  "Pro-Speech advice" = prospeech_color,
+  "Timing advice"     = timing_color,
+  "Other"             = default_color
+)
 
 AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv") %>%
   filter(database_id != "xxxxx", !is.na(database_id)) %>%
@@ -81,36 +123,45 @@ advice_received_summary <- advice_full %>%
   count(advice_type) %>%
   mutate(
     percentage = (n / n_distinct(advice_full$database_id)) * 100) %>%
-  arrange(desc(percentage))
+  arrange(desc(percentage)) %>%
+  mutate(
+    advice_category = case_when(
+      advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
+      advice_type %in% proASL_advice    ~ "Pro-ASL advice",
+      advice_type %in% prospeech_advice ~ "Pro-Speech advice",
+      advice_type %in% timing_advice    ~ "Timing advice",
+      TRUE ~ "Other"
+    )
+  )
 
 
-highlighted_myths <- c(
-  "Learning sign language can impede your child's spoken language development",
-  "It is risky for your child to learn more than one language",
-  "You will not be able to learn sign language well enough to support your child in learning sign language"
-)
-default_color <- "#a5c96f"
-highlight_colors <- c("#FFAB4A", "#F2D44F", "#F18181")
 
 advice_colors <- setNames(
-  if_else(advice_received_summary$advice_type %in% highlighted_myths,
-          highlight_colors[match(advice_received_summary$advice_type, highlighted_myths)],
-          default_color),
+  case_when(
+    advice_received_summary$advice_type %in% antiASL_advice   ~ antiASL_color,
+    advice_received_summary$advice_type %in% proASL_advice    ~ proASL_color,
+    advice_received_summary$advice_type %in% prospeech_advice ~ prospeech_color,
+    advice_received_summary$advice_type %in% timing_advice ~ timing_color,
+    
+    TRUE ~ default_color
+  ),
   advice_received_summary$advice_type
 )
 
+
 # prevalence of different advice
-ggplot(advice_received_summary, aes(x = reorder(advice_type, percentage), y = percentage, fill = advice_type)) +
+ggplot(advice_received_summary,
+       aes(x = reorder(advice_type, percentage),
+           y = percentage,
+           fill = advice_category)) +
   geom_col() +
-  scale_fill_manual(values = advice_colors) +
-  coord_flip() +
+  scale_fill_manual(values = category_colors,
+                    name = "Advice Category") +
+  coord_flip(ylim = c(0,100)) +
   labs(x = NULL,
        y = "Percentage of Parents") +
   theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(hjust = 1),
-        legend.position = "none")  # hide legend.... since colors are idiosyncratic
-
-
+  theme(axis.text.y = element_text(hjust = 1)) 
 
 
 
@@ -243,8 +294,13 @@ advice_full %>%
   theme_minimal(base_size = 14)
 
 source_to_belief <- lm(belief_level ~ Audiologist + `Early Interventionist` + `Friends/Family` + `Pediatrician/Primary Care Physician` + `Speech-Language Pathologist` + Teacher,
-   data = (advice_full %>% filter(!is.na(belief_level))))
+                                data = (advice_full %>% filter(!is.na(belief_level))))
 summary(source_to_belief)
+source_to_belief_random <- lmer(belief_level ~ Audiologist + `Early Interventionist` + `Friends/Family` + `Pediatrician/Primary Care Physician` + `Speech-Language Pathologist` + Teacher + (1|advice_type),
+   data = (advice_full %>% filter(!is.na(belief_level))))
+summary(source_to_belief_random)
 # add random effect for advice, and also main (?) effect of advice type 
 
 # same but by sources of belief:
+
+write_csv(advice_full, "data/wrangled/advice_full.csv")
