@@ -1,6 +1,7 @@
 library(tidyverse)
 library(janitor)
 library(lme4)
+library(ggridges)
 
 responses_2AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv")
 
@@ -112,8 +113,16 @@ advice_full <- advice_received %>%
   advice_type = str_replace_all(advice_type, "doesn t", "doesn't"),
   advice_type = str_to_sentence(advice_type)) %>%
   pivot_wider(names_from = source_type, values_from = source_value) %>%
-  mutate(across(Audiologist:Teacher, as.factor)) 
-# group advice by pro-sign, pro-spoken, anti-sign, etc.
+  mutate(across(Audiologist:Teacher, as.factor)) %>%
+  mutate(
+    advice_category = case_when(
+      advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
+      advice_type %in% proASL_advice    ~ "Pro-ASL advice",
+      advice_type %in% prospeech_advice ~ "Pro-Speech advice",
+      advice_type %in% timing_advice    ~ "Timing advice",
+      TRUE ~ "Other"
+    )
+  )
 View(advice_full)
 
 
@@ -134,6 +143,10 @@ advice_received_summary <- advice_full %>%
     )
   )
 
+advice_order <- advice_received_summary %>%
+  arrange(percentage) %>%
+  pull(advice_type)
+
 
 
 advice_colors <- setNames(
@@ -150,7 +163,7 @@ advice_colors <- setNames(
 
 
 # prevalence of different advice
-ggplot(advice_received_summary,
+prevalence_plot <- ggplot(advice_received_summary,
        aes(x = reorder(advice_type, percentage),
            y = percentage,
            fill = advice_category)) +
@@ -161,8 +174,30 @@ ggplot(advice_received_summary,
   labs(x = NULL,
        y = "Percentage of Parents") +
   theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(hjust = 1)) 
+  theme(axis.text.y = element_text(hjust = 1),
+        legend.position = "none") +
+  ggtitle("  ")
 
+belief_plot <- ggplot((advice_full %>%   mutate(advice_type = factor(advice_type, levels = advice_order)))) +
+  geom_density_ridges2(aes(y=advice_type, x=belief_level, color=advice_category, fill=advice_category), alpha = .5) +
+  theme_minimal(base_size = 14) +
+  scale_fill_manual(values = category_colors,
+                    name = "Advice Category") +
+  scale_color_manual(values = category_colors,
+                    name = "Advice Category") +
+  ylab(NULL) +
+  xlab("Belief Levels") +
+  scale_x_continuous(breaks = seq(0, 10, 1),
+                                 labels = c("Not at all", rep("", 4), "Somewhat", rep("", 4), "Strongly")) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.x = element_text(size = 8),         # smaller x tick labels
+    panel.grid.major.x = element_blank(),          # remove vertical gridlines
+    panel.grid.minor.x = element_blank()
+  )
+
+cowplot::plot_grid(prevalence_plot, belief_plot, nrow=1, rel_widths = c(.7,.3))
 
 
 advice_sources <- advice_full %>%
