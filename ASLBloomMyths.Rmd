@@ -147,7 +147,8 @@ This study was approved by the Boston University Institutional Review Board.
 Participants were users of the ASL Bloom app, and were identified and contacted because they had indicated in their account set up that they were “xxx”. Xxx users were contacted, and xxx completed the online survey. Individuals who participated in the study were given one year of access to premium app features. Participants were from the United States or Canada. See Table \@ref(tab:demographics) for participant demographics.
 
 ```{r demographics}
-table1(~ current_age + what_is_your_gender + race + which_ethnicity_best_describes_you + what_is_the_highest_level_of_education_you_have_completed, data = final_dataset)
+table <- table1(~ age_years_approx + gender + race + ethnicity + caregiver_education, data = demographics_data)
+
 ```
 
 Participants completed a series of five online surveys through Typeform. They answered questions about demographics, advice from professionals, language input, device usage, access and barriers to services, and attitudes towards deafness and sign language. Altogether, the surveys took approximately xxx minutes to complete, and xxx% of participants completed all five surveys. Responses were de-identified prior to analysis.

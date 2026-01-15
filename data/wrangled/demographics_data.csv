@@ -1,0 +1,173 @@
+submit_date_utc,database_id,gender,state,caregiver_education,future_contact,ethnicity,race,child_number,current_age,identified_age,intellectual_disability,language_disorder,learning_disorder,autism,blind_low_vision,mental_health,has_other_diagnosis,age_years_approx,diagnosis_years_approx,child_name
+2025-12-17T17:56:33Z,641287f7082a9ee22eba0cf3,Female,Illinois,Doctorate or professional degree,1,Not Hispanic or Latino,White,1,3 years,younger than six months,1,0,0,0,0,0,0,4.5,0.75,K
+2025-12-16T00:48:25Z,65052342ccb00644a077aebd,NA,Texas,Associate's degree,0,Not Hispanic or Latino,Black or African American,1,18 years or older,younger than six months,1,1,1,0,0,0,0,NA,0.75,Couryion
+2025-12-12T01:48:28Z,65e7c941097f81888f4632c3,NA,Oklahoma,Bachelor's degree,1,Not Hispanic or Latino,White,1,3 years,6 months - 1 year,0,1,0,1,0,0,0,4.5,1.5,Gideon
+2025-12-09T03:09:58Z,65c5b4b964494fe2540e1c35,NA,Minnesota,Bachelor's degree,1,Not Hispanic or Latino,White,1,2 years,younger than six months,1,0,0,0,0,0,0,3.5,0.75,June B
+2025-12-08T00:34:21Z,65e7c941097f81888f4632c3,NA,Oklahoma,Bachelor's degree,0,Not Hispanic or Latino,White,1,3 years,1 year,0,0,0,0,0,0,1,4.5,2.5,Gideon
+2025-12-04T13:23:25Z,65148507cb609f57a6f2382c,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2025-12-04T11:39:22Z,63f745ccf62e11db067754ae,Female,New Jersey,Master's degree,0,Not Hispanic or Latino,Unknown,1,1 year,NA,0,0,0,0,0,0,1,2.5,NA,W
+2025-12-04T11:26:07Z,63f745ccf62e11db067754ae,Female,NA,Master's degree,0,Not Hispanic or Latino,White,1,1 year,8 years,0,0,0,0,0,0,1,2.5,9.5,W
+2025-12-02T19:46:22Z,6519ef5930c433794b9965a2,Female,Colorado,Some college,1,Hispanic or Latino,White,1,2 years,younger than six months,0,0,0,0,0,0,1,3.5,0.75,Galilea
+2025-12-02T03:56:05Z,650b0e668d833dc68bbeca58,Female,New Jersey,Doctorate or professional degree,0,Not Hispanic or Latino,Asian or Pacific Islander,1,7 years,younger than six months,0,0,0,0,1,0,0,8.5,0.75,Ahana
+2025-11-25T02:36:15Z,642ba769f4f406527578b97e,Female,Nevada,Bachelor's degree,1,Not Hispanic or Latino,White,1,4 years,younger than six months,0,0,0,0,0,0,1,5.5,0.75,Emery
+2025-11-20T13:14:44Z,6614ec22137a93eb88eb6a36,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2025-11-20T12:53:51Z,6614ec22137a93eb88eb6a36,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2025-11-15T16:25:54Z,64ccf91779aac88074598792,Female,Maryland,Some college,1,Not Hispanic or Latino,Asian or Pacific Islander,1,10 years,younger than six months,0,0,1,0,0,0,0,11.5,0.75,Wyatt
+2025-11-11T09:31:48Z,64ad18baa4adb17266cdc04e,NA,Maryland,Master's degree,1,Not Hispanic or Latino,Black or African American,1,18 years or older,younger than six months,0,0,0,0,0,0,1,NA,0.75,Yuliia
+2025-11-07T15:17:49Z,64ad18baa4adb17266cdc04e,Male,Maryland,NA,1,Not Hispanic or Latino,Black or African American,1,18 years or older,younger than six months,0,0,0,0,0,0,1,NA,0.75,Yuliia
+2025-11-03T14:22:45Z,6577761f50c33c72a35d365a,Female,Texas,Associate's degree,1,Not Hispanic or Latino,White,1,6 years,3 years,1,0,0,0,0,0,0,7.5,4.5,Emma
+2025-10-25T17:22:18Z,6571577bd100f25e7a1e020e,NA,Washington,Bachelor's degree,0,Not Hispanic or Latino,White,1,3 years,younger than six months,1,0,0,0,0,0,0,4.5,0.75,Millie
+2025-10-23T11:25:04Z,65ab9b138db37d86e850c4a3,Female,California,Did not complete high school,1,Not Hispanic or Latino,Asian or Pacific Islander,1,18 years or older,18 years or older,0,0,0,1,0,0,0,NA,NA,"Sorry, I have no children, I am deaf"
+2025-10-20T20:28:53Z,64444126273e5f927aebd8f7,Female,Washington,Master's degree,0,Not Hispanic or Latino,White,1,13 years,3 years,0,0,0,0,0,1,0,14.5,4.5,"E, R"
+2025-10-20T20:28:53Z,64444126273e5f927aebd8f7,Female,Washington,Master's degree,0,Not Hispanic or Latino,White,2,9 years,7 years,0,0,0,0,0,0,1,10.5,8.5,R
+2025-10-17T12:00:04Z,64fe3932190f77d5fe65fe6b,Female,Arkansas,High School Diploma or equivalent,0,Hispanic or Latino,White,1,4 years,younger than six months,1,1,1,1,0,0,0,5.5,0.75,Emily marie Randleas
+2025-10-15T15:18:47Z,65947fd379f34972d1b437b2,Female,Alberta,Master's degree,0,Not Hispanic or Latino,Black or African American,1,6 years,6 months - 1 year,0,0,0,1,0,0,0,7.5,1.5,Bambam
+2025-10-13T11:42:08Z,654bc0c2f343c0238f4b9d01,NA,Georgia,Associate's degree,0,Not Hispanic or Latino,White,1,11 years,younger than six months,0,0,0,0,0,0,1,12.5,0.75,N
+2025-10-12T00:14:48Z,64ffaa2338f53b16be2cce35,Male,Pennsylvania,High School Diploma or equivalent,1,Hispanic or Latino,White,1,4 years,3 years,0,0,0,1,0,0,0,5.5,4.5,Joshua
+2025-10-11T23:31:46Z,65a6eaddec040e560115f018,Female,New York,Doctorate or professional degree,1,Not Hispanic or Latino,White,1,4 years,2 years,0,1,0,0,0,0,0,5.5,3.5,I
+2025-10-11T14:58:25Z,65f8e547bb7c5f502bf9cce8,Female,Idaho,Bachelor's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,N
+2025-10-11T13:52:48Z,665cb5e3e1255b04cfa25324,NA,Maryland,Bachelor's degree,1,Not Hispanic or Latino,White,1,4 years,NA,1,0,0,0,0,0,0,5.5,NA,Lincoln
+2025-10-09T00:47:42Z,65b58502379a924d6ba15de0,Female,North Carolina,Bachelor's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,Elouise
+2025-10-07T14:54:58Z,64e4a8a9ad9cd069d19d93f5,Female,Ontario,Associate's degree,0,Not Hispanic or Latino,White,1,6 years,2 years,0,1,0,0,0,0,0,7.5,3.5,M
+2025-10-05T03:20:47Z,64e9602e56c01fd80e9f56f5,Female,Tennessee,Associate's degree,1,Not Hispanic or Latino,White,1,9 years,1 year,1,1,0,0,0,0,0,10.5,2.5,Andrew
+2025-10-05T03:18:45Z,64f5c491e713b19e3a7e1d2c,Female,Tennessee,Bachelor's degree,1,Not Hispanic or Latino,White,1,4 years,younger than six months,1,0,0,0,0,0,0,5.5,0.75,C
+2025-10-04T23:23:53Z,6649994411caf23f7c4a62e8,Female,New York,Bachelor's degree,0,Not Hispanic or Latino,Asian or Pacific Islander,1,18 years or older,6 months - 1 year,0,0,0,0,0,0,1,NA,1.5,Romeena
+2025-10-04T21:15:42Z,642ddbec1a815f4f9ee32bb2,Female,Colorado,Bachelor's degree,1,Not Hispanic or Latino,White,1,10 years,younger than six months,0,0,0,0,0,0,1,11.5,0.75,Graham
+2025-10-04T15:51:23Z,65b58502379a924d6ba15de0,Female,North Carolina,Bachelor's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,Elouise
+2025-10-03T14:16:51Z,65a0645932f8ee832652bea7,Female,Ontario,Bachelor's degree,1,Not Hispanic or Latino,White,1,13 years,younger than six months,0,0,0,0,0,0,1,14.5,0.75,D
+2025-10-02T01:53:41Z,6649994411caf23f7c4a62e8,Female,New Jersey,Some college,1,Hispanic or Latino,Unknown,1,18 years or older,1 year,0,0,0,0,0,0,1,NA,2.5,Romeena
+2025-10-02T01:09:10Z,6649994411caf23f7c4a62e8,Female,New Jersey,Some college,0,Hispanic or Latino,Unknown,1,18 years or older,1 year,0,0,0,0,0,0,1,NA,2.5,Romeena
+2025-10-01T00:53:29Z,65b2efccd91b07be182cbb01,Female,Texas,Bachelor's degree,1,Hispanic or Latino,White,1,2 years,6 months - 1 year,0,0,0,0,1,0,0,3.5,1.5,Marco
+2025-09-30T15:35:47Z,63d34bde40d7012fbab19b57,Male,California,Associate's degree,0,Not Hispanic or Latino,White,1,18 years or older,younger than six months,0,1,0,0,0,0,0,NA,0.75,E. G.
+2025-09-30T15:22:55Z,63d34bde40d7012fbab19b57,Female,California,Bachelor's degree,1,Not Hispanic or Latino,Unknown,1,18 years or older,younger than six months,0,0,0,0,0,0,1,NA,0.75,Lello
+2025-09-30T00:20:38Z,64a343127c98225040124e16,Female,Tennessee,Master's degree,1,Not Hispanic or Latino,White,1,18 years or older,6 months - 1 year,1,0,0,0,0,0,0,NA,1.5,Laney
+2025-09-24T21:28:21Z,6621b65d99e11cc8f0074be1,NA,New York,High School Diploma or equivalent,1,Not Hispanic or Latino,White,1,6 years,younger than six months,0,1,0,0,0,0,0,7.5,0.75,Rosie
+2025-09-07T14:38:08Z,64c19b0cc3a02c7587be6131,Female,New Jersey,Master's degree,1,Not Hispanic or Latino,White,1,9 years,4 years,0,0,0,0,0,0,1,10.5,5.5,Norah
+2025-09-07T14:38:08Z,64c19b0cc3a02c7587be6131,Female,New Jersey,Master's degree,1,Not Hispanic or Latino,White,2,6 years,3 years,0,0,0,0,0,0,1,7.5,4.5,Samuel
+2025-09-07T14:38:08Z,64c19b0cc3a02c7587be6131,Female,New Jersey,Master's degree,1,Not Hispanic or Latino,White,3,3 years,3 years,0,0,0,0,0,0,1,4.5,4.5,Brynn
+2025-08-06T17:21:27Z,652da338c0192673de98a4ff,Female,Utah,Associate's degree,0,Not Hispanic or Latino,White,1,18 years or older,younger than six months,1,0,0,0,1,0,0,NA,0.75,F
+2025-08-06T14:26:25Z,652da338c0192673de98a4ff,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2025-05-10T19:04:34Z,646483cca525fad8372c0f9e,Male,Alberta,Some college,1,Not Hispanic or Latino,Multiracial,1,5 years,younger than six months,0,1,0,0,0,0,0,6.5,0.75,Scarlett
+2025-03-18T22:58:04Z,6625ec5a9f0e210a9e185588,Female,Virginia,NA,1,Not Hispanic or Latino,White,1,8 years,younger than six months,0,1,1,1,0,0,0,9.5,0.75,Kevin
+2025-03-13T15:00:03Z,66e59af552424560ae1356e4,Female,California,Bachelor's degree,0,Not Hispanic or Latino,Asian or Pacific Islander,1,18 years or older,6 months - 1 year,0,0,0,0,0,0,1,NA,1.5,Kathy
+2025-03-07T04:14:28Z,66c36f9b70bad40e9d519a7a,Female,California,Some college,0,Not Hispanic or Latino,Black or African American,1,2 years,2 years,0,1,0,0,0,0,0,3.5,3.5,J
+2025-03-05T16:16:05Z,66ba4427283f23923065649d,Male,New York,NA,0,Not Hispanic or Latino,White,1,4 years,2 years,0,1,0,0,0,0,0,5.5,3.5,Damon
+2025-03-05T00:43:51Z,66767b8c80fd179da52a08ee,Female,Tennessee,NA,1,NA,White,1,6 years,1 year,1,0,0,1,1,0,0,7.5,2.5,leena
+2025-03-04T14:34:26Z,66743024fbdcb5b15c95ac89,Female,Illinois,Bachelor's degree,0,Hispanic or Latino,Multiracial,1,13 years,6 months - 1 year,1,1,0,0,1,0,0,14.5,1.5,MC
+2025-03-04T14:23:46Z,66cbe2187aa95f86142fc3a7,Female,Massachusetts,Bachelor's degree,0,Hispanic or Latino,Black or African American,1,2 years,younger than six months,0,0,0,0,0,0,1,3.5,0.75,Ruby
+2025-03-04T14:18:05Z,66731333fbdcb5b15c8ce6df,Female,Oklahoma,NA,0,Not Hispanic or Latino,White,1,9 years,younger than six months,0,0,1,0,0,1,0,10.5,0.75,Micah
+2025-03-04T13:13:16Z,66ae25906136dfc5a7e6bb59,Male,Arizona,Bachelor's degree,1,NA,Black or African American,1,6 years,5 years,0,0,0,0,0,0,1,7.5,6.5,Sam
+2025-03-04T13:13:16Z,66ae25906136dfc5a7e6bb59,Male,Arizona,Bachelor's degree,1,NA,Black or African American,2,4 years,3 years,0,0,0,0,0,0,1,5.5,4.5,John
+2025-03-04T12:29:49Z,66e00c612e82a90d02923436,NA,Minnesota,NA,0,Not Hispanic or Latino,White,1,3 years,2 years,0,0,0,0,0,0,1,4.5,3.5,G
+2025-03-04T12:02:59Z,671ef5f2e27b72cae3fd8a31,Female,Georgia,Bachelor's degree,1,Not Hispanic or Latino,Asian or Pacific Islander,1,2 years,1 year,0,1,0,0,0,0,0,3.5,2.5,Hudson
+2025-03-04T11:54:07Z,669685db6660b13bf5cb615a,Female,Maine,Master's degree,1,Not Hispanic or Latino,White,1,6 years,younger than six months,0,0,0,0,0,0,1,7.5,0.75,Ansel
+2025-03-04T10:44:58Z,66929cd8c3413a29c9ec0a37,Female,Virginia,Some college,1,Not Hispanic or Latino,Black or African American,1,10 years,younger than six months,1,0,0,0,0,0,0,11.5,0.75,A
+2025-02-27T02:53:48Z,6452ec5b0e915a1d92a3d263,Female,Nevada,Master's degree,1,Not Hispanic or Latino,White,1,14 years,6 months - 1 year,0,0,0,0,0,0,1,15.5,1.5,Bella
+2025-02-27T02:53:48Z,6452ec5b0e915a1d92a3d263,Female,Nevada,Master's degree,1,Not Hispanic or Latino,White,2,8 years,younger than six months,0,0,0,0,0,0,1,9.5,0.75,Chloe
+2025-02-24T18:08:06Z,66202f9be790ae9b9554d1a1,Female,Ontario,Bachelor's degree,0,Not Hispanic or Latino,Asian or Pacific Islander,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,Brooke
+2025-02-24T17:31:07Z,66be6864fd20be31c9862beb,Female,Massachusetts,Bachelor's degree,1,Not Hispanic or Latino,White,1,4 years,3 years,0,0,0,0,0,0,1,5.5,4.5,Macie
+2025-02-22T22:20:10Z,64bb410b9041debaba47509a,NA,Hawaii,Some college,0,Not Hispanic or Latino,Asian or Pacific Islander,1,14 years,NA,1,0,0,0,0,0,0,15.5,NA,Jacob
+2025-02-22T05:09:53Z,66217dbf99e11cc8f00570d3,NA,Oklahoma,Bachelor's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,1,0,0,0,0,0,0,2.5,0.75,Judah
+2025-02-21T00:13:41Z,65ebcfc99f31cee045ed37b3,Female,Michigan,Associate's degree,0,Not Hispanic or Latino,White,1,18 years or older,17 years,0,0,0,0,0,0,1,NA,20,E
+2025-02-20T12:45:04Z,663264738eb617dc07ca3890,Male,Minnesota,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,0,0,0,0,0,0,1,1.5,0.75,Quinn
+2025-02-18T20:07:10Z,6532bbb33648b02ba60be5b2,Male,Oregon,Some college,1,Hispanic or Latino,Unknown,1,2 years,1 year,0,0,0,0,0,0,1,3.5,2.5,Esperanza
+2025-02-18T14:14:02Z,66971aa46660b13bf5d16d51,Female,Pennsylvania,Bachelor's degree,0,Not Hispanic or Latino,White,1,2 years,younger than six months,0,0,0,0,0,0,1,3.5,0.75,Avelyn
+2025-02-14T19:28:54Z,6464468e57b28eb5294b0136,Female,British Columbia,Some college,0,Not Hispanic or Latino,"Native American, American Indian, or Alaska Native",1,16 years,1 year,1,0,0,0,0,0,0,17.5,2.5,J
+2025-02-14T16:03:41Z,653ef861ffb46d6777823678,Female,Utah,Master's degree,0,Not Hispanic or Latino,White,1,7 years,5 years,0,0,0,0,0,0,1,8.5,6.5,Lizzy
+2025-02-14T12:44:17Z,6713bc5049a47bcaabeab00a,Female,Texas,Bachelor's degree,1,Not Hispanic or Latino,White,1,4 years,younger than six months,0,0,0,0,0,1,0,5.5,0.75,Faith
+2025-02-12T20:18:42Z,66e436f17a2dc4c65934a7d3,Female,Ohio,Bachelor's degree,0,Not Hispanic or Latino,White,1,17 years,16 years,0,0,0,0,1,0,0,20,17.5,T
+2025-02-09T16:55:56Z,66a2dbcd04532e1af8705926,NA,Alabama,Some college,0,Not Hispanic or Latino,Multiracial,1,8 years,younger than six months,1,1,1,1,0,0,0,9.5,0.75,Z. Harris
+2025-02-09T16:55:56Z,66a2dbcd04532e1af8705926,NA,Alabama,Some college,0,Not Hispanic or Latino,Multiracial,2,3 years,younger than six months,1,1,0,1,0,0,0,4.5,0.75,Z. Winston
+2025-02-07T04:07:43Z,66c14e597cef40838d194aef,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2025-02-06T18:02:58Z,66b979bd2e2a14982d1303f6,Male,Georgia,Associate's degree,0,Not Hispanic or Latino,Multiracial,1,18 years or older,6 months - 1 year,0,0,0,0,0,0,1,NA,1.5,Cordell
+2025-02-06T12:45:50Z,66979972654a897d0e2cb0c1,Female,Newfoundland and Labrador,Associate's degree,1,Not Hispanic or Latino,White,1,8 years,2 years,0,0,1,1,0,0,0,9.5,3.5,W
+2025-02-06T11:34:25Z,66756ec75adb3da2c4a0eefa,Female,Ohio,Master's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,Eli
+2025-02-06T11:20:17Z,666b7d708c04233511b402d6,Female,North Carolina,High School Diploma or equivalent,1,Not Hispanic or Latino,Black or African American,1,9 years,younger than six months,1,1,0,0,0,0,0,10.5,0.75,Sahaven
+2025-02-06T00:57:36Z,654daaf29a63b82432db1c38,Female,Texas,Bachelor's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,1,0,0,0,1,0,0,2.5,0.75,K
+2025-02-06T00:16:03Z,66ecb9c5ff100c22cfbb9d8a,Female,Georgia,NA,1,Not Hispanic or Latino,White,1,10 years,5 years,0,0,0,0,0,0,1,11.5,6.5,Natty
+2025-02-06T00:13:54Z,66abe232c5a7d40eb8537757,Female,North Carolina,NA,1,Not Hispanic or Latino,White,1,11 years,younger than six months,1,0,1,0,0,0,0,12.5,0.75,Taymar ShaLee
+2025-02-05T23:41:20Z,6733b57ea3762d89a668ae4e,Male,Louisiana,Bachelor's degree,0,Not Hispanic or Latino,White,1,1 year,6 months - 1 year,0,0,0,0,0,0,1,2.5,1.5,Charles
+2025-02-05T22:11:15Z,643d8fe10a0fd80fb41f6114,Female,Colorado,Master's degree,1,Not Hispanic or Latino,White,1,5 years,younger than six months,1,1,0,0,0,0,0,6.5,0.75,B
+2025-02-05T22:07:10Z,66fd98d90d850ab202c1bcb7,Female,California,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 years,2 years,0,0,0,0,0,0,1,7.5,3.5,G
+2025-02-05T21:56:28Z,66f2144b6f15528189d6cd88,Female,California,Master's degree,1,Not Hispanic or Latino,White,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,C
+2025-02-05T21:05:54Z,672038e2f91b1d95e4869f41,Male,British Columbia,Master's degree,1,Not Hispanic or Latino,Asian or Pacific Islander,1,12 years,younger than six months,0,0,0,0,0,1,0,13.5,0.75,L
+2025-02-05T20:20:06Z,666c661a039f216e34693fa8,NA,Florida,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,0,0,0,0,0,0,1,1.5,0.75,Chloe
+2025-02-05T20:01:03Z,66e44fab7a2dc4c659353ed2,Female,North Carolina,Bachelor's degree,1,Not Hispanic or Latino,Unknown,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,Shepherd
+2025-02-05T19:49:32Z,668621117213821609a0dd3d,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2025-02-05T19:28:40Z,669dcb5ee27e96954d5286f6,Female,New York,Bachelor's degree,1,Not Hispanic or Latino,White,1,5 years,younger than six months,0,0,0,0,0,0,1,6.5,0.75,Charlie
+2025-02-05T19:28:18Z,66e27c36d65f0ffe86f20031,Female,Colorado,Bachelor's degree,0,Hispanic or Latino,Multiracial,1,4 years,younger than six months,0,0,0,0,0,0,1,5.5,0.75,A
+2025-02-05T18:50:30Z,6689902bf63bed9100649870,Female,California,Some college,1,Not Hispanic or Latino,Multiracial,1,11 years,6 months - 1 year,0,0,1,0,0,0,0,12.5,1.5,Deon
+2025-02-05T18:49:35Z,66b524fbab740711001a2fc3,Female,West Virginia,Some college,0,Not Hispanic or Latino,White,1,9 years,2 years,0,0,0,0,0,0,1,10.5,3.5,Jack
+2025-02-05T17:31:50Z,6684b5ed95b89a0c01b8629d,Female,Wisconsin,Master's degree,1,Not Hispanic or Latino,White,1,3 years,younger than six months,0,1,0,0,0,0,0,4.5,0.75,Ezra
+2025-02-05T17:30:19Z,66be46ef7ea1d70a7ed60b69,Female,Georgia,Did not complete high school,1,Not Hispanic or Latino,Black or African American,1,8 years,4 years,0,1,0,1,0,0,0,9.5,5.5,Amya
+2025-02-05T17:30:19Z,66be46ef7ea1d70a7ed60b69,Female,Georgia,Did not complete high school,1,Not Hispanic or Latino,Black or African American,2,4 years,4 years,0,1,1,1,0,0,0,5.5,5.5,Kay
+2025-02-05T17:30:19Z,66be46ef7ea1d70a7ed60b69,Female,Georgia,Did not complete high school,1,Not Hispanic or Latino,Black or African American,3,2 years,2 years,1,1,1,1,0,1,0,3.5,3.5,Cupcake
+2025-02-05T17:30:19Z,66be46ef7ea1d70a7ed60b69,Female,Georgia,Did not complete high school,1,Not Hispanic or Latino,Black or African American,4,5 years,3 years,0,1,0,0,0,0,0,6.5,4.5,Zay
+2025-02-05T17:30:19Z,66be46ef7ea1d70a7ed60b69,Female,Georgia,Did not complete high school,1,Not Hispanic or Latino,Black or African American,5,6 months - 1 year,6 months - 1 year,0,1,0,0,0,0,0,1.5,1.5,Aceson
+2025-02-05T17:17:16Z,66801c31e7bbbcaf07cc7616,Female,Florida,Some college,1,Not Hispanic or Latino,Black or African American,1,2 years,1 year,0,0,0,0,0,0,1,3.5,2.5,Gwen
+2025-02-05T16:57:50Z,66c0130e01c0c1561314ce75,Female,Colorado,Some college,1,Not Hispanic or Latino,White,1,8 years,6 years,0,0,0,0,0,0,1,9.5,7.5,Sophie
+2025-02-05T16:57:50Z,66c0130e01c0c1561314ce75,Female,Colorado,Some college,1,Not Hispanic or Latino,White,2,3 years,younger than six months,1,1,1,0,0,0,0,4.5,0.75,Wyatt
+2025-02-05T16:46:36Z,66d851217c14b4e28b08250a,Female,Massachusetts,Bachelor's degree,0,Not Hispanic or Latino,Multiracial,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,W
+2025-02-05T16:37:32Z,6696cd462c89a7c797a1582e,Female,Oklahoma,Some college,1,Not Hispanic or Latino,White,1,2 years,younger than six months,1,0,0,0,0,0,0,3.5,0.75,Ashirah
+2025-02-05T16:26:53Z,66731f50906ee22e7adac8e4,Female,Texas,High School Diploma or equivalent,1,Hispanic or Latino,White,1,15 years,younger than six months,0,0,0,0,1,0,0,16.5,0.75,Omar O.
+2025-02-05T16:26:53Z,66731f50906ee22e7adac8e4,Female,Texas,High School Diploma or equivalent,1,Hispanic or Latino,White,2,9 years,younger than six months,0,0,0,0,1,0,0,10.5,0.75,Sarah O.
+2025-02-05T16:14:14Z,65de570b982b1a2093d733da,Female,California,Some college,0,Hispanic or Latino,White,1,18 years or older,younger than six months,0,0,0,0,0,0,1,NA,0.75,L
+2025-02-05T16:03:03Z,66d37aef3c1be2fc7f112d56,Female,Ontario,Some college,0,Not Hispanic or Latino,Unknown,1,11 years,6 months - 1 year,0,0,0,0,0,0,1,12.5,1.5,Stevano
+2025-02-05T15:54:13Z,66864d3b77fd9bf2c78973c1,Female,Missouri,Bachelor's degree,1,Not Hispanic or Latino,White,1,3 years,younger than six months,0,0,0,0,0,0,1,4.5,0.75,Juliet
+2025-02-05T15:49:53Z,66bc978ba0bee0028dc91768,NA,Michigan,Master's degree,1,Not Hispanic or Latino,White,1,8 years,5 years,0,0,0,0,0,0,1,9.5,6.5,Owen
+2025-02-05T15:31:10Z,669adc5fa39ebbec7772dad7,Female,Virginia,NA,0,Not Hispanic or Latino,White,1,1 year,younger than six months,0,0,0,0,0,0,1,2.5,0.75,JJ
+2025-02-05T15:24:11Z,66b661ad27496dbccfb092f8,Female,Washington,Associate's degree,1,Hispanic or Latino,White,1,5 years,3 years,1,1,1,1,0,0,0,6.5,4.5,B
+2025-02-05T15:24:20Z,66996c91ad5f4ba74ac00794,Female,Missouri,Associate's degree,1,Not Hispanic or Latino,White,1,11 years,younger than six months,1,0,1,0,0,0,0,12.5,0.75,Asher
+2025-02-05T15:23:56Z,66f82049832d7602db45ca7c,Female,Idaho,Doctorate or professional degree,0,Not Hispanic or Latino,White,1,6 years,5 years,0,0,0,0,0,0,1,7.5,6.5,jesse
+2025-02-05T15:21:58Z,66fc3b6a4217a2bec922e22c,Female,Ontario,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,0,0,0,0,0,0,1,1.5,0.75,Max
+2025-02-05T15:19:58Z,6615dbea99712a1da67e2311,NA,Indiana,Bachelor's degree,1,Not Hispanic or Latino,Multiracial,1,11 years,younger than six months,0,1,0,1,0,0,0,12.5,0.75,Mikey
+2025-02-05T15:17:43Z,667637874d66a5c62e7abfac,Female,California,Some college,1,Hispanic or Latino,White,1,6 years,younger than six months,0,0,0,0,0,0,1,7.5,0.75,Andrew
+2025-02-05T15:14:03Z,6697ec02654a897d0e2ee8bd,Female,Kansas,Some college,1,Not Hispanic or Latino,Unknown,1,5 years,younger than six months,0,0,1,0,0,1,0,6.5,0.75,Adelaide
+2025-02-05T15:11:04Z,6677be8f5ea022b30e561e90,Female,Texas,High School Diploma or equivalent,1,Hispanic or Latino,Unknown,1,4 years,younger than six months,0,0,0,1,0,0,0,5.5,0.75,Hudson Bailey
+2025-02-05T15:09:37Z,667733be5ea022b30e508948,Female,New Jersey,Bachelor's degree,1,Hispanic or Latino,White,1,6 years,younger than six months,0,0,0,0,0,0,1,7.5,0.75,Kendal
+2025-02-05T15:02:26Z,66bbe41b574412c559c7ce77,Female,Louisiana,Some college,1,Not Hispanic or Latino,White,1,7 years,3 years,1,1,1,1,0,1,0,8.5,4.5,C
+2025-02-05T14:57:33Z,66b67be8935777bf4658055e,Female,Texas,Associate's degree,0,Not Hispanic or Latino,White,1,16 years,11 years,0,0,0,0,0,0,1,17.5,12.5,Reagan
+2025-02-05T14:55:04Z,66f437ac347334849ba008bb,NA,North Carolina,Master's degree,1,Not Hispanic or Latino,White,1,5 years,1 year,1,1,0,0,0,0,0,6.5,2.5,Jacob
+2025-02-05T14:55:40Z,66c2a4af615096a85cf26f93,Female,California,Associate's degree,1,Hispanic or Latino,White,1,9 years,4 years,1,1,1,1,0,0,0,10.5,5.5,Harper
+2025-02-05T14:45:30Z,667739945ea022b30e50cc5e,Female,Virginia,NA,1,Not Hispanic or Latino,White,1,2 years,1 year,0,0,0,0,0,0,1,3.5,2.5,Jace
+2025-01-17T10:40:05Z,677f1c8d21ec897b9f5adaf0,Male,New York,Master's degree,1,Hispanic or Latino,Unknown,1,7 years,younger than six months,0,0,0,0,0,1,0,8.5,0.75,H
+2025-01-05T01:30:35Z,644c135b4d97337e4ccc4562,NA,Ontario,Bachelor's degree,1,Not Hispanic or Latino,White,1,2 years,younger than six months,1,0,0,0,0,0,0,3.5,0.75,Oliver
+2024-11-09T13:40:33Z,6724d9debce6e8bc17f530af,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2024-11-08T12:26:09Z,6722a6aefc1e1b6c4b5fbd7d,NA,Ohio,Bachelor's degree,1,Not Hispanic or Latino,White,1,2 years,younger than six months,0,0,0,0,0,0,1,3.5,0.75,Olivia
+2024-10-26T18:28:37Z,662c19e9e696d9cfc46d92a9,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2024-10-23T21:42:35Z,665618c71764dfe73cd237d9,Female,Ontario,NA,1,Not Hispanic or Latino,White,1,4 years,4 years,0,0,0,0,0,0,1,5.5,5.5,B
+2024-10-23T21:42:35Z,665618c71764dfe73cd237d9,Female,Ontario,NA,1,Not Hispanic or Latino,White,2,6 months - 1 year,younger than six months,0,0,0,0,0,0,1,1.5,0.75,S
+2024-10-21T08:46:50Z,66f3b8b391f338ee447d2fc4,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2024-10-14T19:40:22Z,67082ac42df0ed3f2e5d5f73,Female,Illinois,Some college,1,Hispanic or Latino,Black or African American,1,9 years,younger than six months,0,0,0,0,0,0,1,10.5,0.75,Layla
+2024-10-10T19:26:08Z,6702af927459b243d64cb55b,Female,Pennsylvania,Bachelor's degree,1,Not Hispanic or Latino,White,1,10 years,younger than six months,1,0,1,0,1,0,0,11.5,0.75,M
+2024-10-04T20:27:43Z,66f5bcb10e098dc17f6b04fb,NA,Texas,Some college,0,Not Hispanic or Latino,White,1,2 years,2 years,1,1,0,1,1,0,0,3.5,3.5,Calista
+2024-10-02T15:55:56Z,66f7c4c05e7aab2485932c4c,Female,Missouri,Some college,1,Not Hispanic or Latino,White,1,3 years,2 years,0,0,0,1,0,0,0,4.5,3.5,Kennedy
+2024-09-25T22:12:31Z,66ef0fa20620613e72416a6e,Female,Oregon,Master's degree,1,Not Hispanic or Latino,White,1,3 years,3 years,0,0,0,0,0,0,1,4.5,4.5,John
+2024-09-23T13:10:10Z,66c26c4d7cef40838d202304,Female,Georgia,Bachelor's degree,1,Not Hispanic or Latino,White,1,8 years,4 years,0,0,1,0,0,0,0,9.5,5.5,Keegan
+2024-09-22T10:13:29Z,66e2f7634796825abb8bfa2e,NA,NA,NA,NA,NA,Unknown,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+2024-09-18T03:34:26Z,66dfbcb46000e4d04b5a65b3,Female,Wisconsin,Bachelor's degree,1,Not Hispanic or Latino,White,1,2 years,younger than six months,0,0,0,0,0,0,1,3.5,0.75,M
+2024-09-15T03:47:31Z,66da7261cf761e93c98b467e,Female,Washington,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,1,1,0,0,0,0,0,1.5,0.75,J
+2024-09-14T19:54:17Z,66e0a16af82844de28f254e7,Female,California,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,0,0,0,0,0,0,1,1.5,0.75,Penny
+2024-09-14T08:18:17Z,66dfbcb46000e4d04b5a65b3,Female,Wisconsin,Bachelor's degree,0,Not Hispanic or Latino,White,1,2 years,younger than six months,0,0,0,0,0,0,1,3.5,0.75,M
+2024-09-12T19:31:10Z,66c85de4598babfe2195e692,Female,Kentucky,High School Diploma or equivalent,1,Not Hispanic or Latino,Unknown,1,11 years,younger than six months,0,1,0,0,0,0,0,12.5,0.75,Curtis Gabriel
+2024-09-12T19:31:10Z,66c85de4598babfe2195e692,Female,Kentucky,High School Diploma or equivalent,1,Not Hispanic or Latino,Unknown,2,10 years,younger than six months,0,0,1,1,0,0,0,11.5,0.75,Jensen Dean
+2024-09-08T09:21:31Z,6612078bcd1d8e44ef812d33,Female,Oklahoma,Master's degree,1,Hispanic or Latino,White,1,3 years,younger than six months,0,0,0,0,0,0,1,4.5,0.75,MJ
+2024-09-08T06:59:06Z,66da7261cf761e93c98b467e,Female,Washington,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,1,1,0,0,0,0,0,1.5,0.75,J
+2024-09-08T02:16:45Z,669dac4ce27e96954d51074e,Female,Florida,Bachelor's degree,1,Hispanic or Latino,White,1,2 years,6 months - 1 year,0,0,0,0,0,0,1,3.5,1.5,Tauriel
+2024-09-01T12:25:59Z,66cdcf87fadb3e54edf123ff,Male,Georgia,NA,1,Not Hispanic or Latino,White,1,16 years,2 years,1,1,0,0,0,0,0,17.5,3.5,Olivia
+2024-09-01T01:19:27Z,66c7aae9598babfe21910f8e,Female,Washington,High School Diploma or equivalent,1,Not Hispanic or Latino,White,1,2 years,1 year,0,0,0,0,0,0,1,3.5,2.5,Felix
+2024-08-27T18:32:51Z,66c81d5c2383b4588d0c9e75,Female,New Mexico,Bachelor's degree,0,Hispanic or Latino,"Native American, American Indian, or Alaska Native",1,2 years,younger than six months,0,0,0,0,1,0,0,3.5,0.75,Eli
+2024-08-21T20:10:21Z,65d5732ff80378bad30a5549,Female,Texas,Bachelor's degree,1,Not Hispanic or Latino,Black or African American,1,12 years,2 years,0,1,0,0,0,0,0,13.5,3.5,Londyn
+2024-08-21T02:57:05Z,66be8d3d76b094290cc9968b,Female,Hawaii,Bachelor's degree,1,Not Hispanic or Latino,White,1,younger than six months,younger than six months,0,0,0,0,0,0,1,0.75,0.75,Tulsi
+2024-08-18T10:45:46Z,65d5732ff80378bad30a5549,Female,Texas,Bachelor's degree,1,Not Hispanic or Latino,Black or African American,1,12 years,2 years,0,1,0,0,0,0,0,13.5,3.5,Lea
+2024-08-17T21:18:50Z,66b4f253ab7407110018647c,Female,New Jersey,Bachelor's degree,1,Not Hispanic or Latino,White,1,6 months - 1 year,younger than six months,0,0,0,0,0,0,1,1.5,0.75,M
+2024-08-14T00:51:13Z,66b642fc27496dbccfaf9059,Female,North Carolina,Master's degree,1,Not Hispanic or Latino,White,1,6 years,2 years,0,1,0,0,0,0,0,7.5,3.5,Bo
+2024-08-05T17:35:48Z,667c14b4c9222bd79f783459,Female,NA,Did not complete high school,1,Hispanic or Latino,Asian or Pacific Islander,1,17 years,6 months - 1 year,0,1,0,0,0,0,0,20,1.5,Swikriti khadka
+2024-08-05T06:51:16Z,6669a1f32fd4ffae8823f798,Female,Kansas,Some college,0,Not Hispanic or Latino,Unknown,1,8 years,7 years,0,0,1,0,0,0,0,9.5,8.5,Sparta
+2024-08-05T01:49:19Z,667dcc5deae72e17d02edd02,Female,South Carolina,Some college,1,Not Hispanic or Latino,White,1,10 years,6 months - 1 year,1,0,0,0,0,0,0,11.5,1.5,Lillian
+2024-08-03T00:23:56Z,667b8a1dc9222bd79f7497cb,NA,Washington,Master's degree,0,Not Hispanic or Latino,White,1,4 years,2 years,0,0,0,0,0,0,1,5.5,3.5,F
+2024-08-02T22:26:19Z,667e0d2907d785a8f32b71de,Female,Texas,Bachelor's degree,0,Not Hispanic or Latino,Black or African American,1,4 years,younger than six months,0,1,0,1,0,0,0,5.5,0.75,Mia
+2024-08-02T17:15:26Z,667ca0eaa711b40373928e52,Female,Utah,Master's degree,0,Not Hispanic or Latino,White,1,2 years,2 years,0,0,0,0,0,0,1,3.5,3.5,Peter
+2024-08-02T15:58:08Z,667e0d2907d785a8f32b71de,Female,Texas,Bachelor's degree,0,Not Hispanic or Latino,Black or African American,1,4 years,younger than six months,0,1,0,1,0,0,0,5.5,0.75,Mia
+2024-08-01T02:47:18Z,66973e83654a897d0e2ad843,Male,New Jersey,High School Diploma or equivalent,0,Hispanic or Latino,White,1,11 years,younger than six months,0,0,0,0,0,0,1,12.5,0.75,Natalie
+2024-07-25T13:41:42Z,66a2474aaadb3c0c3664c03b,Female,Florida,Bachelor's degree,NA,Hispanic or Latino,Asian or Pacific Islander,1,2 years,1 year,0,1,0,0,0,1,0,3.5,2.5,Kristina

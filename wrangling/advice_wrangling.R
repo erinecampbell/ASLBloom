@@ -122,8 +122,18 @@ advice_full <- advice_received %>%
       advice_type %in% timing_advice    ~ "Timing advice",
       TRUE ~ "Other"
     )
-  )
-View(advice_full)
+  ) %>%
+  mutate(
+    number_sources = rowSums(across(
+        c(
+          Teacher,
+          Audiologist,
+          `Pediatrician/Primary Care Physician`,
+          `Speech-Language Pathologist`,
+          `Early Interventionist`,
+          `Friends/Family`),
+        ~ .x == "Yes"), na.rm = TRUE))
+write_csv(advice_full, "data/wrangled/advice_full.csv")
 
 
 
@@ -328,14 +338,13 @@ advice_full %>%
   ) +
   theme_minimal(base_size = 14)
 
-source_to_belief <- lm(belief_level ~ Audiologist + `Early Interventionist` + `Friends/Family` + `Pediatrician/Primary Care Physician` + `Speech-Language Pathologist` + Teacher,
-                                data = (advice_full %>% filter(!is.na(belief_level))))
+
+
+source_to_belief <- lm(belief_level ~ Audiologist + `Early Interventionist` + `Friends/Family` + `Pediatrician/Primary Care Physician` + `Speech-Language Pathologist` + Teacher + advice_category,
+                       data = (advice_full %>% filter(!is.na(belief_level))))
 summary(source_to_belief)
-source_to_belief_random <- lmer(belief_level ~ Audiologist + `Early Interventionist` + `Friends/Family` + `Pediatrician/Primary Care Physician` + `Speech-Language Pathologist` + Teacher + (1|advice_type),
+source_to_belief_random <- lmer(belief_level ~ Audiologist + `Early Interventionist` + `Friends/Family` + `Pediatrician/Primary Care Physician` + `Speech-Language Pathologist` + Teacher + advice_category + (1|advice_type),
    data = (advice_full %>% filter(!is.na(belief_level))))
 summary(source_to_belief_random)
-# add random effect for advice, and also main (?) effect of advice type 
 
-# same but by sources of belief:
 
-write_csv(advice_full, "data/wrangled/advice_full.csv")

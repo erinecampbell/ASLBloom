@@ -1,0 +1,793 @@
+---
+title: "Stat Tests 2"
+author: "Josiah Shaffer"
+date: "`r Sys.Date()`"
+output: html_document
+---
+```{r}
+library(tidyverse)
+library(janitor)
+library(table1)
+# Read and clean the data
+Demographics_raw <- read_csv("data/raw/responses_1Demographics.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+# Define age levels for consistent ordering
+age_levels <- c(
+  "no response",
+  "younger than six months",
+  "6 months - 1 year",
+  "1 year",
+  "2 years",
+  "3 years",
+  "4 years",
+  "5 years",
+  "6 years",
+  "7 years",
+  "8 years",
+  "9 years",
+  "10 years",
+  "11 years",
+  "12 years",
+  "13 years",
+  "14 years",
+  "15 years",
+  "16 years",
+  "17 years",
+  "18 years or older"
+)
+
+age_map <- c(
+  "younger than six months" = 0.25,
+  "6 months - 1 year" = 0.75,
+  "1 year" = 1.5,
+  "2 years" = 2.5,
+  "3 years" = 3.5,
+  "4 years" = 4.5,
+  "5 years" = 5.5,
+  "6 years" = 6.5,
+  "7 years" = 7.5,
+  "8 years" = 8.5,
+  "9 years" = 9.5,
+  "10 years" = 10.5,
+  "11 years" = 11.5,
+  "12 years" = 12.5,
+  "13 years" = 13.5,
+  "14 years" = 14.5,
+  "15 years" = 15.5,
+  "16 years" = 16.5,
+  "17 years" = 17.5,
+  "18 years or older" = 20
+)
+
+education_levels <- c(
+  "Did not complete high school",
+  "High School Diploma or equivalent",
+  "Some college",
+  "Associate's degree",
+  "Bachelor's degree",
+  "Master's degree",
+  "Doctorate or professional degree"
+)
+
+race_cols <- c(
+  "asian_or_pacific_islander",
+  "black_or_african_american",
+  "native_american_american_indian_or_alaska_native",
+  "native_hawaiian_or_other_pacific_islander",
+  "white"
+)
+
+
+parent_data <- Demographics_raw %>%
+  select(
+    submit_date_utc,
+    database_id,
+    gender = what_is_your_gender,
+    state = `which_state_do_you_and_your_family_live_in`,
+    caregiver_education = `what_is_the_highest_level_of_education_you_have_completed`,
+    future_contact = `would_you_like_the_research_team_to_contact_you_about_future_research_studies_you_might_be_eligible_for`,
+    `asian_or_pacific_islander`:white,
+    ethnicity = which_ethnicity_best_describes_you
+  ) %>%
+  distinct(database_id, submit_date_utc, .keep_all = TRUE) %>%
+  mutate(across(all_of(race_cols), ~ na_if(as.character(.x), ""))) %>%
+  rowwise() %>%
+  mutate(
+    selected_races = list(na.omit(c_across(all_of(
+      race_cols
+    )))),
+    n_races = length(selected_races),
+    race = case_when(
+      n_races == 0 ~ "Unknown",
+      n_races == 1 ~ selected_races[1],
+      n_races > 1  ~ "Multiracial"
+    ) %>% as.character()
+  ) %>%
+  ungroup() %>%
+  select(-selected_races,
+         -n_races,
+         -(asian_or_pacific_islander:white)) %>%
+  mutate(caregiver_education = factor(
+      caregiver_education, levels = education_levels,
+      ordered = TRUE))
+
+
+# Create child-level dataset
+child_names <- Demographics_raw %>%
+  select(
+    database_id,
+    submit_date_utc,
+    # These are the exact column names from the CSV
+    child1_name = what_is_your_childs_name_if_you_have_multiple_children_start_with_your_oldest_deaf_hard_of_hearing_child,
+    child2_name = what_is_your_second_deaf_hard_of_hearing_childs_name,
+    child3_name = what_is_your_third_deaf_hard_of_hearing_childs_name,
+    child4_name = what_is_your_fourth_deaf_hard_of_hearing_childs_name,
+    child5_name = what_is_your_fifth_deaf_hard_of_hearing_childs_name
+  ) %>%
+  pivot_longer(
+    cols = starts_with("child"),
+    names_to = "child_number_str",
+    values_to = "child_name",
+    names_pattern = "child(\\d)_name"
+  ) %>%
+  mutate(child_number = as.integer(child_number_str)) %>%
+  select(-child_number_str) %>%
+  # Remove empty child names
+  filter(
+    !is.na(child_name) &
+      child_name != "" &
+      !child_name %in% c("___", "____", "_____", "no response")
+  )
+
+
+child_related_columns <- names(Demographics_raw)[
+  str_detect(
+    names(Demographics_raw),
+    "how_old|autism_|blind_low_vision_|language_related|learning_related|mental_health|intellectual_disability"
+  )
+]
+
+all_child_data <- Demographics_raw %>%
+  select(database_id, submit_date_utc, all_of(child_related_columns)) %>%
+  pivot_longer(
+    cols = -c(database_id, submit_date_utc),
+    names_to = "question",
+    values_to = "response"
+  ) %>%
+  filter(!is.na(response) & response != "") %>%
+  # Extract child number from question names
+  mutate(
+    child_number = case_when(
+      str_detect(question, "field_bf01c1c2") ~ 1,
+      str_detect(question, "field_b66a8972") ~ 2,
+      str_detect(question, "field_c8389149") ~ 3,
+      str_detect(question, "field_5607f66f") ~ 4,
+      str_detect(question, "field_a8fb4b30") ~ 5,
+      # For diagnosis columns with numbers
+      str_detect(
+        question,
+        "autism_19|vision_20|disorder_21|dyscalculia_22|ptsd_23|delay_24"
+      ) ~ 1,
+      str_detect(
+        question,
+        "autism_27|vision_28|disorder_29|dyscalculia_30|ptsd_31|delay_32"
+      ) ~ 2,
+      str_detect(
+        question,
+        "autism_35|vision_36|disorder_37|dyscalculia_38|ptsd_39|delay_40"
+      ) ~ 3,
+      str_detect(
+        question,
+        "autism_43|vision_44|disorder_45|dyscalculia_46|ptsd_47|delay_48"
+      ) ~ 4,
+      str_detect(
+        question,
+        "autism_51|vision_52|disorder_53|dyscalculia_54|ptsd_55|delay_56"
+      ) ~ 5,
+      TRUE ~ NA_real_
+    ),
+    question_type = case_when(
+      str_detect(question, "how_old_is") ~ "current_age",
+      str_detect(question, "how_old_was") ~ "identified_age",
+      str_detect(question, "^autism_") ~ "autism",
+      str_detect(question, "^blind_low_vision_") ~ "blind_low_vision",
+      str_detect(question, "^language_related_diagnosis_") ~ "language_disorder",
+      str_detect(question, "^learning_related_diagnosis_") ~ "learning_disorder",
+      str_detect(question, "^mental_health_related_diagnosis_") ~ "mental_health",
+      str_detect(
+        question,
+        "^intellectual_disability_global_developmental_delay_"
+      ) ~ "intellectual_disability",
+      TRUE ~ "other"
+    )
+  ) %>%
+  filter(!is.na(child_number)) %>%
+  # Remove duplicates
+  distinct(database_id,
+           submit_date_utc,
+           child_number,
+           question_type,
+           .keep_all = TRUE) %>%
+  select(-question) %>%
+  # Pivot wider to get one row per child
+  pivot_wider(
+    id_cols = c(database_id, submit_date_utc, child_number),
+    names_from = question_type,
+    values_from = response
+  ) %>%
+  mutate(
+    language_disorder = ifelse(!is.na(language_disorder) &
+                                 language_disorder != "", 1, 0),
+    autism = ifelse(!is.na(autism) & autism != "", 1, 0),
+    mental_health = ifelse(!is.na(mental_health) &
+                             mental_health != "", 1, 0),
+    intellectual_disability = ifelse(
+      !is.na(intellectual_disability) &
+        intellectual_disability != "",
+      1,
+      0
+    ),
+    learning_disorder = ifelse(!is.na(learning_disorder) &
+                                 learning_disorder != "", 1, 0),
+    blind_low_vision = ifelse(!is.na(blind_low_vision) &
+                                blind_low_vision != "", 1, 0)
+  ) %>%
+  mutate( # order the age columns
+    current_age = factor(current_age, levels = age_levels),
+    identified_age = factor(identified_age, levels = age_levels),
+    age_years_approx = age_map[current_age] |> as.numeric(),
+  diagnosis_years_approx = age_map[identified_age] |> as.numeric()
+  ) %>%
+  left_join(child_data,
+            by = c("database_id", "submit_date_utc", "child_number")) 
+#View(all_child_data)
+demographics_data <- parent_data %>%
+  left_join(all_child_data,by = join_by(submit_date_utc, database_id))
+#view(demographics_data)
+
+library(tidyverse)
+library(janitor)
+
+responses_2AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv")
+
+antiASL_advice <- c(
+  "Learning sign language can impede your child's spoken language development",
+  "It is risky for your child to learn more than one language",
+  "You will not be able to learn sign language well enough to support your child in learning sign language")
+
+proASL_advice <- c(
+  "Learning sign language can benefit your child's spoken language development",
+  "Learning sign language early is crucial",
+  "Learning sign language will support strong academic outcomes",
+  "Learning sign language will support your child's cognitive development",
+  "Learning sign language will support your child's social emotional development")
+
+prospeech_advice <- c(
+  "Learning spoken language early is crucial",
+  "Learning spoken language will support strong academic outcomes",
+  "Learning spoken language will support your child's cognitive development",
+  "Learning spoken language will support your child's social emotional development")
+
+timing_advice <- c("Your child can wait to learn sign language",
+                   "Your child can wait to learn spoken language",
+                   "You should provide sign language at the beginning but you can stop once your child learns spoken language",
+                   "You should start with spoken language and only use sign language if your child struggles to learn spoken language")
+
+timing_color <- "#1e4d59"
+antiASL_color <- "#cc0000"
+proASL_color <- "#3b9ab2"
+prospeech_color <- "#ebcc2a"
+default_color <- "#d4d4d4"
+
+category_colors <- c(
+  "Anti-ASL advice"   = antiASL_color,
+  "Pro-ASL advice"    = proASL_color,
+  "Pro-Speech advice" = prospeech_color,
+  "Timing advice"     = timing_color,
+  "Other"             = default_color)
+
+AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv") %>%
+  filter(database_id != "xxxxx", !is.na(database_id)) %>%
+  clean_names()
+
+# Convert all advice columns to character type to avoid type conflicts
+advice_columns <- grep("^learning_|^your_|^it_|^you_", names(AdviceFromProfessionals), value = TRUE)
+AdviceFromProfessionals <- AdviceFromProfessionals %>%
+  mutate(across(all_of(advice_columns), as.character))
+
+advice_names <- tibble(
+  advice_number = 1:17,
+  advice_type = colnames(AdviceFromProfessionals)[2:18])
+
+advice_received <- AdviceFromProfessionals %>%
+  select(database_id, number, starts_with("learning_"), starts_with("your_"), starts_with("it_"), starts_with("you_")) %>%
+  pivot_longer(cols = -c(database_id, number),
+               names_to = "advice_type",
+               values_to = "advice_received") %>%
+  mutate(advice_received = as.factor(if_else(is.na(advice_received), "did not receive advice", "received this advice")))
+View(advice_received)
+
+advice_received_wide <- advice_received %>%
+  pivot_wider(names_from = advice_type, 
+              values_from = "advice_received")
+
+advice_beliefs <- AdviceFromProfessionals %>%
+  select(database_id, number, starts_with("to_what_extent_did_you_believe_this_advice")) %>%
+  pivot_longer(cols = -c(database_id, number),
+               names_to = "belief_question",
+               values_to = "belief_level") %>%
+  mutate(advice_type = str_remove(belief_question, "^to_what_extent_did_you_believe_this_advice_"))
+
+
+advice_sources <- AdviceFromProfessionals %>%
+  select(database_id, starts_with("teacher_"), starts_with("audiologist_"), starts_with("pediatrician_"),
+         starts_with("speech_language_pathologist_"), starts_with("early_interventionist_"), starts_with("friends_family_"))%>%
+  pivot_longer(cols = -database_id, 
+               names_to = "source_column", 
+               values_to = "source_value") %>%
+  mutate(source_type = case_when(
+    str_starts(source_column, "teacher") ~ "Teacher",
+    str_starts(source_column, "audiologist") ~ "Audiologist",
+    str_starts(source_column, "pediatrician") ~ "Pediatrician/Primary Care Physician",
+    str_starts(source_column, "speech_language_pathologist") ~ "Speech-Language Pathologist",
+    str_starts(source_column, "early_interventionist") ~ "Early Interventionist",
+    str_starts(source_column, "friends_family") ~ "Friends/Family"
+  ),
+  source_number = as.numeric(str_extract(source_column, "\\d+$"))) %>%  # Grabs the trailing number (19, 36, etc.)
+  group_by(database_id, source_type) %>%
+  arrange(source_number, .by_group = TRUE) %>%
+  mutate(advice_number = row_number()) %>%
+  ungroup() %>%
+  left_join(advice_names, by = "advice_number") %>%
+  select(database_id, advice_type, source_type, source_value) 
+
+
+advice_full <- advice_received %>%
+  left_join(advice_beliefs, by = c("database_id", "number", "advice_type")) %>%
+  left_join(advice_sources, by = c("database_id", "advice_type")) %>%
+  mutate(source_value = case_when(
+    advice_received == "did not receive advice" ~ NA_character_,
+    !is.na(source_value) ~ "Yes",
+    TRUE ~ "No"
+  ),
+  advice_type = str_replace_all(advice_type, "_", " "),
+  advice_type = str_replace_all(advice_type, "child s", "child's"),
+  advice_type = str_replace_all(advice_type, "doesn t", "doesn't"),
+  advice_type = str_to_sentence(advice_type)) %>%
+  pivot_wider(names_from = source_type, values_from = source_value) %>%
+  mutate(across(Audiologist:Teacher, as.factor)) 
+# group advice by pro-sign, pro-spoken, anti-sign, etc.
+View(advice_full)
+
+advice_received_summary <- advice_full %>%
+  filter(advice_received == "received this advice") %>%
+  count(advice_type) %>%
+  mutate(
+    percentage = (n / n_distinct(advice_full$database_id)) * 100) %>%
+  arrange(desc(percentage)) %>%
+  mutate(
+    advice_category = case_when(
+      advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
+      advice_type %in% proASL_advice    ~ "Pro-ASL advice",
+      advice_type %in% prospeech_advice ~ "Pro-Speech advice",
+      advice_type %in% timing_advice    ~ "Timing advice",
+      TRUE ~ "Other"
+    )
+  )
+
+
+
+advice_colors <- setNames(
+  case_when(
+    advice_received_summary$advice_type %in% antiASL_advice   ~ antiASL_color,
+    advice_received_summary$advice_type %in% proASL_advice    ~ proASL_color,
+    advice_received_summary$advice_type %in% prospeech_advice ~ prospeech_color,
+    advice_received_summary$advice_type %in% timing_advice ~ timing_color,
+    
+    TRUE ~ default_color
+  ),
+  advice_received_summary$advice_type
+)
+view(advice_full)
+```
+
+```{r}
+cat("SIMPLIFIED ANALYSIS APPROACH\n")
+cat("=============================\n")
+
+# Let's start from scratch with a very simple analysis
+cat("\n1. BASIC DATA CHECK:\n")
+cat("===================\n")
+
+# Check the actual counts
+cat("\nTotal parents in demographics:", n_distinct(demographics_data$database_id), "\n")
+cat("Total parents in advice data:", n_distinct(advice_full$database_id), "\n")
+
+# Find common parents
+common_parents <- intersect(demographics_data$database_id, advice_full$database_id)
+cat("Parents in both datasets:", length(common_parents), "\n")
+
+# Create a simple merged dataset
+simple_merged <- data.frame(
+  database_id = common_parents
+) %>%
+  left_join(
+    demographics_data %>%
+      select(database_id, gender, caregiver_education, race, ethnicity) %>%
+      distinct(database_id, .keep_all = TRUE),
+    by = "database_id"
+  ) %>%
+  left_join(
+    demographics_data %>%
+      select(database_id, diagnosis_years_approx) %>%
+      distinct(database_id, .keep_all = TRUE),
+    by = "database_id"
+  ) %>%
+  left_join(
+    advice_full %>%
+      mutate(
+        antiASL_received = ifelse(advice_type %in% antiASL_advice, 1, 0),
+        proASL_received = ifelse(advice_type %in% proASL_advice, 1, 0),
+        prospeech_received = ifelse(advice_type %in% prospeech_advice, 1, 0),
+        timing_received = ifelse(advice_type %in% timing_advice, 1, 0)
+      ) %>%
+      group_by(database_id) %>%
+      summarise(
+        antiASL_any = max(antiASL_received, na.rm = TRUE),
+        proASL_any = max(proASL_received, na.rm = TRUE),
+        prospeech_any = max(prospeech_received, na.rm = TRUE),
+        timing_any = max(timing_received, na.rm = TRUE),
+        .groups = "drop"
+      ),
+    by = "database_id"
+  )
+
+cat("\nFinal analysis sample:", nrow(simple_merged), "parents\n")
+
+# 2. SIMPLE FREQUENCY TABLES
+cat("\n\n2. FREQUENCY TABLES:\n")
+cat("====================\n")
+
+# Function to create clean frequency table
+create_freq_table <- function(data, var_name, var_label) {
+  cat("\n", var_label, ":\n")
+  cat(rep("-", nchar(var_label) + 2), "\n", sep = "")
+  
+  table_data <- data %>%
+    count(.data[[var_name]]) %>%
+    mutate(
+      percent = round(n / sum(n) * 100, 1),
+      cum_percent = cumsum(percent)
+    )
+  
+  print(table_data)
+  cat("\n")
+  
+  return(table_data)
+}
+
+# Demographics frequencies
+cat("DEMOGRAPHIC CHARACTERISTICS:\n")
+cat(rep("=", 30), "\n", sep = "")
+
+gender_table <- create_freq_table(simple_merged, "gender", "Gender")
+education_table <- create_freq_table(simple_merged, "caregiver_education", "Education")
+race_table <- create_freq_table(simple_merged, "race", "Race")
+ethnicity_table <- create_freq_table(simple_merged, "ethnicity", "Ethnicity")
+
+# Diagnosis age summary
+cat("\nAge at diagnosis (years):\n")
+cat(rep("-", 25), "\n", sep = "")
+diagnosis_summary <- simple_merged %>%
+  summarise(
+    n = sum(!is.na(diagnosis_years_approx)),
+    mean = round(mean(diagnosis_years_approx, na.rm = TRUE), 1),
+    sd = round(sd(diagnosis_years_approx, na.rm = TRUE), 1),
+    median = round(median(diagnosis_years_approx, na.rm = TRUE), 1),
+    min = round(min(diagnosis_years_approx, na.rm = TRUE), 1),
+    max = round(max(diagnosis_years_approx, na.rm = TRUE), 1),
+    missing = sum(is.na(diagnosis_years_approx))
+  )
+print(diagnosis_summary)
+
+# 3. ADVICE PREVALENCE
+cat("\n\n3. ADVICE RECEIPT PREVALENCE:\n")
+cat("=============================\n")
+
+advice_summary <- simple_merged %>%
+  summarise(
+    n_parents = n(),
+    antiASL_n = sum(antiASL_any, na.rm = TRUE),
+    antiASL_pct = round(antiASL_n / n_parents * 100, 1),
+    proASL_n = sum(proASL_any, na.rm = TRUE),
+    proASL_pct = round(proASL_n / n_parents * 100, 1),
+    prospeech_n = sum(prospeech_any, na.rm = TRUE),
+    prospeech_pct = round(prospeech_n / n_parents * 100, 1),
+    timing_n = sum(timing_any, na.rm = TRUE),
+    timing_pct = round(timing_n / n_parents * 100, 1)
+  )
+
+cat("\nOverall advice receipt:\n")
+cat(rep("-", 25), "\n", sep = "")
+print(advice_summary)
+
+# 4. CROSS-TABULATIONS WITHOUT COMPLEX STATISTICS
+cat("\n\n4. SIMPLE CROSS-TABULATIONS:\n")
+cat("=============================\n")
+
+# Function for simple cross-tab
+simple_crosstab <- function(data, predictor, outcome, predictor_label, outcome_label) {
+  cat("\n", predictor_label, " × ", outcome_label, ":\n", sep = "")
+  cat(rep("-", nchar(predictor_label) + nchar(outcome_label) + 3), "\n", sep = "")
+  
+  # Create table
+  tbl <- data %>%
+    group_by(.data[[predictor]]) %>%
+    summarise(
+      n = n(),
+      received = sum(.data[[outcome]], na.rm = TRUE),
+      percent = round(received / n * 100, 1),
+      .groups = "drop"
+    ) %>%
+    arrange(desc(percent))
+  
+  print(tbl)
+  
+  # Simple test if appropriate
+  if(nrow(tbl) >= 2 && sum(tbl$n) >= 20) {
+    # Create 2x2 table for binary predictor
+    if(nrow(tbl) == 2) {
+      # Convert to matrix for Fisher's test
+      matrix_data <- matrix(c(tbl$received[1], tbl$n[1] - tbl$received[1],
+                              tbl$received[2], tbl$n[2] - tbl$received[2]),
+                            nrow = 2)
+      
+      # Only run test if all cells have data
+      if(all(matrix_data > 0)) {
+        fisher_test <- fisher.test(matrix_data)
+        cat("\nFisher's exact test p-value: ", 
+            ifelse(fisher_test$p.value < 0.001, "<0.001", 
+                   round(fisher_test$p.value, 3)), "\n")
+        cat("Odds ratio: ", round(fisher_test$estimate, 2), "\n")
+      }
+    }
+  }
+  
+  cat("\n")
+  return(tbl)
+}
+
+# Simplify education to binary
+simple_merged <- simple_merged %>%
+  mutate(
+    education_binary = ifelse(as.numeric(caregiver_education) >= 5, 
+                             "College+", "HS or less"),
+    race_binary = ifelse(race == "white", "White", "Non-white"),
+    ethnicity_binary = ifelse(ethnicity == "not hispanic or latino", 
+                             "Not Hispanic/Latino", "Hispanic/Latino"),
+    diagnosis_age_binary = ifelse(diagnosis_years_approx < 3, 
+                                 "<3 years", "≥3 years")
+  )
+
+# Create cross-tabs for each outcome
+outcomes <- list(
+  "Anti-ASL" = "antiASL_any",
+  "Pro-ASL" = "proASL_any",
+  "Pro-Speech" = "prospeech_any",
+  "Timing" = "timing_any"
+)
+
+predictors <- list(
+  "Gender" = "gender",
+  "Education" = "education_binary",
+  "Race" = "race_binary",
+  "Ethnicity" = "ethnicity_binary",
+  "Diagnosis Age" = "diagnosis_age_binary"
+)
+
+# Generate all cross-tabs
+for(outcome_name in names(outcomes)) {
+  cat("\n", paste(rep("=", 50), collapse = ""), "\n")
+  cat(outcome_name, "ADVICE\n")
+  cat(paste(rep("=", 50), collapse = ""), "\n")
+  
+  for(predictor_name in names(predictors)) {
+    result <- simple_crosstab(
+      simple_merged, 
+      predictors[[predictor_name]], 
+      outcomes[[outcome_name]],
+      predictor_name,
+      outcome_name
+    )
+  }
+}
+
+# 5. CREATE FINAL SUMMARY TABLE
+cat("\n\n5. FINAL SUMMARY TABLE:\n")
+cat("=======================\n")
+
+# Create a clean summary table
+final_summary <- data.frame()
+
+for(outcome_name in names(outcomes)) {
+  for(predictor_name in names(predictors)) {
+    pred_var <- predictors[[predictor_name]]
+    outcome_var <- outcomes[[outcome_name]]
+    
+    # Calculate summary
+    summary_data <- simple_merged %>%
+      group_by(.data[[pred_var]]) %>%
+      summarise(
+        category = first(.data[[pred_var]]),
+        n = n(),
+        received = sum(.data[[outcome_var]], na.rm = TRUE),
+        percent = round(received / n * 100, 1),
+        .groups = "drop"
+      )
+    
+    # Add to final summary
+    for(i in 1:nrow(summary_data)) {
+      final_summary <- rbind(final_summary, data.frame(
+        Outcome = outcome_name,
+        Predictor = predictor_name,
+        Category = as.character(summary_data$category[i]),
+        N = summary_data$n[i],
+        Received = summary_data$received[i],
+        Percent = summary_data$percent[i],
+        stringsAsFactors = FALSE
+      ))
+    }
+  }
+}
+
+# Format the table for display
+cat("\nSUMMARY OF ADVICE RECEIPT BY DEMOGRAPHICS:\n")
+cat(rep("-", 70), "\n", sep = "")
+
+# Print in a readable format
+for(outcome in unique(final_summary$Outcome)) {
+  cat("\n", outcome, "ADVICE:\n")
+  outcome_data <- final_summary %>% filter(Outcome == outcome)
+  
+  for(predictor in unique(outcome_data$Predictor)) {
+    predictor_data <- outcome_data %>% filter(Predictor == predictor)
+    
+    cat("\n  ", predictor, ":\n")
+    for(i in 1:nrow(predictor_data)) {
+      cat("    ", predictor_data$Category[i], ": ", 
+          predictor_data$Received[i], "/", predictor_data$N[i], 
+          " (", predictor_data$Percent[i], "%)\n", sep = "")
+    }
+  }
+}
+
+# 6. KEY FINDINGS SUMMARY
+cat("\n\n6. KEY FINDINGS:\n")
+cat("================\n")
+
+# Calculate overall patterns
+cat("\nA. Most common advice type:\n")
+most_common <- which.max(c(
+  advice_summary$antiASL_pct,
+  advice_summary$proASL_pct,
+  advice_summary$prospeech_pct,
+  advice_summary$timing_pct
+))
+advice_types <- c("Anti-ASL", "Pro-ASL", "Pro-Speech", "Timing")
+cat("   ", advice_types[most_common], "advice was most common (",
+    c(advice_summary$antiASL_pct, advice_summary$proASL_pct,
+      advice_summary$prospeech_pct, advice_summary$timing_pct)[most_common],
+    "% of parents)\n", sep = "")
+
+cat("\nB. Least common advice type:\n")
+least_common <- which.min(c(
+  advice_summary$antiASL_pct,
+  advice_summary$proASL_pct,
+  advice_summary$prospeech_pct,
+  advice_summary$timing_pct
+))
+cat("   ", advice_types[least_common], "advice was least common (",
+    c(advice_summary$antiASL_pct, advice_summary$proASL_pct,
+      advice_summary$prospeech_pct, advice_summary$timing_pct)[least_common],
+    "% of parents)\n", sep = "")
+
+# Check for notable demographic patterns
+cat("\nC. Notable demographic patterns:\n")
+
+# Check education pattern for Anti-ASL advice
+edu_antiASL <- final_summary %>%
+  filter(Outcome == "Anti-ASL" & Predictor == "Education") %>%
+  arrange(desc(Percent))
+
+if(nrow(edu_antiASL) > 0) {
+  highest_edu <- edu_antiASL$Category[1]
+  highest_pct <- edu_antiASL$Percent[1]
+  lowest_edu <- edu_antiASL$Category[nrow(edu_antiASL)]
+  lowest_pct <- edu_antiASL$Percent[nrow(edu_antiASL)]
+  
+  if(abs(highest_pct - lowest_pct) > 10) {
+    cat("   - Anti-ASL advice varied by education: ", highest_pct, 
+        "% in ", highest_edu, " vs ", lowest_pct, "% in ", lowest_edu, "\n", sep = "")
+  }
+}
+
+# Check race pattern for Pro-ASL advice
+race_proASL <- final_summary %>%
+  filter(Outcome == "Pro-ASL" & Predictor == "Race") %>%
+  arrange(desc(Percent))
+
+if(nrow(race_proASL) > 0) {
+  highest_race <- race_proASL$Category[1]
+  highest_pct <- race_proASL$Percent[1]
+  lowest_race <- race_proASL$Category[nrow(race_proASL)]
+  lowest_pct <- race_proASL$Percent[nrow(race_proASL)]
+  
+  if(abs(highest_pct - lowest_pct) > 10) {
+    cat("   - Pro-ASL advice varied by race: ", highest_pct, 
+        "% in ", highest_race, " vs ", lowest_pct, "% in ", lowest_race, "\n", sep = "")
+  }
+}
+
+# 7. RECOMMENDATIONS FOR NEXT STEPS
+cat("\n\n7. RECOMMENDATIONS:\n")
+cat("===================\n")
+
+cat("\nBased on this analysis, consider:\n")
+cat("1. These descriptive statistics provide a good overview of your data\n")
+cat("2. For formal hypothesis testing, ensure adequate sample sizes\n")
+cat("3. Consider focusing on the most common advice types for detailed analysis\n")
+cat("4. If needed, collect more data for rare outcomes or categories\n")
+cat("5. Use these findings to guide more targeted research questions\n")
+
+# 8. EXPORT READY RESULTS
+cat("\n\n8. RESULTS READY FOR REPORTING:\n")
+cat("===============================\n")
+
+cat("\nA. Sample Characteristics:\n")
+cat("   - Total parents analyzed: ", nrow(simple_merged), "\n")
+cat("   - Gender distribution: ", 
+    paste(gender_table$gender, "(", gender_table$percent, "%)", 
+          collapse = ", "), "\n", sep = "")
+cat("   - Education: ", 
+    paste(education_table$caregiver_education, "(", education_table$percent, "%)", 
+          collapse = ", "), "\n", sep = "")
+
+cat("\nB. Advice Receipt Prevalence:\n")
+cat("   - Anti-ASL advice: ", advice_summary$antiASL_pct, "% (", 
+    advice_summary$antiASL_n, "/", advice_summary$n_parents, ")\n", sep = "")
+cat("   - Pro-ASL advice: ", advice_summary$proASL_pct, "% (", 
+    advice_summary$proASL_n, "/", advice_summary$n_parents, ")\n", sep = "")
+cat("   - Pro-Speech advice: ", advice_summary$prospeech_pct, "% (", 
+    advice_summary$prospeech_n, "/", advice_summary$n_parents, ")\n", sep = "")
+cat("   - Timing advice: ", advice_summary$timing_pct, "% (", 
+    advice_summary$timing_n, "/", advice_summary$n_parents, ")\n", sep = "")
+
+cat("\nC. Key Demographic Patterns:\n")
+# Extract key patterns from final_summary
+for(outcome in unique(final_summary$Outcome)) {
+  outcome_data <- final_summary %>% filter(Outcome == outcome)
+  
+  # Find the predictor with biggest difference
+  max_diff <- 0
+  max_predictor <- ""
+  
+  for(predictor in unique(outcome_data$Predictor)) {
+    predictor_data <- outcome_data %>% filter(Predictor == predictor)
+    if(nrow(predictor_data) >= 2) {
+      diff <- max(predictor_data$Percent) - min(predictor_data$Percent)
+      if(diff > max_diff) {
+        max_diff <- diff
+        max_predictor <- predictor
+      }
+    }
+  }
+  
+  if(max_diff > 15) {
+    pred_data <- outcome_data %>% filter(Predictor == max_predictor)
+    cat("   - ", outcome, " advice varies most by ", max_predictor, 
+        " (difference of ", round(max_diff), "%)\n", sep = "")
+  }
+}
+```
