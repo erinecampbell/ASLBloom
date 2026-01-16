@@ -3,9 +3,6 @@ library(janitor)
 library(lme4)
 library(ggridges)
 
-responses_2AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv")
-
-
 antiASL_advice <- c(
   "Learning sign language can impede your child's spoken language development",
   "It is risky for your child to learn more than one language",
@@ -13,7 +10,6 @@ antiASL_advice <- c(
 
 proASL_advice <- c(
   "Learning sign language can benefit your child's spoken language development",
-  "Learning sign language early is crucial",
   "Learning sign language will support strong academic outcomes",
   "Learning sign language will support your child's cognitive development",
   "Learning sign language will support your child's social emotional development"
@@ -21,16 +17,18 @@ proASL_advice <- c(
 )
 
 prospeech_advice <- c(
-  "Learning spoken language early is crucial",
   "Learning spoken language will support strong academic outcomes",
   "Learning spoken language will support your child's cognitive development",
   "Learning spoken language will support your child's social emotional development"
 )
 
-timing_advice <- c("Your child can wait to learn sign language",
-                   "Your child can wait to learn spoken language",
-                   "You should provide sign language at the beginning but you can stop once your child learns spoken language",
-                   "You should start with spoken language and only use sign language if your child'struggles to learn spoken language"
+timing_advice <- c(
+  "Learning sign language early is crucial",
+  "Learning spoken language early is crucial",
+  "Your child can wait to learn sign language",
+  "Your child can wait to learn spoken language",
+  "You should provide sign language at the beginning but you can stop once your child learns spoken language",
+  "You should start with spoken language and only use sign language if your child'struggles to learn spoken language"
 )
 
 timing_color <- "#1e4d59"
@@ -62,7 +60,6 @@ advice_received <- AdviceFromProfessionals %>%
                names_to = "advice_type",
                values_to = "advice_received") %>%
   mutate(advice_received = as.factor(if_else(is.na(advice_received), "did not receive advice", "received this advice")))
-View(advice_received)
 advice_received_wide <- advice_received %>%
   pivot_wider(names_from = advice_type, 
               values_from = advice_received)
@@ -172,44 +169,6 @@ advice_colors <- setNames(
 )
 
 
-# prevalence of different advice
-prevalence_plot <- ggplot(advice_received_summary,
-       aes(x = reorder(advice_type, percentage),
-           y = percentage,
-           fill = advice_category)) +
-  geom_col() +
-  scale_fill_manual(values = category_colors,
-                    name = "Advice Category") +
-  coord_flip(ylim = c(0,100)) +
-  labs(x = NULL,
-       y = "Percentage of Parents") +
-  theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(hjust = 1),
-        legend.position = "none") +
-  ggtitle("  ")
-
-belief_plot <- ggplot((advice_full %>%   mutate(advice_type = factor(advice_type, levels = advice_order)))) +
-  geom_density_ridges2(aes(y=advice_type, x=belief_level, color=advice_category, fill=advice_category), alpha = .5) +
-  theme_minimal(base_size = 14) +
-  scale_fill_manual(values = category_colors,
-                    name = "Advice Category") +
-  scale_color_manual(values = category_colors,
-                    name = "Advice Category") +
-  ylab(NULL) +
-  xlab("Belief Levels") +
-  scale_x_continuous(breaks = seq(0, 10, 1),
-                                 labels = c("Not at all", rep("", 4), "Somewhat", rep("", 4), "Strongly")) +
-  theme(
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank(),
-    axis.text.x = element_text(size = 8),         # smaller x tick labels
-    panel.grid.major.x = element_blank(),          # remove vertical gridlines
-    panel.grid.minor.x = element_blank()
-  )
-
-cowplot::plot_grid(prevalence_plot, belief_plot, nrow=1, rel_widths = c(.7,.3))
-
-
 advice_sources <- advice_full %>%
   filter(advice_received == "received this advice") %>%
   pivot_longer(cols = Audiologist:Teacher, names_to = "advice_source", values_to = "gave_advice")
@@ -222,121 +181,6 @@ advice_source_percentages <- advice_sources %>%
   summarise(n = n_distinct(database_id), .groups = "drop") %>%
   mutate(percentage = (n / n_parents_received) * 100)
 
-# plot sources of myth 1
-advice_source_percentages %>%
-  filter(advice_type == "Learning sign language can impede your child's spoken language development") %>%
-  ggplot(aes(x = percentage, y = reorder(advice_source, percentage), fill = advice_source)) +
-  geom_col() +
-  geom_text(aes(label = paste0(round(percentage, 1), "%")), hjust = -0.1) +
-  scale_fill_manual(values = c(
-    "Teacher" = "#F2D44F",
-    "Audiologist" = "#FFAB4A",
-    "Pediatrician/Primary Care Physician" = "#F18181",
-    "Speech-Language Pathologist" = "#8985b6",
-    "Early Interventionist" = "#99CE74",
-    "Friends/Family" = "#5AB7E8"
-  )) +
-  labs(
-    title = "Parents heard this advice from:",
-    x = "Percentage of Parents",
-    y = NULL
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(legend.position = "none")
-
-# plot sources of myth 2
-advice_source_percentages %>%
-  filter(advice_type == "It is risky for your child to learn more than one language") %>%
-  ggplot(aes(x = percentage, y = reorder(advice_source, percentage), fill = advice_source)) +
-  geom_col() +
-  geom_text(aes(label = paste0(round(percentage, 1), "%")), hjust = -0.1) +
-  scale_fill_manual(values = c(
-    "Teacher" = "#F2D44F",
-    "Audiologist" = "#FFAB4A",
-    "Pediatrician/Primary Care Physician" = "#F18181",
-    "Speech-Language Pathologist" = "#8985b6",
-    "Early Interventionist" = "#99CE74",
-    "Friends/Family" = "#5AB7E8"
-  )) +
-  labs(
-    title = "Parents heard this advice from:",
-    x = "Percentage of Parents",
-    y = NULL
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(legend.position = "none")
-
-# plot sources of myth 3
-advice_source_percentages %>%
-  filter(advice_type == "You will not be able to learn sign language well enough to support your child in learning sign language") %>%
-  ggplot(aes(x = percentage, y = reorder(advice_source, percentage), fill = advice_source)) +
-  geom_col() +
-  geom_text(aes(label = paste0(round(percentage, 1), "%")), hjust = -0.1) +
-  scale_fill_manual(values = c(
-    "Teacher" = "#F2D44F",
-    "Audiologist" = "#FFAB4A",
-    "Pediatrician/Primary Care Physician" = "#F18181",
-    "Speech-Language Pathologist" = "#8985b6",
-    "Early Interventionist" = "#99CE74",
-    "Friends/Family" = "#5AB7E8"
-  )) +
-  labs(
-    title = "Parents heard this advice from:",
-    x = "Percentage of Parents",
-    y = NULL
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(legend.position = "none")
-
-
-
-
-
-# plot trust in myth 1
-advice_full %>%
-  filter(advice_received == "received this advice") %>%
-  filter(advice_type == "Learning sign language can impede your child's spoken language development") %>%
-  ggplot(aes(x = belief_level)) +
-  geom_histogram(binwidth = 1, fill = "#FFAB4A", color = "black") +
-  scale_x_continuous(breaks = seq(0, 10, 1),
-                     labels = c("Not at all", rep("", 4), "Somewhat believed", rep("", 4), "Strongly believed")) +
-  labs(
-    title = "Belief levels",
-    y = "Number of Parents",
-    x=NULL
-  ) +
-  theme_minimal(base_size = 14)
-
-# plot trust in myth 2
-advice_full %>%
-  filter(advice_received == "received this advice") %>%
-  filter(advice_type == "It is risky for your child to learn more than one language") %>%
-  ggplot(aes(x = belief_level)) +
-  geom_histogram(binwidth = 1, fill = "#F2D44F", color = "black") +
-  scale_x_continuous(breaks = seq(0, 10, 1),
-                     labels = c("Not at all", rep("", 4), "Somewhat believed", rep("", 4), "Strongly believed")) +
-  labs(
-    title = "Belief levels",
-    y = "Number of Parents",
-    x=NULL
-  ) +
-  coord_cartesian(xlim=c(0,10))+
-  theme_minimal(base_size = 14)
-
-# plot trust in myth 3
-advice_full %>%
-  filter(advice_received == "received this advice") %>%
-  filter(advice_type == "You will not be able to learn sign language well enough to support your child in learning sign language") %>%
-  ggplot(aes(x = belief_level)) +
-  geom_histogram(binwidth = 1, fill = "#F18181", color = "black") +
-  scale_x_continuous(breaks = seq(0, 10, 1),
-                     labels = c("Not at all", rep("", 4), "Somewhat believed", rep("", 4), "Strongly believed")) +
-  labs(
-    title = "Belief levels:\nYou will not be able to learn sign language well enough\nto support your child in learning sign language",
-    y = "Number of Parents",
-    x=NULL
-  ) +
-  theme_minimal(base_size = 14)
 
 
 
@@ -347,4 +191,13 @@ source_to_belief_random <- lmer(belief_level ~ Audiologist + `Early Intervention
    data = (advice_full %>% filter(!is.na(belief_level))))
 summary(source_to_belief_random)
 
-
+advice_parentlevel <- advice_full %>% 
+  select(-belief_question, -belief_level, -number_sources, -advice_category,
+         -Audiologist, -`Early Interventionist`, -`Friends/Family`, -`Pediatrician/Primary Care Physician`, -`Speech-Language Pathologist`, -Teacher) %>%
+  pivot_wider(names_from = advice_type, 
+              values_from = advice_received) %>%
+  mutate(any_antiASL = as.factor(case_when(`Learning sign language can impede your child's spoken language development` == "received this advice" |
+                                             `It is risky for your child to learn more than one language` == "received this advice" |
+                                             `You will not be able to learn sign language well enough to support your child in learning sign language` == "received this advice" ~ TRUE,
+                                           TRUE ~ FALSE)))
+write_csv(advice_parentlevel, "data/wrangled/advice_parentlevel.csv")  

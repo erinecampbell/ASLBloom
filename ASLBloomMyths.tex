@@ -1,0 +1,564 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  doc,floatsintext]{apa6}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage[english]{selnolig} % disable illegal ligatures
+\fi
+% Manuscript styling
+\usepackage{upgreek}
+\captionsetup{font=singlespacing,justification=justified}
+
+% Table formatting
+\usepackage{longtable}
+\usepackage{lscape}
+% \usepackage[counterclockwise]{rotating}   % Landscape page setup for large tables
+\usepackage{multirow}		% Table styling
+\usepackage{tabularx}		% Control Column width
+\usepackage[flushleft]{threeparttable}	% Allows for three part tables with a specified notes section
+\usepackage{threeparttablex}            % Lets threeparttable work with longtable
+
+% Create new environments so endfloat can handle them
+% \newenvironment{ltable}
+%   {\begin{landscape}\centering\begin{threeparttable}}
+%   {\end{threeparttable}\end{landscape}}
+\newenvironment{lltable}{\begin{landscape}\centering\begin{ThreePartTable}}{\end{ThreePartTable}\end{landscape}}
+
+% Enables adjusting longtable caption width to table width
+% Solution found at http://golatex.de/longtable-mit-caption-so-breit-wie-die-tabelle-t15767.html
+\makeatletter
+\newcommand\LastLTentrywidth{1em}
+\newlength\longtablewidth
+\setlength{\longtablewidth}{1in}
+\newcommand{\getlongtablewidth}{\begingroup \ifcsname LT@\roman{LT@tables}\endcsname \global\longtablewidth=0pt \renewcommand{\LT@entry}[2]{\global\advance\longtablewidth by ##2\relax\gdef\LastLTentrywidth{##2}}\@nameuse{LT@\roman{LT@tables}} \fi \endgroup}
+
+% \setlength{\parindent}{0.5in}
+% \setlength{\parskip}{0pt plus 0pt minus 0pt}
+
+% Overwrite redefinition of paragraph and subparagraph by the default LaTeX template
+% See https://github.com/crsh/papaja/issues/292
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\parindent}%
+  {0\baselineskip \@plus 0.2ex \@minus 0.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries\itshape\typesectitle}}
+
+\renewcommand{\subparagraph}[1]{\@startsection{subparagraph}{5}{1em}%
+  {0\baselineskip \@plus 0.2ex \@minus 0.2ex}%
+  {-\z@\relax}%
+  {\normalfont\normalsize\itshape\hspace{\parindent}{#1}\textit{\addperi}}{\relax}}
+\makeatother
+
+\makeatletter
+\usepackage{etoolbox}
+\patchcmd{\maketitle}
+  {\section{\normalfont\normalsize\abstractname}}
+  {\section*{\normalfont\normalsize\abstractname}}
+  {}{\typeout{Failed to patch abstract.}}
+\patchcmd{\maketitle}
+  {\section{\protect\normalfont{\@title}}}
+  {\section*{\protect\normalfont{\@title}}}
+  {}{\typeout{Failed to patch title.}}
+\makeatother
+
+\usepackage{xpatch}
+\makeatletter
+\xapptocmd\appendix
+  {\xapptocmd\section
+    {\addcontentsline{toc}{section}{\appendixname\ifoneappendix\else~\theappendix\fi: #1}}
+    {}{\InnerPatchFailed}%
+  }
+{}{\PatchFailed}
+\makeatother
+\keywords{x}
+\usepackage{lineno}
+
+\linenumbers
+\usepackage{csquotes}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Prevalence of Anti-Sign Advice to Parents of Deaf Children},
+  pdfauthor={Erin Campbell1, Kaj Kraus1, Josiah Shaffer1, Amelia Becker1, Endre Elvestad2, Jennie Pyers3, \& Naomi Caselli1},
+  pdflang={en-EN},
+  pdfkeywords={x},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Prevalence of Anti-Sign Advice to Parents of Deaf Children}
+\author{Erin Campbell\textsuperscript{1}, Kaj Kraus\textsuperscript{1}, Josiah Shaffer\textsuperscript{1}, Amelia Becker\textsuperscript{1}, Endre Elvestad\textsuperscript{2}, Jennie Pyers\textsuperscript{3}, \& Naomi Caselli\textsuperscript{1}}
+\date{}
+
+
+\shorttitle{Anti-Sign Advice}
+
+\authornote{
+
+\textbf{Conflicts of Interest}: Endre and ASL Bloom
+
+Correspondence concerning this article should be addressed to Erin Campbell, 2 Silber Way, Boston, MA, 02215. E-mail: \href{mailto:eecamp@bu.edu}{\nolinkurl{eecamp@bu.edu}}
+
+}
+
+\affiliation{\vspace{0.5cm}\textsuperscript{1} Boston University, Deaf Center\\\textsuperscript{2} ASL Bloom\\\textsuperscript{3} Wellesley}
+
+\abstract{%
+x
+}
+
+
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+The vast majority of deaf children {[}90-95\%; CITE{]} are born to hearing parents, into households where spoken languages are used for communication. In the United States, hearing parents are overwhelmingly and increasingly opting for a spoken-language-only approach {[}(\citeproc{ref-ncham2021}{\textbf{ncham2021?}}); cite{]}. While some of these deaf children will learn spoken language facilely and fluently, many deaf children exhibit persistent spoken language delays {[}cite; cite; cite{]}.
+
+By contrast, deaf children with deaf signing caregivers have immediate, complete access to the language in their home environment. Sign language development among these children parallels spoken language development among hearing children. Deaf children in signing households babble in sign language {[}cite{]}, produce their first words earlier than spoken language learners {[}cite{]}, and otherwise go on to acquire the intricacies of their language at a similar timeline to their hearing peers {[}cite; cite{]}.
+
+For hearing parents, the birth of a deaf child entails decision-making around their child's language. spoken language, sign language, both, and/or other communication systems, such as cued speech, xxx, and xxx. Parents report feeling ill-equipped to make this choice (\citeproc{ref-harris2021}{Harris, Hemer, \& Chur-Hansen, 2021}; \citeproc{ref-reynolds2023}{Reynolds, Werfel, Vachio, \& Lund, 2023}), and language planning decisions are seen as time-sensitive and carrying long-term consequences (\citeproc{ref-harris2020}{\textbf{harris2020?}}; \citeproc{ref-moeller2013}{\textbf{moeller2013?}}).
+Many hearing parents, at the time of their child's birth, have never met a deaf individual before {[}Reynolds et al. (\citeproc{ref-reynolds2023}{2023}); Dutra (\citeproc{ref-dutra2020}{2020}); cite; cite{]}.
+While it is difficult to obtain reliable statistics on the percentage of parents who sign, recent studies estimate that roughly one quarter of families with deaf children regularly sign at home (\citeproc{ref-gallaudetresearchinstitute2014}{Gallaudet Research Institute, 2014}; \citeproc{ref-ncham2021}{\textbf{ncham2021?}}).
+
+For hearing parents, learning to sign is not a trivial undertaking. In one recent study of hearing parents, over half of the parents reported that learning sign language is difficult (\citeproc{ref-lieberman2022}{\textbf{lieberman2022?}}). Relative to infants--for whom learning is the primary occupation--, parents have many more demands on their time, including work, childrearing, chores, and taxes. Adult language learners do bring literacy and meta-linguistic skills to the table, and these skills may even give adults a boost relative to younger learners {[}cite; cite{]}.
+
+That said, the effort taken to learn a sign language does not appear to be effort wasted. Children can learn sign language from non-fluent input (\citeproc{ref-singleton2004}{Singleton \& Newport, 2004}; \citeproc{ref-caselli2021}{\textbf{caselli2021?}}), and as long as sign language input is provided early, children seem to have age-appropriate sign language vocabulary (\citeproc{ref-caselli2021}{\textbf{caselli2021?}}). Furthermore,
+
+\subsection{Influences on Caregiver Decision-Making}\label{influences-on-caregiver-decision-making}
+
+Parents frequently receive advice from a variety of sources on how they should approach language with their child; these sources include pediatricians, otolaryngologists, audiologists, speech-language pathologists, family, friends, the deaf community, and other caregivers of DHH children (\citeproc{ref-decker2012}{Decker, Vallotton, \& Johnson, 2012}; \citeproc{ref-jones2024}{Jones \& Roberts, 2024}).
+Professionals consider providing information and advice to families to be an important part of their role (\citeproc{ref-crowe2021}{Crowe \& Guiberson, 2021}).
+
+Caregivers report that their child's future academic, literacy, and social outcomes are highly important when deciding about language use for their child (\citeproc{ref-jones2024}{Jones \& Roberts, 2024}).
+
+The information provided to parents and the attitudes of service professionals are two of the most influential factors contributing to parents' selection of language(s) for their deaf child (\citeproc{ref-decker2012}{Decker et al., 2012}; \citeproc{ref-eleweke2000}{Eleweke \& Rodda, 2000})
+
+Information and advice from professionals is used as parents make decisions about hearing aids or cochlear implants (\citeproc{ref-cooper2025}{Cooper, Dorner, Pryce, \& Confait, 2025}; \citeproc{ref-ensing2025}{Ensing, Pandya, Speaker, \& Lieu, 2025}; \citeproc{ref-kazemir2022}{Kazemir et al., 2022}), but parents must reconcile this advice with their own observations of their child's behavior, their own attitudes towards language and deafness, and the child's developing autonomy (\citeproc{ref-cooper2025}{Cooper et al., 2025}; \citeproc{ref-porter2018}{Porter, Creed, Hood, \& Ching, 2018}). Parents rate their own judgement as most influential when deciding about language use (\citeproc{ref-decker2012}{Decker et al., 2012}). Clinicians (including SLPs, audiologists, and ENTs) are a primary source of information for parents when they make decisions about hearing aid and cochlear implant use (\citeproc{ref-ensing2025}{Ensing et al., 2025})
+Advice from clinicians and friends is the most influential factor in parental decision-making on communication mode (\citeproc{ref-li2003}{Li, Bain, \& Steinberg, 2003}).
+``Overall, caregivers' decisions were influenced by their children's audiological and intervention characteristics, communication with those around them, community participation, access to intervention and education services in English, and concerns about their children's future lives. The advice of speech-language pathologists, audiologists, and specialist teachers was more important to caregivers than advice from medical practitioners and nonprofessionals.'' (\citeproc{ref-crowe2014}{Crowe, McLeod, McKinnon, \& Ching, 2014})
+Some parents report that the recommendation from professionals was the most important factor in their communication decision making (\citeproc{ref-steinberg2003}{Steinberg, Bain, Li, Delgado, \& Ruperto, 2003}), followed by the services provided at the local school district.
+``Four themes emerged from thematic analysis of the interview data: (1) parents draw on a variety of experiences and information to make decisions; (2) parents' preferred outcomes for their children drive their choices; (3) child's preference and proficiency drive parental choice; and (4) parents' fears and worries influence decisions.'' (\citeproc{ref-ching2018}{Ching et al., 2018}). Also in (\citeproc{ref-dutra2020}{Dutra, 2020}). Advice that plays into parents' fears or aspirations for their child may thus be especially influential for parents decision-making.
+``However, the single most important factor in the decision to have the child receive an implant was a desire on the parents' part to have a child who might function as a hearing person (13 of 35 interviewed). For these parents, the second most important factor in the decision process was their own frustration with the child's communication skills (9 of 35). The availability of insurance coverage was a slightly smaller contributing factor. The fourth factor in the decision process for these parents was the influence of a significant family member or the child's teacher'' (\citeproc{ref-kluwin2000}{Kluwin \& Stewart, 2000})
+
+Parents who receive information from audiologists or speech pathologists tend to align more strongly with an audiological view of deafness (versus a social-cultural view of deafness) (\citeproc{ref-decker2012}{Decker et al., 2012}).
+Parents generally perceive information on communication options from audiologists as unbiased (\citeproc{ref-davis2021}{Davis, Knowd, \& Jones, 2021}).
+
+Most of the information from audiologists is delivered verbally, perhaps supplemented by visual aids, pamphlets, or outside reading materials (\citeproc{ref-davis2021}{Davis et al., 2021}).
+
+When parents were asked if they were provided information on both cochlear implants and Deaf
+Culture, over 70\% of parents reported no: that information was focused on cochlear implants (\citeproc{ref-davis2021}{Davis et al., 2021}); although the majority of audiologists themselves report providing information on both cochlear implants and deaf culture (\citeproc{ref-davis2021}{Davis et al., 2021}). Parents report wanting more balanced information regarding communication options and more rationale for professionals' advice (\citeproc{ref-reynolds2023}{Reynolds et al., 2023}). Parents often report feeling that they have received incomplete information on communication options from professionals (\citeproc{ref-young2002}{Young, 2002}).
+
+SLPs report limited knowledge and confidence in working with children with cochlear implants (\citeproc{ref-cosby2009}{Cosby, 2009}; \citeproc{ref-matsumoto2021}{Matsumoto, Mattingly, Pitts, \& Smith, 2021}; \citeproc{ref-muncy2019}{Muncy, Yoho, \& McClain, 2019}; \citeproc{ref-ward2018}{Ward, Grubbs, \& Biswas, 2018}; \citeproc{ref-compton2008}{\textbf{compton2008?}}), with roughly half of school-based SLPs who serve children with CIs having no formal instruction or only one college lecture on CIs (\citeproc{ref-compton2008}{\textbf{compton2008?}}). SLPs have limited training and skills in serving deaf individuals who primarily use ASL (\citeproc{ref-cripps2016}{Cripps, Cooper, Supalla, \& Evitts, 2016}).
+
+Parents of deaf children have mixed levels of trust regarding advice from professionals (\citeproc{ref-flowers2022}{Flowers, Duchesne, \& Gaucher, 2022}).
+
+Parents of deaf children have mixed feelings of support by professionals (\citeproc{ref-dutra2020}{Dutra, 2020}).
+
+In some cases, professional attitudes towards language or intervention approaches can actually directly affect the child's access: e.g., if a clinician delays making a referral or a teacher chooses not to use a communication method in the classroom with the child (\citeproc{ref-whicker2018}{\textbf{whicker2018?}}). Parents report choosing a communication approach because it was what th ey had been advised to do (\citeproc{ref-bruin2014}{\textbf{bruin2014?}}) Can be tension between the parent and the teacher around the appropriate language(s) for the child (\citeproc{ref-wheeler2009}{Wheeler, Archbold, Hardie, \& Watson, 2009}).
+
+Caregivers may encounter inconsistent or contradictory guidance from different individuals involved in their child's care (\citeproc{ref-porter2018}{Porter et al., 2018}; \citeproc{ref-bruin2014}{\textbf{bruin2014?}}), and parents frequently describe feeling pressure around which language(s) to use (\citeproc{ref-christiansen2002}{Christiansen \& Leigh, 2002}; \citeproc{ref-harris2021}{Harris et al., 2021}; \citeproc{ref-bruin2014}{\textbf{bruin2014?}}).
+
+``All forty-one parents involved in this study said that soon after diagnosis they knew they wanted their infant to learn to speak. This was expressed by all parents including two who were also deaf. When speaking about their child, parents used terms like:''fitting in'', ``having the same opportunities as other kids'' or ``going to the same school as her brother'' in interviews with the first author and in their encounters with clinicians. In gathering information, ten parents in this study sought what they viewed as independent information before making decisions. They accessed deaf websites including those that were run by parents; they talked to family members and people they felt they could trust. Parents read articles and books on deafness, which were often provided by their child's therapist. One mother started an online parent forum, and it was through international connections that parents discovered that children in other parts of the world were routinely implanted under one year of age and given bilateral and unilateral implants. Parents began lobbying for changes to local medical practices. Another mother enrolled in a university deaf education course so that she could learn for herself and circumnavigate what she saw as professionals with agendas, `my goal really was to get the information that I needed to make decisions for my child'. One father and another mother also combined their lived experience with tertiary education and training to forge new careers in deaf education.'' (\citeproc{ref-harris2021}{Harris et al., 2021})
+
+Parents' attitudes towards disability influence their goals for their child's communication (\citeproc{ref-harris2021}{Harris et al., 2021}).
+
+Professionals report relying on research to guide the advice they give to families (\citeproc{ref-crowe2021}{Crowe \& Guiberson, 2021}).
+
+\subsection{The Present Study}\label{the-present-study}
+
+Despite extensive qualitative work documenting the factors parents weigh, we still know very little about how parents evaluate and act on this advice when making decisions about their deaf child's language environment.
+
+The present study addresses these gaps using data from a large community sample of hearing parents who use the ASL Bloom app to learn ASL. Because use of the app necessarily indicates some interest in learning ASL, our sample consists of parents who have already decided to incorporate sign language into their child's life.
+
+In what follows, we first document the language advice that parents of deaf children receive, including advice prevalence, sources, and demographic patterns in exposure to different types of advice. Second, we identify factors that predict parents' belief in this advice. Third, we examine how the advice parents receive relates to their language decisions for their deaf child.
+
+at the end of the day, these are all parents who ultimately decided to learn ASL. Are they doing that in accordance with the advice they've been given or in spite of the advice they've been given?
+
+\section{Methods}\label{methods}
+
+This study was approved by the Boston University Institutional Review Board.
+
+Participants were users of the ASL Bloom app, and were identified and contacted because they had indicated in their account set up that they were ``xxx''. Xxx users were contacted, and xxx completed the online survey. Individuals who participated in the study were given one year of access to premium app features. Participants were from the United States or Canada. See Table \ref{tab:demographics} for participant demographics.
+
+\begin{tabular}{ll}
+\toprule
+  & Overall\\
+\midrule
+ & (N=174)\\
+age\_years\_approx & \\
+Mean (SD) & 7.20 (4.44)\\
+Median [Min, Max] & 5.50 [0.750, 20.0]\\
+Missing & 25 (14.4\%)\\
+\addlinespace
+gender & \\
+Female & 127 (73.0\%)\\
+Male & 15 (8.6\%)\\
+Missing & 32 (18.4\%)\\
+race & \\
+\addlinespace
+Asian or Pacific Islander & 11 (6.3\%)\\
+Black or African American & 23 (13.2\%)\\
+Multiracial & 9 (5.2\%)\\
+Native American, American Indian, or Alaska Native & 2 (1.1\%)\\
+Unknown & 23 (13.2\%)\\
+\addlinespace
+White & 106 (60.9\%)\\
+ethnicity & \\
+Hispanic or Latino & 26 (14.9\%)\\
+Not Hispanic or Latino & 135 (77.6\%)\\
+Missing & 13 (7.5\%)\\
+\addlinespace
+caregiver\_education & \\
+Associate's degree & 14 (8.0\%)\\
+Bachelor's degree & 59 (33.9\%)\\
+Did not complete high school & 7 (4.0\%)\\
+Doctorate or professional degree & 4 (2.3\%)\\
+\addlinespace
+High School Diploma or equivalent & 12 (6.9\%)\\
+Master's degree & 27 (15.5\%)\\
+Some college & 28 (16.1\%)\\
+Missing & 23 (13.2\%)\\
+\bottomrule
+\end{tabular}
+
+Participants completed a series of five online surveys through Typeform. They answered questions about demographics, advice from professionals, language input, device usage, access and barriers to services, and attitudes towards deafness and sign language. Altogether, the surveys took approximately xxx minutes to complete, and xxx\% of participants completed all five surveys. Responses were de-identified prior to analysis.
+
+Participants were asked whether they had received each of 17 pieces of advice (see Figure xxx). For each item endorsed, participants indicated the source(s) of the advice (teacher; pediatrician/primary care physician; audiologist; speech-language pathologist; early interventionist; friend or family member) and rated the extent to which they believed the advice (on a 1-10 scale, with 1 labelled \emph{not at all}, 5 labelled \emph{somewhat believed}, and 10 labelled \emph{strongly believed}).
+
+All analysis was conducted in R (v4.5.0).
+
+\section{Results}\label{results}
+
+In our sample, percent\_antiASL\% of parents received anti-ASL advice, most commonly that ASL would impede their child's spoken English (percent\_ASLimpedeEnglish\%).
+
+\subsection{Prevalence and Provenance of Anti-ASL Advice}\label{prevalence-and-provenance-of-anti-asl-advice}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{ASLBloomMyths_files/figure-latex/advice-1.pdf}}
+\caption{\label{fig:advice}Left: Percentage of parents who reported receiving each type of advice about their child's language development. Middle: Density distributions of parents' belief levels for each type of advice they received. Each ridge represents the distribution of belief ratings among parents who reported receiving that specific piece of advice. Higher values on the x-axis indicate stronger endorsement of the advice.}
+\end{figure}
+
+\pandocbounded{\includegraphics[keepaspectratio]{ASLBloomMyths_files/figure-latex/from-whom-1.pdf}}
+
+Next, we measured whether certain demographics were more likely to receive anti-ASL advice. We did this using a series of logistic regressions, comparing the likelihood of receiving different types of advice by child disability status, caregiver education, race, and ethnicity.
+
+The likelihood of receiving anti-ASL advice signiticantly differed based on whether the child had other diagnoses, such that caregivers of children with autism were more likely to receive anti-ASL advice, and caregivers of children with intellectual disabilities (STATS), blindness / low vision (STATS), or language disorders (STATS) were \emph{less} likely to be advised against ASL. Hispanic or Latino caregivers were less likely to receive anti-ASL advice than caregivers who were not Hispanic or Latino (STATS). We did not observe any differences by caregiver education or race (all \emph{p}s \textgreater{} .05).
+
+\subsection{Predictors of Caregivers' Belief in Advice}\label{predictors-of-caregivers-belief-in-advice}
+
+We then turned to caregivers' belief in these three pieces of anti-ASL advice. Overall, caregivers varied widely in their belief in the advice. To analyze predictors of caregiver belief levels, we fit linear models predicting the belief rating (from 0 \emph{not at all} to 10 \emph{strongly believed}), based on the source of the advice, children's diagnoses, and caregiver demographics.
+
+Caregivers' belief levels based on the source of the advice, such that caregivers were more likely to believe anti-ASL advice that they heard from early intervention professionals (stats) or teachers (stats) and less likely to believe anti-ASL advice that they heard from family members or friends (stats). Caregivers of children with language disorders reported higher levels of belief (stats). Caregivers with higher education levels were less likely to believe the advice (stats). We did not observe differences in belief levels based on race or ethnicity (all \emph{p}s \textgreater{} .05).
+
+\subsection{Effects of Anti-ASL advice}\label{effects-of-anti-asl-advice}
+
+Here, we used linear models to test whether receiving certain advice was associated with caregivers' attitudes and beliefs towards sign language. We split this analysis by on the specific advice received, based on our intuition that the effects would differ by advice.
+
+Starting first with the advice, \emph{``You will not be able to learn sign language well enough to support your child in learning sign language,''} parents who received this advice reported higher anxiety about signing with their deaf adults (stats) and reported a more negative attitude towards learning sign language (stats). Caregivers who were told \emph{``Learning sign language can impede your child's spoken language development''} were less interested in learning enough sign language for practical purposes (such as communicating with their child) (stats), and reported a more negative attitude towards learning sign language (stats). Lastly, we did not observe any effects of parents being told that \emph{``It is risky for your child to learn more than one language''} (stats).
+
+\subsection{Parent Experiences}\label{parent-experiences}
+
+At the end of the advice survey, there was an optional open-ended prompt for parents to share their experiences. xxx\% of participants provided a written response. We describe the overall patterns and then illustrate each one with selected quotes.
+
+A prominent theme across responses was \textbf{exposure to conflicting advice} about communication approaches and intervention pathways. Parents described receiving inconsistent guidance from professionals, family members, and community sources, which often made decision-making feel uncertain and overwhelming.
+``We received a lot of conflicting information of how to best support him. Thankfully we did a lot of our own research to reach our own conclusions.''
+``Navigating the feedback around the role of sign and spoken language was one of the most fraught and difficult parts of our early days after {[}child{]}'s diagnosis. The conflicting opinions and lack of clear, high quality studies on the outcomes of each approach was frustrating.''
+``We get a lot of conflicting advice from lots of different people we know. It seems there is no one path for everyone and that every person is different.''
+``We have received so much conflicting advice. Our daughter's ENT surgeon said learning ASL would prevent her from being verbal. False. Our Deaf mentor family told us getting a CI was much riskier than it actually is. The worst has been older family members who refuse to learn any ASL because it's too difficult.''
+
+In addition to inconsistency, several parents described receiving \textbf{one-sided or biased} information, particularly toward spoken-language-only or cochlear-implant-centered approaches. Parents noted a lack of exposure to Deaf-led organizations, ASL resources, or balanced discussions of communication options.
+``Medical and intervention professionals do not promote Deaf led organizations or groups or share any information on Deaf awareness to hearing parents. They have pushed for the forced use of cochlear implants over any suggestion of signing (ASL) or alternative language options. We were told to stop signing as they would `use it as a crutch' and impede his English language acquisition. They had told us to only pay attention to him and to give him treats while wearing his CIs''
+``Everyone {[}was{]} trying to support her `hearing' progress more than signing progress''
+
+Several parents expressed explicit \textbf{regret} about decisions made earlier in their child's development, often linking these feelings to professional advice that discouraged sign language or delayed exposure to ASL.
+``None of our earliest care teams even brought up ASL . Only when {[}child{]} struggled to keep up with class content as a third grader did they start the journey of learning another language. I wish we'd started in her toddler years''
+``I asked her ENT and audiologists if she should be learning sign language, and they said no. That basically there is no point for her to learn sign language if she has hearing aids. Unfortunately, I listened to their advice and now I am regretful. In hindsight, I wish I would have not focused so much on hearing aids and speech therapy, and I wish I would have just learned ASL and signed to her\ldots{} I feel remorse and I wish I would have done things differently and not listened to her doctors.''
+
+Many parents described practical \textbf{barriers to learning ASL}, including limited availability of classes, lack of insurance coverage, and scheduling constraints that made it difficult to access resources during early childhood.
+``I asked our insurance coordinator for ASL resources for her, and there are none. It is a lonely and frustrating journey trying to learn ASL by myself and''catch up'' so my daughter can learn to communicate without her hearing aids.''
+``I wish that deaf/HH kids could have access to another health professional, not just Audiologists who don't promote signing. Someone who can help the family with ASL resources.''
+``the resources currently provided are only available to caregivers/parents during regular working hours when most of us will already have full time jobs and/or full time duties as caregivers.''
+
+Despite these challenges, parents also described \textbf{taking initiative} to seek additional information, challenge guidance, or provide support to their child beyond what was offered by systems or professionals:
+``Thankfully we did a lot of our own research to reach our own conclusions.''
+``We continued to pursue sign language even though it wasn't advised''
+
+We'd like to end with sharing parents' positive experiences. Some parents highlighted the impact of affirming professionals:
+``Having a great Audiologist and Early Interventionist is KEY!''
+The best piece of information I received was from the physician. He reiterated that my child will grow and learn just as I imagined and they are not `ill'\,''
+Others reflected on joy, communication breakthroughs, and positive identity:
+``Signs were my son's first word - the first time it seemed he understood things had names''
+``I am so glad I didn't listen to people that didn't think he could sign and that I kept signing to him anyway. He is profoundly deaf with no devices and without sign language I don't know what we would have done but he is so smart and communicates so much even with the limitations in my ASL''\,''
+``Being the mother of deaf and hard of hearing children has empowered me in ways I never imagined I'd demonstrate. Wouldn't change their hearing for anything, and their hearing differences have introduced us to deaf culture, which is beautiful, vibrant, and rich.''
+
+\section{Discussion}\label{discussion}
+
+In our sample, roughly one third of parents were told by a professional that sign language can impede their child's spoken language development. We suspect that the true population prevalence of this myth is higher, since all of these participants were on a sign language learning app.
+
+\subsection{Debunking these Myths}\label{debunking-these-myths}
+
+\subsubsection{Learning sign language can impede your child's spoken language development}\label{learning-sign-language-can-impede-your-childs-spoken-language-development}
+
+\subsubsection{You will not be able to learn sign language well enough to support your child in learning sign language}\label{you-will-not-be-able-to-learn-sign-language-well-enough-to-support-your-child-in-learning-sign-language}
+
+\subsubsection{It is risky for your child to learn more than one language}\label{it-is-risky-for-your-child-to-learn-more-than-one-language}
+
+\subsection{Resources}\label{resources}
+
+``Parents reported that ASL classes and personalized instruction were helpful resources, and cited barriers including financial constraints and availability of classes, particularly at more advanced levels.''
+
+``A desire to learn ASL is a starting point, but to be successful parents must have ample opportunities and resources available to them. In Weaver and Starner's (2011) study, hearing parents reported that they relied on early intervention services, including sign language classes, as the most helpful resource for learning ASL. Parents who had access to Deaf Mentors found them extremely helpful as well (Hamilton and Clark 2020). Additional resources parents report using include books, DVDs, and websites. Chen Pichler (2021) found that parents benefitted from an ASL teacher or mentor who visited their home, but as this was only provided one to two hours per week, they sought additional support through evening classes and online resources or DVDs.''
+
+``Almost 90\% of families reported that it was easy to get connected to early intervention services and that it improved their child's quality of life'' (\citeproc{ref-ncham2021}{\textbf{ncham2021?}}). Thus, integrating sign support into early intervention services may take advantage of an already-successful network / infrastructure.
+
+Caregivers report that their child's future academic, literacy, and social outcomes are highly important when deciding about language use for their child (\citeproc{ref-jones2024}{Jones \& Roberts, 2024}).
+
+Parental goals/attitudes, such as wanting to be able to share language and culture with their child (\citeproc{ref-borum2012}{Borum, 2012}; \citeproc{ref-steinberg2003}{Steinberg et al., 2003}).
+
+\subsection{Challenges and barriers for parents learning ASL}\label{challenges-and-barriers-for-parents-learning-asl}
+
+\subsection{Limitations}\label{limitations}
+
+SLPs and audiologists are unlikely to have much training or experiences with sign language {[}xxx, xxx, xxx{]}.
+
+This study took place in the United States and Canada, and these patterns likely differ cross-culturally. For example, Wright, Stojanovik, and Serratrice (\citeproc{ref-wright2023}{2023}) report that while professionals in the UK and Australia tend to support spoken language bilingualism (\citeproc{ref-crowe2021}{Crowe \& Guiberson, 2021}; \citeproc{ref-crowe2016}{Crowe \& McLeod, 2016}; \citeproc{ref-wright2023}{Wright et al., 2023}), clinicians in the United States may be more likely to oppose the acquisition of languages in addition to English {[}{]}
+
+Parents are unlikely to remember all of the information provided by clinicians (e.g., \citeproc{ref-laws2018}{Laws, Lee, Taubin, Rogers, \& Wilson, 2018})
+
+Parents place high value on advice from speech-language pathologists (\citeproc{ref-jones2024}{Jones \& Roberts, 2024}).
+
+Although it's possible that parents also receive the opposite advice: that withholding speech will support sign language development (e.g., as one family reports in \citeproc{ref-borum2012}{Borum, 2012}).
+
+\section{Conclusions}\label{conclusions}
+
+\begin{quote}
+``Being the mother of deaf and hard of hearing children has empowered me in ways I never imagined I'd demonstrate. Wouldn't change their hearing for anything, and their hearing differences have introduced us to deaf culture, which is beautiful, vibrant, and rich.''
+\end{quote}
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-borum2012}
+Borum, V. (2012). Perceptions of {Communication Choice} and {Usage Among African American Hearing Parents}: {Afrocentric Cultural Implications} for {African American Deaf} and {Hard} of {Hearing Children}. \emph{American Annals of the Deaf}, \emph{157}(1), 7--15. \url{https://doi.org/10.1353/aad.2012.1606}
+
+\bibitem[\citeproctext]{ref-ching2018}
+Ching, T. Y. C., Scarinci, N., Marnane, V., Sjahalam-King, J., Button, L., \& Whitfield, J. (2018). Factors influencing parents' decisions about communication choices during early education of their child with hearing loss: A qualitative study. \emph{Deafness \& Education International}, \emph{20}(3-4), 154--181. \url{https://doi.org/10.1080/14643154.2018.1512393}
+
+\bibitem[\citeproctext]{ref-christiansen2002}
+Christiansen, J. B., \& Leigh, I. W. (2002). \emph{Cochlear {Implants} in {Children}: {Ethics} and {Choices}}. Washington D.C.: Gallaudet University Press.
+
+\bibitem[\citeproctext]{ref-cooper2025}
+Cooper, H., Dorner, J., Pryce, H., \& Confait, K. (2025). \emph{Negotiating uncertainty: Parental decision making about mild and unilateral deafness in infants and young children}. SSRN. https://doi.org/\url{http://dx.doi.org/10.2139/ssrn.5576433}
+
+\bibitem[\citeproctext]{ref-cosby2009}
+Cosby, J. (2009). Pediatric {Cochlear Implants}. \emph{The ASHA Leader Archive}, \emph{14}(2), 6--18. \url{https://doi.org/10.1044/leader.FTR1.14022009.6}
+
+\bibitem[\citeproctext]{ref-cripps2016}
+Cripps, J. H., Cooper, S. B., Supalla, S. J., \& Evitts, P. M. (2016). Meeting the {Needs} of {Signers} in the {Field} of {Speech} and {Language Pathology}: {Some Considerations} for {Action}. \emph{Communication Disorders Quarterly}, \emph{37}(2), 108--116. \url{https://doi.org/10.1177/1525740115576955}
+
+\bibitem[\citeproctext]{ref-crowe2021}
+Crowe, K., \& Guiberson, M. (2021). Professionals' {Perspectives} on {Supporting Deaf Multilingual Learners} and {Their Families}. \emph{The Journal of Deaf Studies and Deaf Education}, \emph{26}(1), 70--84. \url{https://doi.org/10.1093/deafed/enaa025}
+
+\bibitem[\citeproctext]{ref-crowe2016}
+Crowe, K., \& McLeod, S. (2016). Professionals' {Guidance About Spoken Language Multilingualism} and {Spoken Language Choice} for {Children With Hearing Loss}* \textbar{} {Australasian Journal} of {Special Education} \textbar{} {Cambridge Core}. \emph{Australasian Journal of Special Education}, \emph{40}(2), 157--177. \url{https://doi.org/doi:10.1017/jse.2016.3}
+
+\bibitem[\citeproctext]{ref-crowe2014}
+Crowe, K., McLeod, S., McKinnon, D. H., \& Ching, T. Y. C. (2014). Speech, {Sign}, or {Multilingualism} for {Children With Hearing Loss}: {Quantitative Insights Into Caregivers}' {Decision Making}. \emph{Language, Speech, and Hearing Services in Schools}, \emph{45}(3), 234--247. \url{https://doi.org/10.1044/2014_LSHSS-12-0106}
+
+\bibitem[\citeproctext]{ref-davis2021}
+Davis, B., Knowd, E., \& Jones, A. (2021). Hearing loss diagnosis provision of information and support: Audiologist and parent perspectives. \emph{Journal of Early Hearing Detection and Intervention}, \emph{6}(2), 45--61. \url{https://doi.org/10.26077/fe00-d2c4}
+
+\bibitem[\citeproctext]{ref-decker2012}
+Decker, K. B., Vallotton, C. D., \& Johnson, H. A. (2012). Parents' {Communication Decision} for {Children With Hearing Loss}: {Sources} of {Information} and {Influence}. \emph{American Annals of the Deaf}, \emph{157}(4), 326--339.
+
+\bibitem[\citeproctext]{ref-dutra2020}
+Dutra, N. J. (2020). \emph{Including the {Deaf Child} at the {Dinner Table}: {When} and {Why Hearing Parents Learn Sign Language}} (Ed.\{\{D\}\}.). California State University, Sacramento, United States -- California.
+
+\bibitem[\citeproctext]{ref-eleweke2000}
+Eleweke, C. J., \& Rodda, M. (2000). Factors {Contributing} to {Parents}' {Selection} of a {Communication Mode} to {Use With Their Deaf Children}. \emph{American Annals of the Deaf}, \emph{145}(4), 375--383. Retrieved from \url{https://www.jstor.org/stable/44393224}
+
+\bibitem[\citeproctext]{ref-ensing2025}
+Ensing, A. E., Pandya, M., Speaker, R. B., \& Lieu, J. E. C. (2025). Parental {Decision-Making} in {Management} of {Childhood Hearing Loss}: {A Systematic Review}. \emph{The Laryngoscope}, \emph{n/a}(n/a). \url{https://doi.org/10.1002/lary.70237}
+
+\bibitem[\citeproctext]{ref-flowers2022}
+Flowers, L., Duchesne, L., \& Gaucher, C. (2022). Parent-to-{Parent Advice}: {What Can We Learn} by {Listening} to {Parents} of {Deaf Children}. \emph{Societies}, \emph{12}(6), 152. \url{https://doi.org/10.3390/soc12060152}
+
+\bibitem[\citeproctext]{ref-gallaudetresearchinstitute2014}
+Gallaudet Research Institute. (2014). \emph{2013-2014 {Annual Survey} of {Deaf} and {Hard} of {Hearing Children} \& {Youth}} (pp. 1--12). {Office of Research Support and International Affairs, Gallaudet University}.
+
+\bibitem[\citeproctext]{ref-harris2021}
+Harris, C., Hemer, S. R., \& Chur-Hansen, A. (2021). Informed choice and unbiased support: {Parents}' experiences of decision-making in paediatric deafness. \emph{SSM - Qualitative Research in Health}, \emph{1}, 100022. \url{https://doi.org/10.1016/j.ssmqr.2021.100022}
+
+\bibitem[\citeproctext]{ref-jones2024}
+Jones, M. K., \& Roberts, M. Y. (2024). Speech, {Sign}, or {Both}? {Factors Influencing Caregivers}' {Communication Method Decision Making} for {Deaf}/{Hard} of {Hearing Children}. \emph{Journal of Speech, Language, and Hearing Research}, \emph{67}(1), 187--195. \url{https://doi.org/10.1044/2023_JSLHR-23-00386}
+
+\bibitem[\citeproctext]{ref-kazemir2022}
+Kazemir, T., Marshall, V., Hawrish, C., Gow, J. L., Simmons, N., \& Small, S. A. (2022). Early {Information} and {Clear Recommendations} to {Parents Positively Influence} the {Use} of {Bone Anchored Hearing Systems} for {Young Children With Unilateral Microtia}/{Atresia}. \emph{Canadian Journal of Speech-Language Pathology \& Audiology}, \emph{46}(4), 281.
+
+\bibitem[\citeproctext]{ref-kluwin2000}
+Kluwin, T. N., \& Stewart, D. A. (2000). Cochlear {Implants} for {Younger Children}: {A Preliminary Description} of the {Parental Decision Process} and {Outcomes}. \emph{American Annals of the Deaf}, \emph{145}(1), 26--32. \url{https://doi.org/10.1353/aad.2012.0247}
+
+\bibitem[\citeproctext]{ref-laws2018}
+Laws, M. B., Lee, Y., Taubin, T., Rogers, W. H., \& Wilson, I. B. (2018). Factors associated with patient recall of key information in ambulatory specialty care visits: {Results} of an innovative methodology. \emph{PLOS ONE}, \emph{13}(2), e0191940. \url{https://doi.org/10.1371/journal.pone.0191940}
+
+\bibitem[\citeproctext]{ref-li2003}
+Li, Y., Bain, L., \& Steinberg, A. G. (2003). Parental {Decision Making} and the {Choice} of {Communication Modality} for the {Child Who Is Deaf}. \emph{Archives of Pediatrics \& Adolescent Medicine}, \emph{157}(2), 162--168. \url{https://doi.org/10.1001/archpedi.157.2.162}
+
+\bibitem[\citeproctext]{ref-matsumoto2021}
+Matsumoto, A., Mattingly, R., Pitts, T., \& Smith, A. F. (2021). Hearing {Loss}: {Investigating} the {Comfort}, {Confidence}, {Knowledge}, and {Preparedness} of {School-Based Speech- Language Pathologists}. \emph{Diversity \& Equality in Health and Care}, \emph{18}(6), 356--369. \url{https://doi.org/10.36648/2049-5471.21.18.247}
+
+\bibitem[\citeproctext]{ref-muncy2019}
+Muncy, M. P., Yoho, S. E., \& McClain, M. B. (2019). Confidence of {School-Based Speech-Language Pathologists} and {School Psychologists} in {Assessing Students With Hearing Loss} and {Other Co-Occurring Disabilities}. \emph{Language, Speech, and Hearing Services in Schools}, \emph{50}(2), 224--236. \url{https://doi.org/10.1044/2018_LSHSS-18-0091}
+
+\bibitem[\citeproctext]{ref-porter2018}
+Porter, A., Creed, P., Hood, M., \& Ching, T. Y. C. (2018). Parental {Decision-Making} and {Deaf Children}: {A Systematic Literature Review}. \emph{The Journal of Deaf Studies and Deaf Education}, \emph{23}(4), 295--306. \url{https://doi.org/10.1093/deafed/eny019}
+
+\bibitem[\citeproctext]{ref-reynolds2023}
+Reynolds, G., Werfel, K. L., Vachio, M., \& Lund, E. A. (2023). Early {Experiences} of {Parents} of {Children} who are {Deaf} or {Hard} of {Hearing}: {Navigating} through {Identification}, {Intervention}, and {Beyond}. \emph{Journal of Early Hearing Detection and Intervention}, \emph{8}(1), 56--68. \url{https://doi.org/10.26077/6d9d-06f3}
+
+\bibitem[\citeproctext]{ref-singleton2004}
+Singleton, J. L., \& Newport, E. L. (2004). When learners surpass their models: {The} acquisition of {American Sign Language} from inconsistent input. \emph{Cognitive Psychology}, \emph{49}(4), 370--407. \url{https://doi.org/10.1016/j.cogpsych.2004.05.001}
+
+\bibitem[\citeproctext]{ref-steinberg2003}
+Steinberg, A., Bain, L., Li, Y., Delgado, G., \& Ruperto, V. (2003). Decisions {Hispanic} families make after the identification of deafness. \emph{Journal of Deaf Studies and Deaf Education}, \emph{8}(3), 291--314. \url{https://doi.org/10.1093/deafed/eng016}
+
+\bibitem[\citeproctext]{ref-ward2018}
+Ward, K., Grubbs, K., \& Biswas, A. (2018). Awareness and {Knowledge} of {Cochlear Implants} among {Speech-Language Pathologists}. \emph{Health Science Journal}, \emph{12}(04). \url{https://doi.org/10.21767/1791-809X.1000583}
+
+\bibitem[\citeproctext]{ref-wheeler2009}
+Wheeler, A., Archbold, S. M., Hardie, T., \& Watson, L. M. (2009). Children with cochlear implants: {The} communication journey. \emph{Cochlear Implants International}, \emph{10}(1), 41--62. \url{https://doi.org/10.1179/cim.2009.10.1.41}
+
+\bibitem[\citeproctext]{ref-wright2023}
+Wright, E., Stojanovik, V., \& Serratrice, L. (2023). Deaf children with spoken language bilingualism: {Professional} guidance to parents. \emph{Deafness \& Education International}, \emph{25}(1), 21--39. \url{https://doi.org/10.1080/14643154.2022.2062096}
+
+\bibitem[\citeproctext]{ref-young2002}
+Young, A. (2002). Factors affecting communication choice in the first year of life -- assessing and understanding an on-going experience. \emph{Deafness \& Education International}, \emph{4}(1), 2--11. \url{https://doi.org/10.1179/146431502790560935}
+
+\end{CSLReferences}
+
+
+\end{document}
