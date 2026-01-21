@@ -28,9 +28,9 @@ cant_multilingual <- ASLBloom_advicelevel %>%
 
 # advice likelihood
 
-summary(glm(advice_received ~   autism + intellectual_disability + blind_low_vision + learning_disorder + mental_health + language_disorder, 
+advice_likelihood_diagnoses <- glm(advice_received ~   autism + intellectual_disability + blind_low_vision + learning_disorder + mental_health + language_disorder, 
             family = binomial(link = "logit"),
-            data = (ASLBloom_advicelevel %>% filter(!is.na(advice_type)))))
+            data = (ASLBloom_advicelevel %>% filter(!is.na(advice_type))))
 summary(glm(advice_received ~   race, 
             family = binomial(link = "logit"),
             data = (ASLBloom_advicelevel %>% filter(!is.na(advice_type)))))

@@ -69,6 +69,7 @@ knitr::opts_chunk$set(echo = FALSE, warning = FALSE, include=TRUE)
 library(tidyverse)
 library(table1)
 library(kableExtra)
+library(papaja)
 
 ```
 
@@ -86,65 +87,69 @@ The vast majority of deaf children [90-95%; CITE] are born to hearing parents, i
 
 By contrast, deaf children with deaf signing caregivers have immediate, complete access to the language in their home environment. Sign language development among these children parallels spoken language development among hearing children. Deaf children in signing households babble in sign language [cite], produce their first words earlier than spoken language learners [cite], and otherwise go on to acquire the intricacies of their language at a similar timeline to their hearing peers [cite; cite]. 
 
-For hearing parents, the birth of a deaf child entails decision-making around their child's language. spoken language, sign language, both, and/or other communication systems, such as cued speech, xxx, and xxx.  Parents report feeling ill-equipped to make this choice [@reynolds2023; @harris2021], and language planning decisions are seen as time-sensitive and carrying long-term consequences [@harris2020; @moeller2013].
-Many hearing parents, at the time of their child's birth, have never met a deaf individual before [@reynolds2023; @dutra2020; cite; cite].
+For hearing parents, the birth of a deaf child entails decision-making around their child's language: families weigh the costs and benefits of spoken language, sign language, both, and/or other communication systems, such as cued speech.  Parents report feeling ill-equipped to make this choice [@reynolds2023; @harris2021], and language planning decisions are seen as time-sensitive and carrying long-term consequences [@harris2020; @moeller2013].
+Many hearing parents, at the time of their child’s birth, have never met a deaf individual before [@reynolds2023; @dutra2020; cite; cite].
 While it is difficult to obtain reliable statistics on the percentage of parents who sign, recent studies estimate that roughly one quarter of families with deaf children regularly sign at home [@gallaudetresearchinstitute2014; @ncham2021, p.10].
 
 For hearing parents, learning to sign is not a trivial undertaking. In one recent study of hearing parents, over half of the parents reported that learning sign language is difficult [@lieberman2022]. Relative to infants--for whom learning is the primary occupation--, parents have many more demands on their time, including work, childrearing, chores, and taxes. Adult language learners do bring literacy and meta-linguistic skills to the table, and these skills may even give adults a boost relative to younger learners [cite; cite].
 
-That said, the effort taken to learn a sign language does not appear to be effort wasted. Children can learn sign language from non-fluent input [@singleton2004; @caselli2021], and as long as sign language input is provided early, children seem to have age-appropriate sign language vocabulary [@caselli2021]. Furthermore, 
+That said, the effort taken to learn a sign language does not appear to be effort wasted. Hearing caregivers acquiring sign language overwhelmingly report that learning sign language is beneficial for their family [@lieberman2022]. Furthermore, children can learn sign language from non-fluent input [@singleton2004; @caselli2021], and as long as sign language input is provided early, children seem to have age-appropriate sign language vocabulary [@caselli2021]. 
 
 ## Influences on Caregiver Decision-Making
 
-Parents frequently receive advice from a variety of sources on how they should approach language with their child; these sources include pediatricians, otolaryngologists, audiologists, speech-language pathologists, family, friends, the deaf community, and other caregivers of DHH children [@jones2024; @decker2012]. 
-Professionals consider providing information and advice to families to be an important part of their role [@crowe2021].
+Parents frequently receive advice from a variety of sources on how they should approach language with their child; these sources include pediatricians, otolaryngologists, audiologists, speech-language pathologists, family, friends, the deaf community, and other caregivers of DHH children [@jones2024; @decker2012]. The information provided to parents and the attitudes of service professionals are two of the most influential factors contributing to parents' selection of language(s) for their deaf child [@eleweke2000; @decker2012]. From the clinician perspective, professionals consider providing information and advice to families to be an important part of their role [@crowe2021].
 
-Caregivers report that their child's future academic, literacy, and social outcomes are highly important when deciding about language use for their child [@jones2024].
+[it's not clear that all of this advice is evidence based]
 
-The information provided to parents and the attitudes of service professionals are two of the most influential factors contributing to parents' selection of language(s) for their deaf child [@eleweke2000; @decker2012]
+[geers... blech. what's the uptake is among parents?]
 
-Information and advice from professionals is used as parents make decisions about hearing aids or cochlear implants [@ensing2025; @cooper2025; @kazemir2022], but parents must reconcile this advice with their own observations of their child's behavior, their own attitudes towards language and deafness, and the child's developing autonomy [@cooper2025; @porter2018]. Parents rate their own judgement as most influential when deciding about language use [@decker2012]. Clinicians (including SLPs, audiologists, and ENTs) are a primary source of information for parents when they make decisions about hearing aid and cochlear implant use [@ensing2025]
+
+[We hear this idea all the time] [lay ideas and in white papers that sign is bad] [research papers make these claims (sorta)]
+
+[bilingual lit, evidence from deaf kids]
+
+[]
+
+
+
+Information and advice from professionals is used as parents make decisions about hearing aids or cochlear implants [@ensing2025; @cooper2025; @kazemir2022], but parents must reconcile this advice with their own observations of their child’s behavior, their own attitudes towards language and deafness, and the child’s developing autonomy [@cooper2025; @porter2018]. Parents rate their own judgement as most influential when deciding about language use [@decker2012]. Clinicians (including SLPs, audiologists, and ENTs) are a primary source of information for parents when they make decisions about hearing aid and cochlear implant use [@ensing2025]
 Advice from clinicians and friends is the most influential factor in parental decision-making on communication mode [@li2003].
-"Overall, caregivers' decisions were influenced by their children's audiological and intervention characteristics, communication with those around them, community participation, access to intervention and education services in English, and concerns about their children's future lives. The advice of speech-language pathologists, audiologists, and specialist teachers was more important to caregivers than advice from medical practitioners and nonprofessionals." [@crowe2014]
+“Overall, caregivers' decisions were influenced by their children's audiological and intervention characteristics, communication with those around them, community participation, access to intervention and education services in English, and concerns about their children's future lives. The advice of speech-language pathologists, audiologists, and specialist teachers was more important to caregivers than advice from medical practitioners and nonprofessionals.” [@crowe2014]
 Some parents report that the recommendation from professionals was the most important factor in their communication decision making [@steinberg2003], followed by the services provided at the local school district.
-"Four themes emerged from thematic analysis of the interview data: (1) parents draw on a variety of experiences and information to make decisions; (2) parents' preferred outcomes for their children drive their choices; (3) child's preference and proficiency drive parental choice; and (4) parents' fears and worries influence decisions." [@ching2018]. Also in [@dutra2020]. Advice that plays into parents' fears or aspirations for their child may thus be especially influential for parents decision-making.
-"However, the single most important factor in the decision to have the child receive an implant was a desire on the parents' part to have a child who might function as a hearing person (13 of 35 interviewed). For these parents, the second most important factor in the decision process was their own frustration with the child's communication skills (9 of 35). The availability of insurance coverage was a slightly smaller contributing factor. The fourth factor in the decision process for these parents was the influence of a significant family member or the child's teacher" [@kluwin2000]
+“Four themes emerged from thematic analysis of the interview data: (1) parents draw on a variety of experiences and information to make decisions; (2) parents’ preferred outcomes for their children drive their choices; (3) child’s preference and proficiency drive parental choice; and (4) parents’ fears and worries influence decisions.” [@ching2018]. Also in [@dutra2020]. Advice that plays into parents’ fears or aspirations for their child may thus be especially influential for parents decision-making.
+“However, the single most important factor in the decision to have the child receive an implant was a desire on the parents' part to have a child who might function as a hearing person (13 of 35 interviewed). For these parents, the second most important factor in the decision process was their own frustration with the child's communication skills (9 of 35). The availability of insurance coverage was a slightly smaller contributing factor. The fourth factor in the decision process for these parents was the influence of a significant family member or the child's teacher” [@kluwin2000]
+
 
 Parents who receive information from audiologists or speech pathologists tend to align more strongly with an audiological view of deafness (versus a social-cultural view of deafness) [@decker2012].
 Parents generally perceive information on communication options from audiologists as unbiased [@davis2021]. 
+When parents were asked if they were provided information on both cochlear implants and Deaf
+Culture, over 70% of parents reported no: that information was focused on cochlear implants [@davis2021]; although the majority of audiologists themselves report providing information on both cochlear implants and deaf culture [@davis2021]. Parents report wanting more balanced information regarding communication options and more rationale for professionals’ advice [@reynolds2023]. Parents often report feeling that they have received incomplete information on communication options from professionals [@young2002].
 
-
+SLPs report limited knowledge and confidence in working with children with cochlear implants [@matsumoto2021; @muncy2019; @compton2009; @ward2018; @cosby2009], with roughly half of school-based SLPs who serve children with CIs having no formal instruction or only one college lecture on CIs [@compton2009]. SLPs have limited training and skills in serving deaf individuals who primarily use ASL [@cripps2016].
+Professionals report relying on research to guide the advice they give to families [@crowe2021]. 
 Most of the information from audiologists is delivered verbally, perhaps supplemented by visual aids, pamphlets, or outside reading materials [@davis2021].
 
-When parents were asked if they were provided information on both cochlear implants and Deaf
-Culture, over 70% of parents reported no: that information was focused on cochlear implants [@davis2021]; although the majority of audiologists themselves report providing information on both cochlear implants and deaf culture [@davis2021]. Parents report wanting more balanced information regarding communication options and more rationale for professionals' advice [@reynolds2023]. Parents often report feeling that they have received incomplete information on communication options from professionals [@young2002].
-
-SLPs report limited knowledge and confidence in working with children with cochlear implants [@matsumoto2021; @muncy2019; @compton2008; @ward2018; @cosby2009], with roughly half of school-based SLPs who serve children with CIs having no formal instruction or only one college lecture on CIs [@compton2008]. SLPs have limited training and skills in serving deaf individuals who primarily use ASL [@cripps2016].
 
 Parents of deaf children have mixed levels of trust regarding advice from professionals [@flowers2022].
 
 Parents of deaf children have mixed feelings of support by professionals [@dutra2020].
 
-In some cases, professional attitudes towards language or intervention approaches can actually directly affect the child's access: e.g., if a clinician delays making a referral or a teacher chooses not to use a communication method in the classroom with the child [@whicker2018]. Parents report choosing a communication approach because it was what th ey had been advised to do [@bruin2014] Can be tension between the parent and the teacher around the appropriate language(s) for the child [@wheeler2009].
 
-Caregivers may encounter inconsistent or contradictory guidance from different individuals involved in their child's care [@bruin2014; @porter2018], and parents frequently describe feeling pressure around which language(s) to use [@bruin2014; @christiansen2002; @harris2021].
 
-"All forty-one parents involved in this study said that soon after diagnosis they knew they wanted their infant to learn to speak. This was expressed by all parents including two who were also deaf. When speaking about their child, parents used terms like: "fitting in", "having the same opportunities as other kids" or "going to the same school as her brother" in interviews with the first author and in their encounters with clinicians. In gathering information, ten parents in this study sought what they viewed as independent information before making decisions. They accessed deaf websites including those that were run by parents; they talked to family members and people they felt they could trust. Parents read articles and books on deafness, which were often provided by their child's therapist. One mother started an online parent forum, and it was through international connections that parents discovered that children in other parts of the world were routinely implanted under one year of age and given bilateral and unilateral implants. Parents began lobbying for changes to local medical practices. Another mother enrolled in a university deaf education course so that she could learn for herself and circumnavigate what she saw as professionals with agendas, 'my goal really was to get the information that I needed to make decisions for my child'. One father and another mother also combined their lived experience with tertiary education and training to forge new careers in deaf education." [@harris2021]
 
-Parents' attitudes towards disability influence their goals for their child's communication [@harris2021].
+Caregivers may encounter inconsistent or contradictory guidance from different individuals involved in their child’s care [@bruin2014; @porter2018], and parents frequently describe feeling pressure around which language(s) to use [@bruin2014; @christiansen2002; @harris2021]. In some cases, professional attitudes towards language or intervention approaches can actually directly affect the child’s access: e.g., if a clinician delays making a referral or a teacher chooses not to use a communication method in the classroom with the child [@whicker2019]. Parents report choosing a communication approach because it was what they had been advised to do [@bruin2014] Can be tension between the parent and the teacher around the appropriate language(s) for the child [@wheeler2009].
 
-Professionals report relying on research to guide the advice they give to families [@crowe2021]. 
+
+“All forty-one parents involved in this study said that soon after diagnosis they knew they wanted their infant to learn to speak. This was expressed by all parents including two who were also deaf. When speaking about their child, parents used terms like: “fitting in”, “having the same opportunities as other kids” or “going to the same school as her brother” in interviews with the first author and in their encounters with clinicians. In gathering information, ten parents in this study sought what they viewed as independent information before making decisions. They accessed deaf websites including those that were run by parents; they talked to family members and people they felt they could trust. Parents read articles and books on deafness, which were often provided by their child's therapist. One mother started an online parent forum, and it was through international connections that parents discovered that children in other parts of the world were routinely implanted under one year of age and given bilateral and unilateral implants. Parents began lobbying for changes to local medical practices. Another mother enrolled in a university deaf education course so that she could learn for herself and circumnavigate what she saw as professionals with agendas, ‘my goal really was to get the information that I needed to make decisions for my child’. One father and another mother also combined their lived experience with tertiary education and training to forge new careers in deaf education.” [@harris2021]
+
+Parents’ attitudes towards disability influence their goals for their child’s communication [@harris2021].
 
 
 ## The Present Study
 
-Despite extensive qualitative work documenting the factors parents weigh, we still know very little about how parents evaluate and act on this advice when making decisions about their deaf child's language environment.
+Despite extensive qualitative work documenting the factors parents weigh, we still know very little about how parents evaluate and act on this advice when making decisions about their deaf child's language environment. The present study addresses these gaps using data from a large community sample of hearing parents who use the ASL Bloom app to learn ASL. Because use of the app necessarily indicates some interest in learning ASL, our sample consists of parents who have already decided to incorporate sign language into their child's life. In what follows, we first document the language advice that parents of deaf children receive, including advice prevalence, sources, and demographic patterns in exposure to different types of advice. Second, we identify factors that predict parents' belief in this advice. Third, we examine how the advice parents receive relates to their language decisions for their deaf child. 
 
-The present study addresses these gaps using data from a large community sample of hearing parents who use the ASL Bloom app to learn ASL. Because use of the app necessarily indicates some interest in learning ASL, our sample consists of parents who have already decided to incorporate sign language into their child's life.
-
-In what follows, we first document the language advice that parents of deaf children receive, including advice prevalence, sources, and demographic patterns in exposure to different types of advice. Second, we identify factors that predict parents' belief in this advice. Third, we examine how the advice parents receive relates to their language decisions for their deaf child. 
-
-at the end of the day, these are all parents who ultimately decided to learn ASL. Are they doing that in accordance with the advice they've been given or in spite of the advice they've been given?
+At the end of the day, these are all parents who ultimately decided to learn ASL. Are they doing that in accordance with the advice they've been given or in spite of the advice they've been given?
 
 
 # Methods
@@ -159,23 +164,22 @@ kable(as.data.frame(demographics_table), booktabs=TRUE)
 
 ```
 
-Participants completed a series of five online surveys through Typeform. They answered questions about demographics, advice from professionals, language input, device usage, access and barriers to services, and attitudes towards deafness and sign language. Altogether, the surveys took approximately xxx minutes to complete, and xxx% of participants completed all five surveys. Responses were de-identified prior to analysis.
-
-Participants were asked whether they had received each of 17 pieces of advice (see Figure xxx). For each item endorsed, participants indicated the source(s) of the advice (teacher; pediatrician/primary care physician; audiologist; speech-language pathologist; early interventionist; friend or family member) and rated the extent to which they believed the advice (on a 1-10 scale, with 1 labelled *not at all*, 5 labelled *somewhat believed*, and 10 labelled *strongly believed*).
+Participants completed a series of five online surveys through the online survey platform, Typeform, as part of a larger study xxx. They answered questions about demographics, advice from professionals, language input, device usage, access and barriers to services, and attitudes towards deafness and sign language; the full survey is provided in the Appendix. Altogether, it took participants 29:13 minutes on average to complete all five surveys, and xxx% of participants completed all five surveys. Responses were de-identified prior to analysis.
 
 
-All analysis was conducted in R (v4.5.0).
 
 
 # Results
 
-In our sample, percent_antiASL% of parents received anti-ASL advice, most commonly that ASL would impede their child's spoken English (percent_ASLimpedeEnglish%).
+For the present study, we focus on the advice that parents received and how it related to their attitudes towards sign language. Participants were asked whether they had ever been told each of  anti-ASL advice (see Figure \@ref(fig:advice)). These advice items were identified through anecdotes that the research team had encountered while working with caregivers and clinicians of deaf children [POINT TO HEARING FIRST]; curious to what extent.... For each piece of advice that parents had been told, parents additionally indicated the source(s) of the advice (teacher; pediatrician/primary care physician; audiologist; speech-language pathologist; early interventionist; friend or family member) and rated the extent to which they believed the advice (on a 1-10 scale, with 1 labelled *not at all*, 5 labelled *somewhat believed*, and 10 labelled *strongly believed*).
+
+All analysis was conducted in R (v4.5.0).
 
 ## Prevalence and Provenance of Anti-ASL Advice
 
-```{r advice, fig.cap="Left: Percentage of parents who reported receiving each type of advice about their child's language development. Middle: Density distributions of parents' belief levels for each type of advice they received. Each ridge represents the distribution of belief ratings among parents who reported receiving that specific piece of advice. Higher values on the x-axis indicate stronger endorsement of the advice.", fig.width=8, fig.height=8}
+In our sample, percent_antiASL% of parents received anti-ASL advice, most commonly that ASL would impede their child's spoken English (percent_ASLimpedeEnglish%).
 
-# This should be a side-by-side-by-side plot of the advice prevalence bar graphs, stacked (horizontal) bars of who the advice was from, and ridgeline (density) plots of belief ratings
+```{r advice, fig.cap="Top: Percentage of parents who reported receiving each type of advice about their child's language development. Bottom: Density distributions of parents' belief levels for each type of advice they received. Each ridge represents the distribution of belief ratings among parents who reported receiving that specific piece of advice. Higher values on the x-axis indicate stronger endorsement of the advice.", fig.width=8, fig.height=8}
 
 prevalence_plot <- ggplot((advice_received_summary %>% filter(advice_category == "Anti-ASL advice")),
        aes(x = reorder(advice_type, percentage),
@@ -303,7 +307,8 @@ likelihood_ed <- glm(advice_received ~   caregiver_education_ordinal,
 
 Next, we measured whether certain demographics were more likely to receive anti-ASL advice. We did this using a series of logistic regressions, comparing the likelihood of receiving different types of advice by child disability status, caregiver education, race, and ethnicity. 
 
-The likelihood of receiving anti-ASL advice signiticantly differed based on whether the child had other diagnoses, such that caregivers of children with autism were more likely to receive anti-ASL advice, and caregivers of children with intellectual disabilities (STATS), blindness / low vision (STATS), or language disorders (STATS) were *less* likely to be advised against ASL. Hispanic or Latino caregivers were less likely to receive anti-ASL advice than caregivers who were not Hispanic or Latino (STATS). We did not observe any differences by caregiver education or race (all *p*s > .05).
+The likelihood of receiving anti-ASL advice signiticantly differed based on whether the child had other diagnoses, such that caregivers of children with autism were more likely to receive anti-ASL advice, and caregivers of children with intellectual disabilities (B = `r printnum(advice_likelihood_diagnoses$coefficients[[2]])`, *p* = ), blindness / low vision (STATS), or language disorders (STATS) were *less* likely to be advised against ASL. Hispanic or Latino caregivers were less likely to receive anti-ASL advice than caregivers who were not Hispanic or Latino (STATS). We did not observe any differences by caregiver education or race (all *p*s > .05).
+[disproportionality in special ed]
 
 ## Predictors of Caregivers' Belief in Advice
 
@@ -313,11 +318,9 @@ belief_sources <- lm(belief_level ~ Audiologist + `Early Interventionist` + `Fri
 
 ```
 
-
-
 We then turned to caregivers' belief in these three pieces of anti-ASL advice. Overall, caregivers varied widely in their belief in the advice. To analyze predictors of caregiver belief levels, we fit linear models predicting the belief rating (from 0 *not at all* to 10 *strongly believed*), based on the source of the advice, children's diagnoses, and caregiver demographics. 
 
-Caregivers' belief levels based on the source of the advice, such that caregivers were more likely to believe anti-ASL advice that they heard from early intervention professionals (stats) or teachers (stats) and less likely to believe anti-ASL advice that they heard from family members or friends (stats). Caregivers of children with language disorders reported higher levels of belief (stats). Caregivers with higher education levels were less likely to believe the advice (stats). We did not observe differences in belief levels based on race or ethnicity (all *p*s > .05).
+Caregivers' belief levels based on the source of the advice, such that caregivers were more likely to believe anti-ASL advice that they heard from early intervention professionals (stats) or teachers (stats) and less likely to believe anti-ASL advice that they heard from family members or friends (stats). Caregivers of children with language disorders reported higher levels of belief (stats). Caregivers with higher education levels were *less* likely to believe the advice (stats). We did not observe differences in belief levels based on caregiver gender, race, or ethnicity (all *p*s > .05).
 
 ## Effects of Anti-ASL advice
 
@@ -330,33 +333,28 @@ Here, we used linear models to test whether receiving certain advice was associa
 
 Starting first with the advice, *"You will not be able to learn sign language well enough to support your child in learning sign language,"* parents who received this advice reported higher anxiety about signing with their deaf adults (stats) and reported a more negative attitude towards learning sign language (stats). Caregivers who were told *"Learning sign language can impede your child's spoken language development"* were less interested in learning enough sign language for practical purposes (such as communicating with their child) (stats), and reported a more negative attitude towards learning sign language (stats). Lastly, we did not observe any effects of parents being told that *"It is risky for your child to learn more than one language"* (stats).
 
+```{r attitude-effects}
+
+```
+
 ## Parent Experiences
 
-At the end of the advice survey, there was an optional open-ended prompt for parents to share their experiences. xxx% of participants provided a written response. We describe the overall patterns and then illustrate each one with selected quotes.
+At the end of the advice survey, there was an optional open-ended prompt for parents to share their experiences. We describe the overall patterns and then illustrate each one with selected quotes.
 
-A prominent theme across responses was **exposure to conflicting advice** about communication approaches and intervention pathways. Parents described receiving inconsistent guidance from professionals, family members, and community sources, which often made decision-making feel uncertain and overwhelming.
-"We received a lot of conflicting information of how to best support him. Thankfully we did a lot of our own research to reach our own conclusions."
-"Navigating the feedback around the role of sign and spoken language was one of the most fraught and difficult  parts of our early days after [child]'s diagnosis. The conflicting opinions and lack of clear, high quality studies on the outcomes of each approach was frustrating."
- "We get a lot of conflicting advice from lots of different people we know. It seems there is no one path for everyone and that every person is different."
-"We have received so much conflicting advice. Our daughter's ENT surgeon said learning ASL would prevent her from being verbal. False. Our Deaf mentor family told us getting a CI was much riskier than it actually is. The worst has been older family members who refuse to learn any ASL because it's too difficult."
-
-
-In addition to inconsistency, several parents described receiving **one-sided or biased** information, particularly toward spoken-language-only or cochlear-implant-centered approaches. Parents noted a lack of exposure to Deaf-led organizations, ASL resources, or balanced discussions of communication options.
-"Medical and intervention professionals do not promote Deaf led organizations or groups or share any information on Deaf awareness to hearing parents. They have pushed for the forced use of cochlear implants over any suggestion of signing (ASL) or alternative language options. We were told to stop signing as they would 'use it as a crutch' and impede his English language acquisition. They had told us to only pay attention to him and to give him treats while wearing his CIs"
-"Everyone [was] trying to support her 'hearing' progress more than signing progress"
-
-Several parents expressed explicit **regret** about decisions made earlier in their child's development, often linking these feelings to professional advice that discouraged sign language or delayed exposure to ASL.
-"None of our earliest care teams even brought up ASL . Only when [child] struggled to keep up with class content as a third grader did they start the journey of learning another language. I wish we'd started in her toddler years"
-"I asked her ENT and audiologists if she should be learning sign language, and they said no. That basically there is no point for her to learn sign language if she has hearing aids. Unfortunately, I listened to their advice and now I am regretful. In hindsight, I wish I would have not focused so much on hearing aids and speech therapy, and I wish I would have just learned ASL and signed to her... I feel remorse and I wish I would have done things differently and not listened to her doctors."
+Several parents described receiving **one-sided or biased** information, particularly toward spoken-language-only or cochlear-implant-centered approaches. Parents noted a lack of exposure to Deaf-led organizations, ASL resources, or balanced discussions of communication options.
+> "We were told to stop signing as they would 'use it as a crutch' and impede his English language acquisition."
+> "Everyone [was] trying to support her 'hearing' progress more than signing progress"
+> "I asked her ENT and audiologists if she should be learning sign language, and they said no. That basically there is no point for her to learn sign language if she has hearing aids."
+> "Our daughter's ENT surgeon said learning ASL would prevent her from being verbal. False."
 
 Many parents described practical **barriers to learning ASL**, including limited availability of classes, lack of insurance coverage, and scheduling constraints that made it difficult to access resources during early childhood.
-"I asked our insurance coordinator for ASL resources for her, and there are none. It is a lonely and frustrating journey trying to learn ASL by myself and "catch up" so my daughter can learn to communicate without her hearing aids."
-"I wish that deaf/HH kids could have access to another health professional, not just Audiologists who don't promote signing. Someone who can help the family with ASL resources."
-"the resources currently provided are only available to caregivers/parents during regular working hours when most of us will already have full time jobs and/or full time duties as caregivers."
+> "I asked our insurance coordinator for ASL resources for her, and there are none. It is a lonely and frustrating journey trying to learn ASL by myself and "catch up" so my daughter can learn to communicate without her hearing aids."
+> "I wish that deaf/HH kids could have access to another health professional, not just Audiologists who don't promote signing. Someone who can help the family with ASL resources."
+> "the resources currently provided are only available to caregivers/parents during regular working hours when most of us will already have full time jobs and/or full time duties as caregivers."
 
 Despite these challenges, parents also described **taking initiative** to seek additional information, challenge guidance, or provide support to their child beyond what was offered by systems or professionals:
-	"Thankfully we did a lot of our own research to reach our own conclusions."
-	"We continued to pursue sign language even though it wasn't advised"
+> "Thankfully we did a lot of our own research to reach our own conclusions."
+> "We continued to pursue sign language even though it wasn't advised"
 
 We'd like to end with sharing parents' positive experiences. Some parents highlighted the impact of affirming professionals:
 "Having a great Audiologist and Early Interventionist is KEY!" 
@@ -373,6 +371,8 @@ Others reflected on joy, communication breakthroughs, and positive identity:
 
 
 In our sample, roughly one third of parents were told by a professional that sign language can impede their child's spoken language development. We suspect that the true population prevalence of this myth is higher, since all of these participants were on a sign language learning app.
+
+[disproportionality in special ed]
 
 ## Debunking these Myths
 

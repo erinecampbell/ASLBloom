@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.1.15)  16 JAN 2026 17:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.1.20)  21 JAN 2026 12:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **ASLBloomMyths.tex
 (./ASLBloomMyths.tex
 LaTeX2e <2025-11-01>
-L3 programming layer <2025-12-29>
+L3 programming layer <2026-01-10>
 (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/latex/apa6/apa6.cls
 Document Class: apa6 2023/08/07 v2.35 APA formatting (6th edition)
 (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
@@ -309,26 +309,26 @@ LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count309
 \calc@Cskip=\skip85
 ) (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/generic/babel/babel.sty
-Package: babel 2025/12/30 v25.18 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+Package: babel 2026/01/18 v26.1 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
 \babel@savecnt=\count310
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2068.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2070.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2072.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2073.
-LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2074.
-LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2076.
-LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2101.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2078.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2080.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2082.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2083.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2084.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2086.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2111.
 \U@D=\dimen191
 \l@unhyphenated=\language3
 (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/generic/babel/txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count311
 Package babel Info: You haven't specified a language as a class or package
-(babel)             option. I'll load 'nil'. Reported on input line 4256.
+(babel)             option. I'll load 'nil'. Reported on input line 4265.
 Package babel Info: Importing font and identification data for nil
-(babel)             from babel-und-x-nil.ini. Reported on input line 4321.
+(babel)             from babel-und-x-nil.ini. Reported on input line 4330.
 (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/generic/babel/nil.ldf
-Language: nil 2025/12/30 v25.18 Nil language
+Language: nil 2026/01/18 v26.1 Nil language
 \l@nil=\language4
 )) (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
 Package babel Info: Importing data for english
@@ -397,7 +397,7 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 Failed to patch abstract.
 Failed to patch title.
 (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
-Package: expl3 2025-12-29 L3 programming layer (loader) 
+Package: expl3 2026-01-10 L3 programming layer (loader) 
 (/Users/erinecampbell/Library/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count319
@@ -674,59 +674,36 @@ LaTeX Warning: Citation `ref-ncham2021' on page 1 undefined on input line 242.
 
 [1
 
-{/Users/erinecampbell/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
+{/Users/erinecampbell/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [2] [3]
 
-LaTeX Warning: Citation `ref-lieberman2022' on page 2 undefined on input line 244.
-
-
-LaTeX Warning: Citation `ref-caselli2021' on page 2 undefined on input line 246.
+LaTeX Warning: Citation `ref-bruin2014' on page 4 undefined on input line 282.
 
 
-LaTeX Warning: Citation `ref-caselli2021' on page 2 undefined on input line 246.
-
-[2]
-
-LaTeX Warning: Citation `ref-compton2008' on page 3 undefined on input line 272.
+LaTeX Warning: Citation `ref-bruin2014' on page 4 undefined on input line 282.
 
 
-LaTeX Warning: Citation `ref-compton2008' on page 3 undefined on input line 272.
-
-
-LaTeX Warning: Citation `ref-whicker2018' on page 3 undefined on input line 278.
-
-
-LaTeX Warning: Citation `ref-bruin2014' on page 3 undefined on input line 278.
-
-[3]
-
-LaTeX Warning: Citation `ref-bruin2014' on page 4 undefined on input line 280.
-
-
-LaTeX Warning: Citation `ref-bruin2014' on page 4 undefined on input line 280.
+LaTeX Warning: Citation `ref-bruin2014' on page 4 undefined on input line 282.
 
 [4]
 
-LaTeX Warning: Reference `tab:demographics' on page 5 undefined on input line 302.
+LaTeX Warning: Reference `tab:demographics' on page 5 undefined on input line 298.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[5]
-Underfull \vbox (badness 1642) has occurred while \output is active []
-
-[6]
-<ASLBloomMyths_files/figure-latex/advice-1.pdf, id=130, 578.16pt x 578.16pt>
+[5] [6]
+<ASLBloomMyths_files/figure-latex/advice-1.pdf, id=155, 578.16pt x 578.16pt>
 File: ASLBloomMyths_files/figure-latex/advice-1.pdf Graphic file (type pdf)
 <use ASLBloomMyths_files/figure-latex/advice-1.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-1.pdf  used on input line 359.
+Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-1.pdf  used on input line 355.
 (pdftex.def)             Requested size: 578.15858pt x 578.15858pt.
-<ASLBloomMyths_files/figure-latex/from-whom-1.pdf, id=131, 469.755pt x 650.43pt>
+<ASLBloomMyths_files/figure-latex/from-whom-1.pdf, id=156, 469.755pt x 650.43pt>
 File: ASLBloomMyths_files/figure-latex/from-whom-1.pdf Graphic file (type pdf)
 <use ASLBloomMyths_files/figure-latex/from-whom-1.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/from-whom-1.pdf  used on input line 363.
+Package pdftex.def Info: ASLBloomMyths_files/figure-latex/from-whom-1.pdf  used on input line 359.
 (pdftex.def)             Requested size: 469.75386pt x 650.4284pt.
 
-Overfull \hbox (28.90814pt too wide) in paragraph at lines 363--364
+Overfull \hbox (28.90814pt too wide) in paragraph at lines 359--360
 [][] 
  []
 
@@ -734,13 +711,19 @@ Overfull \hbox (28.90814pt too wide) in paragraph at lines 363--364
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [7] [8 <./ASLBloomMyths_files/figure-latex/advice-1.pdf>]
-Overfull \vbox (9.70303pt too high) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[9 <./ASLBloomMyths_files/figure-latex/from-whom-1.pdf>] [10] [11] [12]
+[9 <./ASLBloomMyths_files/figure-latex/from-whom-1.pdf>] [10]
+Underfull \vbox (badness 5711) has occurred while \output is active []
 
-LaTeX Warning: Citation `ref-ncham2021' on page 13 undefined on input line 434.
+[11]
 
-[13] [14]
+LaTeX Warning: Citation `ref-ncham2021' on page 12 undefined on input line 425.
+
+[12] [13]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+[14]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [15] [16] (./ASLBloomMyths.aux)
@@ -753,18 +736,18 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 16490 strings out of 469519
- 268624 string characters out of 5468435
- 714789 words of memory out of 5000000
- 44780 multiletter control sequences out of 15000+600000
+ 16501 strings out of 469513
+ 268823 string characters out of 5468359
+ 715861 words of memory out of 5000000
+ 44793 multiletter control sequences out of 15000+600000
  725398 words of font info for 125 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 83i,12n,93p,3196b,612s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 83i,11n,93p,3196b,612s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss8.pfb>
-Output written on ASLBloomMyths.pdf (16 pages, 306907 bytes).
+Output written on ASLBloomMyths.pdf (16 pages, 307729 bytes).
 PDF statistics:
- 374 PDF objects out of 1000 (max. 8388607)
- 330 compressed objects within 4 object streams
- 71 named destinations out of 1000 (max. 500000)
+ 409 PDF objects out of 1000 (max. 8388607)
+ 365 compressed objects within 4 object streams
+ 75 named destinations out of 1000 (max. 500000)
  163 words of extra memory for PDF output out of 10000 (max. 10000000)
 
