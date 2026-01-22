@@ -5,6 +5,8 @@ library(stats)
 library(readxl)
 library(ggpubr)
 
+set.seed(580)
+
 AoACategories <- read_excel("ASLCDI_AoA_categories.xlsx") %>%
   # convert aoa_category columns to factors so that we can group by category
   mutate(BGLM_aoa_category = as.factor(BGLM_aoa_category),
@@ -22,11 +24,14 @@ BGLM_random_signs <- AoACategories %>%
   sample_n(1) %>%
   ungroup()%>%
   mutate(in_BGLM = "yes")
+# BGLM_evenbins_random_signs <- AoACategories %>%
+#   group_by(BGLM_aoa_category_evenbins) %>%
+#   sample_n(1) %>%
+#   ungroup()%>%
+#   mutate(in_BGLM_evenbins = "yes")
 BGLM_evenbins_random_signs <- AoACategories %>%
-  group_by(BGLM_aoa_category_evenbins) %>%
-  sample_n(1) %>%
-  ungroup()%>%
-  mutate(in_BGLM_evenbins = "yes")
+ rename("in_BGLM_evenbins" = "BGLM_aoa_category_evenbins_selected") %>%
+  filter(in_BGLM_evenbins == "yes")
 
 Empirical_random_signs <- AoACategories %>%
   group_by(Empirical_aoa_category) %>%

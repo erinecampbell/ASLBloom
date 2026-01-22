@@ -89,9 +89,6 @@ By contrast, deaf children with deaf signing caregivers have immediate, complete
 
 For hearing parents, the birth of a deaf child entails decision-making around their child's language: families weigh the costs and benefits of spoken language, sign language, both, and/or other communication systems, such as cued speech.  Parents report feeling ill-equipped to make this choice [@reynolds2023; @harris2021], and language planning decisions are seen as time-sensitive and carrying long-term consequences [@harris2020; @moeller2013].
 Many hearing parents, at the time of their child’s birth, have never met a deaf individual before [@reynolds2023; @dutra2020; cite; cite].
-While it is difficult to obtain reliable statistics on the percentage of parents who sign, recent studies estimate that roughly one quarter of families with deaf children regularly sign at home [@gallaudetresearchinstitute2014; @ncham2021, p.10].
-
-For hearing parents, learning to sign is not a trivial undertaking. In one recent study of hearing parents, over half of the parents reported that learning sign language is difficult [@lieberman2022]. Relative to infants--for whom learning is the primary occupation--, parents have many more demands on their time, including work, childrearing, chores, and taxes. Adult language learners do bring literacy and meta-linguistic skills to the table, and these skills may even give adults a boost relative to younger learners [cite; cite].
 
 That said, the effort taken to learn a sign language does not appear to be effort wasted. Hearing caregivers acquiring sign language overwhelmingly report that learning sign language is beneficial for their family [@lieberman2022]. Furthermore, children can learn sign language from non-fluent input [@singleton2004; @caselli2021], and as long as sign language input is provided early, children seem to have age-appropriate sign language vocabulary [@caselli2021]. 
 
@@ -372,13 +369,33 @@ Others reflected on joy, communication breakthroughs, and positive identity:
 
 In our sample, roughly one third of parents were told by a professional that sign language can impede their child's spoken language development. We suspect that the true population prevalence of this myth is higher, since all of these participants were on a sign language learning app.
 
+While it is difficult to obtain reliable statistics on the percentage of parents who sign, recent studies estimate that roughly one quarter of families with deaf children regularly sign at home [@gallaudetresearchinstitute2014; @ncham2021, p.10].
+
+
 [disproportionality in special ed]
 
 ## Debunking these Myths
 
+There's a concerning disconnect between clinicians' goals -- to provide caregivers with high-quality, evidence-based advice to help deaf children thrive -- and their impact -- which is that over xxx% of caregivers in our sample (of ASL learners, mind you!) received advice that does not align with the current state of the evidence. We now review the evidence surrounding each claim.
+
 ### Learning sign language can impede your child's spoken language development
+
+
  
 ### You will not be able to learn sign language well enough to support your child in learning sign language
+
+This statement comprises two related claims: one about caregivers' ability to learn sign language, and one about children's ability to learn from their caregivers.
+
+It is true that for hearing parents, learning to sign is not a trivial undertaking. In one recent study of hearing parents, over half of the parents reported that learning sign language is difficult [@lieberman2022]. Relative to infants--for whom learning is the primary occupation--, parents have many more demands on their time, including work, childrearing, chores, and taxes. Adult language learners do bring literacy and meta-linguistic skills to the table, and these skills may even give adults a boost relative to younger learners [cite; cite]. 
+
+So how do hearing parents fare at learning ASL? While the is variability in how much caregivers learn, several studies have found that hearing caregivers demonstrate sign language skills that are comparable to those of college students who have taken several semesters of courses (Pontecorvo et al., 2024; Berger et al., 2024; Oyserman & de Geus, 2021). This skill level enables parents to independently interact with a variety of signers (not just their own child) on a variety of topics (Pontecorvo et al, 2024; Oyserman & de Geus, 2021). Parents also acquire the ability to use linguistic features of sign language that don’t have a parallel in parents’ native spoken languages such as fingerspelling, classifier constructions, and grammatical features that make use of the 3-D nature of ASL like directional verbs (Pontecorvo et al., 2024).
+
+The next piece of this myth asks whether children can learn from this non-fluent input. 
+Deaf children who are exposed to ASL before 6 months of age have age-expected receptive and expressive vocabulary growth, and even those exposed before 36 months have relatively large vocabularies and make rapid gains (Caselli et al., 2021). Hearing parents can also support ASL fluency and academic achievement by enrolling their child in a bilingual (ASL-English school) at a young age. Deaf children with hearing caregivers who entered this type of school before age 3 had similar academic achievement to deaf children with deaf caregivers, and earlier entry and the effect on academic achievement was partially mediated by increased ASL skills [@finton2024].
+
+the composition of children’s early vocabularies was the same among children with deaf and hearing caregivers (Becker et al., under review).
+parents with emerging sign language skills can still support age-expected early vocabulary for their deaf children in infancy and toddlerhood, which is a critically important time for language development.
+
 
 ### It is risky for your child to learn more than one language
 
@@ -415,6 +432,9 @@ Although it's possible that parents also receive the opposite advice: that withh
 
 
 # Conclusions
+
+Hearing families of deaf children reported improved communication with their child (Calderon 2000; Oyserman and de Geus 2021). 
+
 
 > "Being the mother of deaf and hard of hearing children has empowered me in ways I never imagined I'd demonstrate. Wouldn't change their hearing for anything, and their hearing differences have introduced us to deaf culture, which is beautiful, vibrant, and rich."
 
