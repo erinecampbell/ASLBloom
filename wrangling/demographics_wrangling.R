@@ -107,7 +107,16 @@ parent_data <- Demographics_raw %>%
          -(asian_or_pacific_islander:white)) %>%
   mutate(caregiver_education = factor(
     caregiver_education, levels = education_levels,
-    ordered = TRUE))
+    ordered = TRUE)) %>%
+  mutate(caregiver_education_ordinal = case_when(
+    caregiver_education == "Did not complete high school" ~ 1,
+    caregiver_education == "High School Diploma or equivalent" ~ 2,
+    caregiver_education == "Some college" ~ 3,
+    caregiver_education == "Associate's degree" ~ 3,
+    caregiver_education == "Bachelor's degree" ~ 4,
+    caregiver_education == "Master's degree" ~ 5,
+    caregiver_education == "Doctorate or professional degree" ~ 6,
+    caregiver_education == "Unknowm" ~ NA ))
 
 
 # Create child-level dataset
@@ -256,7 +265,7 @@ all_child_data <- Demographics_raw %>%
 
 demographics_data <- parent_data %>%
   left_join(all_child_data,by = join_by(submit_date_utc, database_id)) %>%
-  filter(!is.na(database_id))
+  filter(!is.na(database_id)) 
 
 write_csv(demographics_data, "data/wrangled/demographics_data.csv")
 
