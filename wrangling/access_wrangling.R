@@ -3,172 +3,191 @@ library(janitor)
 
 # Read and clean the data
 LanguageAccess <- read_csv("data/raw/responses_3LanguageAccess.csv") %>%
-  # ec2js: try to switch to using relative paths
   filter(database_id != "xxxxx", !is.na(database_id)) %>%
   clean_names()
-View(LanguageAccess)
-
-# Apply transformation to "How old was" columns with you/they distinction
-# ec2js: let's also split this by which child it is. I'm going to add a new one that will give us both
-how_old_columns_old_version <- LanguageAccess %>%
-  select(database_id, number, contains("how_old_was")) %>%
-  mutate(across(contains("how_old_was"), as.character)) %>%
-  pivot_longer(cols = -c(database_id, number),
-               names_to = "age_question",
-               values_to = "age_response") %>%
-  mutate(
-    question_type = case_when( # ec2js: nice job with this mutate!
-      str_detect(age_question, "you_") ~ "parent_learning_age",
-      str_detect(age_question, "they_") ~ "child_learning_age",
-      TRUE ~ "other_age_question"
-    ),
-    age_response = if_else(is.na(age_response), "no response", age_response) # this if_else to replace NAs is good
-    #before though, you had if_else(is.na(age_response), "no response", "provided age")
-    # "provided age" isn't too informative. we want the response itself.
-    # we can do that by just specifying the column to pull that info from
-  ) %>% # ec2js: adding a column to specify which child
-  pivot_wider(names_from = age_question, values_from = age_response)
-View(how_old_columns_old_version)
 
 
-how_old_columns <- LanguageAccess %>%
-  select(database_id, submit_date_utc, contains("how_old_was")) %>%
-  mutate(across(contains("how_old_was"), as.character)) %>%
+# defining factor levels for later
+age_levels <- c("no response", "younger than six months", "6 months - 1 year", "1 year", 
+                "2 years", "3 years", "4 years", "5 years", "6 years", "7 years",
+                "8 years", "9 years", "10 years", "11 years", "13 years",  "14 years",
+                "15 years",  "16 years",  "17 years","18 years or older")
+age_numerics <- c(NA, .25, .75, 1.5,
+                  2.5, 3.5, 4.5, 5.5, 6.5, 7.5,
+                  8.5, 9.5, 10.5, 11.5, 12.5, 13.5, 14.5,
+                  15.5, 16.5, 17.5, 20)
+age_map <- setNames(age_numerics, age_levels)
+
+age_columns <- c(
+  "parent_learning_age",
+  "child_learning_age",
+  "hearing_aids_age",
+  "cochlear_implants_age"
+)
+
+modalities <- c(
+  "sign_language",
+  "spoken_language",
+  "spoken_language_and_sign_language_at_the_same_time",
+  "cued_speech",
+  "manually_coded_english",
+  "other"
+)
+
+
+# functions
+rename_language_block <- function(df, prefix, max_children = 5) {
+  
+  cols <- names(df)[str_detect(names(df), paste0("^", prefix, "_\\d+$"))]
+  
+  new_names <- expand_grid(
+    child = 1:max_children,
+    age_window = c("birthtofive", "current"),
+    context = c("home", "school")
+  ) %>%
+    mutate(
+      name = paste0(
+        prefix,
+        "_child", child, "_",
+        age_window, "_",
+        context
+      )
+    ) %>%
+    pull(name)
+  
+  df %>%
+    rename_with(
+      ~ new_names[seq_along(.)],
+      all_of(cols)
+    )
+}
+
+child_data <- reduce(
+  modalities,
+  ~ rename_language_block(.x, .y),
+  .init = LanguageAccess
+) %>%
+  select(database_id, submit_date_utc, num_children, 
+         # Child names and ages
+         matches("child\\d_name$"), matches("child\\d_age$"),
+         matches("how_old_was_hidden_child\\d_name_when_you_first_started_learning_sign_language"),
+         matches("how_old_was_hidden_child\\d_name_when_they_first_started_learning_sign_language"),
+         matches("who_did_hidden_child\\d_name_first_see_sign_language_from"),
+         matches("does_hidden_child\\d_name_wear_hearing_aids_or_bahas"),
+         matches("how_old_was_hidden_child\\d_name_when_they_first_received_hearing_aids_or_bahas"),
+         matches("of_the_time_hidden_child\\d_name_is_awake_what_percentage_of_the_time_do_they_wear_their_hearing_aids_or_bah_as"),
+         matches("does_hidden_child\\d_name_wear_cochlear_implants"),
+         matches("how_old_was_hidden_child\\d_name_when_they_first_received_cochlear_implants"),
+         matches("of_the_time_hidden_child\\d_name_is_awake_what_percentage_of_the_time_do_they_wear_their_cochlear_implants"),
+         matches("how_old_was_hidden_child\\d_name_when_they_stopped_wearing_cochlear_implants"),
+         matches("why_did_hidden_child\\d_name_stop_wearing_cochlear_implants"),
+         matches("is_there_anything_you_wish_could_have_been_done_differently_with_respect_to_hidden_child\\d_name_s_language_learning"),
+         matches("to_what_extent_can_hidden_child\\d_name_hear_spoken_language_in_noisy_environments"),
+         matches("to_what_extent_can_hidden_child\\d_name_hear_spoken_language_in_one_on_one_conversations"),
+         matches("to_what_extent_can_hidden_child\\d_name_hear_spoken_language_when_not_wearing_their_hearing_aids_cochlear_implants"),
+         matches("overall_to_what_extent_can_hidden_child\\d_name_hear_spoken_language_when_wearing_their_hearing_aids_cochlear_implants"),
+         matches("^spoken_language_"),
+         matches("^sign_language_"),
+         matches("^spoken_language_and_sign_language_at_the_same_time_"),
+         matches("^cued_speech_"),
+         matches("^manually_coded_english_"),
+         matches("^other_")
+  ) %>%
+  # Pivot longer to create one row per child
   pivot_longer(
-    cols = c(-database_id, -submit_date_utc),
-    names_to = c("child_number", "whose_age", "event"),
-    names_pattern = "child(\\d+).*when_(you|they)_(.*)$",
-    values_to = "age_response"
+    cols = -c(database_id, submit_date_utc, num_children),
+    names_to = "question",
+    values_to = "response",
+    values_transform = list(response = as.character)
   ) %>%
+  filter(!is.na(response), response != "") %>%
+  # Extract child number and question type
   mutate(
-    child_number = as.integer(child_number),
-    whose_age = recode(whose_age,
-                       "you" = "parent",
-                       "they" = "child"),
-    event = str_replace_all(event, "_+", "_"), # there's definitely an easier / prettier way to tidy this event column. I was lazy. want to make this code better?
-    event = str_remove(event, "^first_"),
-    event = case_when(
-      str_detect(event, "learning_sign_language") ~ "ASL",
-      str_detect(event, "hearing_aids") ~ "hearingaids",
-      str_detect(event, "cochlear_implants") & 
-        !str_detect(event, "stopped") ~ "cochlearimplants",
-      str_detect(event, "stopped_wearing_cochlear_implants") ~ "stopped_cochlearimplants",
-      TRUE ~ "other" # there shouldn't be anything "other", but I want to have something in here so that I can easily identify if my assumptions are wrong
+    child_number = str_extract(question, "child\\d") %>% 
+      str_remove("child") %>% 
+      as.integer(),
+    # Categorize the question type
+    question_type = case_when(
+      str_detect(question, "_name$") ~ "child_name",
+      str_detect(question, "_age$") ~ "child_age",
+      str_detect(question, "_could_have_been_done_differently") ~ "wish_done_differently",
+      str_detect(question, "how_old.*when_you.*") ~ "parent_learning_age",
+      str_detect(question, "how_old.*when_they.*") ~ "child_learning_age",
+      str_detect(question, "who_did.*first_see.*") ~ "first_sign_exposure",
+      str_detect(question, "does.*wear_hearing_aids") ~ "hearing_aids_use",
+      str_detect(question, "how_old.*received_hearing_aids") ~ "hearing_aids_age",
+      str_detect(question, "percentage_of_the_time_do_they_wear_their_hearing_aids") ~ "hearing_aids_percent_time",
+      str_detect(question, "does.*wear_cochlear_implants") ~ "cochlear_implants_use",
+      str_detect(question, "how_old.*received_cochlear_implants") ~ "cochlear_implants_age",
+      str_detect(question, "percentage_of_the_time_do_they_wear_their_cochlear_implants") ~ "cochlear_implants_percent_time",
+      str_detect(question, "stopped") ~ "cochlear_implants_stopped_age",
+      str_detect(question, "stop_wearing") ~ "cochlear_implants_stopped_why",
+      str_detect(question, "in_noisy_environments") ~ "hearing_in_noisy_environments",
+      str_detect(question, "in_one_on_one_conversations") ~ "hearing_in_1on1_conversations",
+      str_detect(question, "when_wearing_their_hearing_aids_cochlear_implants") ~ "hearing_when_wearing_device",
+      str_detect(question, "when_not_wearing_their_hearing_aids_cochlear_implants") ~ "hearing_when_not_wearing_device",
+      str_detect(question, "^spoken_language_child\\d+_birthtofive_home$") ~ "spoken_home_birthtofive",
+      str_detect(question, "^spoken_language_child\\d+_birthtofive_school$") ~   "spoken_school_birthtofive",
+      str_detect(question, "^spoken_language_child\\d+_current_home$") ~  "spoken_home_current",
+      str_detect(question, "^spoken_language_child\\d+_current_school$") ~  "spoken_school_current",
+      str_detect(question, "^sign_language_child\\d+_birthtofive_home$") ~  "sign_home_birthtofive",
+      str_detect(question, "^sign_language_child\\d+_birthtofive_school$") ~  "sign_school_birthtofive",
+      str_detect(question, "^sign_language_child\\d+_current_home$") ~  "sign_home_current",
+      str_detect(question, "^sign_language_child\\d+_current_school$") ~  "sign_school_current",
+      str_detect(question, "^spoken_language_and_sign_language_at_the_same_time_child\\d+_birthtofive_home$") ~     "simcom_home_birthtofive",
+      str_detect(question, "^spoken_language_and_sign_language_at_the_same_time_child\\d+_birthtofive_school$") ~     "simcom_school_birthtofive",
+      str_detect(question, "^spoken_language_and_sign_language_at_the_same_time_child\\d+_current_home$") ~     "simcom_home_current",
+      str_detect(question, "^spoken_language_and_sign_language_at_the_same_time_child\\d+_current_school$") ~     "simcom_school_current",
+      str_detect(question, "^cued_speech_child\\d+_birthtofive_home$") ~  "cued_home_birthtofive",
+      str_detect(question, "^cued_speech_child\\d+_birthtofive_school$") ~  "cued_school_birthtofive",
+      str_detect(question, "^cued_speech_child\\d+_current_home$") ~  "cued_home_current",
+      str_detect(question, "^cued_speech_child\\d+_current_school$") ~  "cued_school_current",
+      str_detect(question, "^manually_coded_english_child\\d+_birthtofive_home$") ~     "manuallycodedenglish_home_birthtofive",
+      str_detect(question, "^manually_coded_english_child\\d+_birthtofive_school$") ~     "manuallycodedenglish_school_birthtofive",
+      str_detect(question, "^manually_coded_english_child\\d+_current_home$") ~     "manuallycodedenglish_home_current",
+      str_detect(question, "^manually_coded_english_child\\d+_current_school$") ~     "manuallycodedenglish_school_current",
+      str_detect(question, "^other_child\\d+_birthtofive_home$") ~  "othercommunication_home_birthtofive",
+      str_detect(question, "^other_child\\d+_birthtofive_school$") ~  "othercommunication_school_birthtofive",
+      str_detect(question, "^other_child\\d+_current_home$") ~  "othercommunication_home_current",
+      str_detect(question, "^other_child\\d+_current_school$") ~  "othercommunication_school_current",
+      TRUE ~ "other"
+    )
+  ) %>%
+  pivot_wider(
+    id_cols = c(database_id, submit_date_utc, num_children, child_number),
+    names_from = question_type,
+    values_from = response,
+    values_fn = ~paste(.x, collapse = "; ")  # Handle cases with multiple responses
+  ) %>% # FILTER OUT BLANK CHILD NAMES 
+  filter(!is.na(child_name) & 
+           child_name != "" & 
+           !child_name %in% c("___", "____", "_____", "no response")) %>%
+  mutate(
+    across(
+      all_of(intersect(age_columns, names(.))),
+      ~ factor(
+        dplyr::if_else(is.na(.x), "no response", as.character(.x)),
+        levels = age_levels,
+        ordered = TRUE
+      )
     ),
-    age_response = if_else(is.na(age_response), "no response", age_response) # stole this from u
+    across(
+      all_of(intersect(age_columns, names(.))),
+      ~ unname(age_map[as.character(.x)]),
+      .names = "{.col}_approx"
+    )
   ) %>%
-  pivot_wider( # goin wide this time so that I can have columns for parent and a child for child for each event.
-    names_from = c(whose_age, event),
-    names_prefix = "when_", 
-    values_from = age_response
-  ) %>%
-  #filter out rows where all the cols are blank (non-existent siblings)
-  filter(!if_all(starts_with("when_"), ~ .x == "no response"))
+  mutate(hearing_aids_percent_time = as.numeric(hearing_aids_percent_time) * 10,
+         cochlear_implants_percent_time = as.numeric(cochlear_implants_percent_time) * 10)
 
-view(how_old_columns)  # now, each row contains child-level data (rather than individual-level data)
-# ec2js: okay, now I'm happy with how the df looks, but the way that the age responses are set up, it's a character string (annoying!!)
-# can you change the age_response column from a character to an ordered factor, so that it's in age order. 
-# I would recommend doing this above where it's all in the age_response column, before the pivot_wider
-# doesn't make a big difference now, but it will be necessary for stats & figures
+# Now join with the non-child-specific information from the original dataset
+non_child_cols <- LanguageAccess %>%
+  select(database_id, submit_date_utc, why_are_you_choosing_to_learn_asl_through_this_app_now) %>%
+  distinct(database_id, submit_date_utc, .keep_all = TRUE)
 
-# ec2js: and then next steps..... let's get the rest of the data from this survey into this same df. 
-# add who the child first learned sign from? 
-# add whether / how much the child uses HAs / CIs? 
-# why kids stopped wearing their CI?
-# etc. etc.
+languageaccess_dataset <- child_data %>%
+  left_join(non_child_cols, by = c("database_id", "submit_date_utc"))
+View(languageaccess_dataset)
 
-
-
-
-
-
-
-# Create belief questions using the same pattern
-# ec2js: this code will not run anymore because of the changes I made above (sry), but I ran it *before* making any changes, and the code and output do not make sense to me
-belief_questions_you <- how_old_columns %>%
-  filter(question_type == "parent_learning_age") %>%
-  mutate(belief_question_you = paste("extent_belief_early_parent_asl_learning", age_question, sep = "_"))
-
-belief_questions_they <- how_old_columns %>%
-  filter(question_type == "child_learning_age") %>%
-  mutate(belief_question_they = paste("extent_belief_early_child_asl_learning", age_question, sep = "_"))
-# it looks like you're essentially making 2 new dataframes, split into parent or child
-# and then appending a string to it using paste?
-view(belief_questions_you)
-view(belief_questions_they)
-# so then you end up with cells like "extent_belief_early_parent_asl_learning_how_old_was_hidden_child1_name_when_you_first_started_learning_sign_language", etc.
-# I'm not sure where you were going with this
-
-
-advice_and_ASLage <- left_join(advice_received_wide, how_old_columns) %>%
-  mutate(when_parent_ASL = as.numeric(case_when(when_parent_ASL == "younger than six months" ~ 0,
-                                                when_parent_ASL == "6 months - 1 year" ~ .5,
-                                                when_parent_ASL == "1 year" ~ 1,
-                                                when_parent_ASL == "2 years" ~ 2,
-                                                when_parent_ASL == "3 years" ~ 3,
-                                                when_parent_ASL == "4 years" ~ 4,
-                                                when_parent_ASL == "5 years" ~ 5,
-                                                when_parent_ASL == "6 years" ~ 6,
-                                                when_parent_ASL == "7 years" ~ 7,
-                                                when_parent_ASL == "8 years" ~ 8,
-                                                when_parent_ASL == "9 years" ~ 9,
-                                                when_parent_ASL == "10 years" ~ 10,
-                                                when_parent_ASL == "11 years" ~ 11,
-                                                when_parent_ASL == "12 years" ~ 12,
-                                                when_parent_ASL == "13 years" ~ 13,
-                                                when_parent_ASL == "18 years or older" ~ 18)),
-                 when_child_ASL = as.numeric(case_when(when_child_ASL == "younger than six months" ~ 0,
-                                                           when_child_ASL == "6 months - 1 year" ~ .5,
-                                                           when_child_ASL == "1 year" ~ 1,
-                                                           when_child_ASL == "2 years" ~ 2,
-                                                           when_child_ASL == "3 years" ~ 3,
-                                                           when_child_ASL == "4 years" ~ 4,
-                                                           when_child_ASL == "5 years" ~ 5,
-                                                           when_child_ASL == "6 years" ~ 6,
-                                                           when_child_ASL == "7 years" ~ 7,
-                                                           when_child_ASL == "8 years" ~ 8,
-                                                           when_child_ASL == "9 years" ~ 9,
-                                                           when_child_ASL == "10 years" ~ 10,
-                                                           when_child_ASL == "11 years" ~ 11,
-                                                           when_child_ASL == "12 years" ~ 12,
-                                                           when_child_ASL == "13 years" ~ 13,
-                                                           when_child_ASL == "18 years or older" ~ 18)))
-ggplot(advice_and_ASLage, aes(x = learning_sign_language_can_impede_your_child_s_spoken_language_development, 
-                              y = when_child_ASL, 
-                              color = learning_sign_language_can_impede_your_child_s_spoken_language_development,
-                              fill = learning_sign_language_can_impede_your_child_s_spoken_language_development)) +
-  geom_jitter() +
-  geom_violin(alpha=.3) +
-  theme_classic() +
-  stat_summary(color = "black")
-
-ggplot(advice_and_ASLage, aes(x = learning_sign_language_can_impede_your_child_s_spoken_language_development, 
-                              y = when_child_ASL, 
-                              color = learning_sign_language_can_impede_your_child_s_spoken_language_development,
-                              fill = learning_sign_language_can_impede_your_child_s_spoken_language_development)) +
-  geom_jitter() +
-  geom_violin(alpha=.3) +
-  theme_classic() +
-  stat_summary(color = "black")
-                                    
-
-ggplot(advice_and_ASLage, aes(x = your_child_can_wait_to_learn_sign_language, 
-                              y = when_child_ASL, 
-                              color = your_child_can_wait_to_learn_sign_language,
-                              fill = your_child_can_wait_to_learn_sign_language)) +
-  geom_jitter() +
-  geom_violin(alpha=.3) +
-  theme_classic() +
-  stat_summary(color = "black")  
-
-ggplot(advice_and_ASLage, aes(x = it_is_risky_for_your_child_to_learn_more_than_one_language, 
-                              y = when_child_ASL, 
-                              color = it_is_risky_for_your_child_to_learn_more_than_one_language,
-                              fill = it_is_risky_for_your_child_to_learn_more_than_one_language)) +
-  geom_jitter() +
-  geom_violin(alpha=.3) +
-  theme_classic() +
-  stat_summary(color = "black") 
-
-
+write_csv(languageaccess_dataset, "data/wrangled/language_access_data.csv")
 
