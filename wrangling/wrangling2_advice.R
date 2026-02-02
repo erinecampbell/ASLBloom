@@ -6,43 +6,41 @@ library(ggridges)
 antiASL_advice <- c(
   "Learning sign language can impede your child's spoken language development",
   "It is risky for your child to learn more than one language",
+  "Your child can wait to learn sign language",
   "You will not be able to learn sign language well enough to support your child in learning sign language")
 
 proASL_advice <- c(
   "Learning sign language can benefit your child's spoken language development",
   "Learning sign language will support strong academic outcomes",
   "Learning sign language will support your child's cognitive development",
-  "Learning sign language will support your child's social emotional development"
-  
+  "Learning sign language will support your child's social emotional development",
+  "Learning sign language early is crucial"
 )
 
-prospeech_advice <- c(
+neutralASL_advice <- c(
   "Learning spoken language will support strong academic outcomes",
   "Learning spoken language will support your child's cognitive development",
-  "Learning spoken language will support your child's social emotional development"
-)
-
-timing_advice <- c(
-  "Learning sign language early is crucial",
-  "Learning spoken language early is crucial",
-  "Your child can wait to learn sign language",
   "Your child can wait to learn spoken language",
   "You should provide sign language at the beginning but you can stop once your child learns spoken language",
-  "You should start with spoken language and only use sign language if your child'struggles to learn spoken language"
+  "You should start with spoken language and only use sign language if your child'struggles to learn spoken language",
+  "Learning spoken language will support your child's social emotional development",
+  "Learning spoken language will support your child's cognitive development",
+  "Learning spoken language will support your child's social emotional development",
+  "Learning spoken language early is crucial",
+  "It doesn't matter which language s they learn as long as the language input is accessible to them"
 )
+
 
 timing_color <- "#1e4d59"
 antiASL_color <- "#cc0000"
 proASL_color <- "#3b9ab2"
 prospeech_color <- "#ebcc2a"
-default_color <- "#d4d4d4"
+neutral_color <- "#d4d4d4"
 
 category_colors <- c(
   "Anti-ASL advice"   = antiASL_color,
   "Pro-ASL advice"    = proASL_color,
-  "Pro-Speech advice" = prospeech_color,
-  "Timing advice"     = timing_color,
-  "Other"             = default_color
+  "ASL-Neutral advice" = neutral_color
 )
 
 AdviceFromProfessionals <- read_csv("data/raw/responses_2AdviceFromProfessionals.csv") %>%
@@ -94,7 +92,16 @@ advice_sources <- AdviceFromProfessionals %>%
   mutate(advice_number = row_number()) %>%
   ungroup() %>%
   left_join(advice_names, by = "advice_number") %>%
-  select(database_id, advice_type, source_type, source_value) 
+  select(database_id, advice_type, source_type, source_value) %>%
+  mutate(
+    advice_category = case_when(
+      advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
+      advice_type %in% proASL_advice    ~ "Pro-ASL advice",
+      advice_type %in% neutralASL_advice ~ "ASL-Neutral advice",
+      # advice_type %in% timing_advice    ~ "Timing advice",
+      TRUE ~ "Other"
+    )
+  ) 
 
 
 advice_full <- advice_received %>%
@@ -115,8 +122,8 @@ advice_full <- advice_received %>%
     advice_category = case_when(
       advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
       advice_type %in% proASL_advice    ~ "Pro-ASL advice",
-      advice_type %in% prospeech_advice ~ "Pro-Speech advice",
-      advice_type %in% timing_advice    ~ "Timing advice",
+      advice_type %in% neutralASL_advice ~ "ASL-Neutral advice",
+      # advice_type %in% timing_advice    ~ "Timing advice",
       TRUE ~ "Other"
     )
   ) %>%
@@ -144,8 +151,8 @@ advice_received_summary <- advice_full %>%
     advice_category = case_when(
       advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
       advice_type %in% proASL_advice    ~ "Pro-ASL advice",
-      advice_type %in% prospeech_advice ~ "Pro-Speech advice",
-      advice_type %in% timing_advice    ~ "Timing advice",
+      # advice_type %in% prospeech_advice ~ "Pro-Speech advice",
+      # advice_type %in% timing_advice    ~ "Timing advice",
       TRUE ~ "Other"
     )
   )
@@ -160,10 +167,9 @@ advice_colors <- setNames(
   case_when(
     advice_received_summary$advice_type %in% antiASL_advice   ~ antiASL_color,
     advice_received_summary$advice_type %in% proASL_advice    ~ proASL_color,
-    advice_received_summary$advice_type %in% prospeech_advice ~ prospeech_color,
-    advice_received_summary$advice_type %in% timing_advice ~ timing_color,
-    
-    TRUE ~ default_color
+    advice_received_summary$advice_type %in% neutralASL_advice    ~ neutral_color
+    # advice_received_summary$advice_type %in% prospeech_advice ~ prospeech_color,
+    # advice_received_summary$advice_type %in% timing_advice ~ timing_color,
   ),
   advice_received_summary$advice_type
 )
@@ -175,11 +181,28 @@ advice_sources <- advice_full %>%
 
 advice_source_percentages <- advice_sources %>%
   filter(gave_advice == "Yes") %>%
-  group_by(advice_type) %>%
+  group_by(advice_category, advice_type) %>%
   mutate(n_parents_received = n_distinct(database_id)) %>%  # Total parents who received this advice
   group_by(advice_type, advice_source, n_parents_received) %>%
   summarise(n = n_distinct(database_id), .groups = "drop") %>%
-  mutate(percentage = (n / n_parents_received) * 100)
+  mutate(percentage = (n / n_parents_received) * 100) %>%
+  mutate(
+    advice_category = case_when(
+      advice_type %in% antiASL_advice   ~ "Anti-ASL advice",
+      advice_type %in% proASL_advice    ~ "Pro-ASL advice",
+      advice_type %in% neutralASL_advice ~ "ASL-Neutral advice",
+      # advice_type %in% timing_advice    ~ "Timing advice",
+      TRUE ~ "Other"
+    )
+  ) 
+advice_source_summary <- advice_source_percentages %>%
+  group_by(advice_category, advice_source) %>%
+  summarise(
+    mean_percentage = mean(percentage, na.rm = TRUE),
+    sd_percentage   = sd(percentage, na.rm = TRUE),
+    .groups = "drop"
+  )
+
 
 
 

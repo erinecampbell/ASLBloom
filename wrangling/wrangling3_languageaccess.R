@@ -73,8 +73,8 @@ child_data <- reduce(
          matches("how_old_was_hidden_child\\d_name_when_you_first_started_learning_sign_language"),
          matches("how_old_was_hidden_child\\d_name_when_they_first_started_learning_sign_language"),
          matches("who_did_hidden_child\\d_name_first_see_sign_language_from"),
-         matches("does_hidden_child\\d_name_wear_hearing_aids_or_bahas"),
-         matches("how_old_was_hidden_child\\d_name_when_they_first_received_hearing_aids_or_bahas"),
+         matches("does_hidden_child\\d_name_wear_hearing_aids_or_bah_as"),
+         matches("how_old_was_hidden_child\\d_name_when_they_first_received_hearing_aids_or_bah_as"),
          matches("of_the_time_hidden_child\\d_name_is_awake_what_percentage_of_the_time_do_they_wear_their_hearing_aids_or_bah_as"),
          matches("does_hidden_child\\d_name_wear_cochlear_implants"),
          matches("how_old_was_hidden_child\\d_name_when_they_first_received_cochlear_implants"),
@@ -114,7 +114,7 @@ child_data <- reduce(
       str_detect(question, "how_old.*when_you.*") ~ "parent_learning_age",
       str_detect(question, "how_old.*when_they.*") ~ "child_learning_age",
       str_detect(question, "who_did.*first_see.*") ~ "first_sign_exposure",
-      str_detect(question, "does.*wear_hearing_aids") ~ "hearing_aids_use",
+      str_detect(question, "_wear_hearing_aids_or_bah_as") ~ "hearing_aids_use",
       str_detect(question, "how_old.*received_hearing_aids") ~ "hearing_aids_age",
       str_detect(question, "percentage_of_the_time_do_they_wear_their_hearing_aids") ~ "hearing_aids_percent_time",
       str_detect(question, "does.*wear_cochlear_implants") ~ "cochlear_implants_use",
@@ -178,7 +178,19 @@ child_data <- reduce(
     )
   ) %>%
   mutate(hearing_aids_percent_time = as.numeric(hearing_aids_percent_time) * 10,
-         cochlear_implants_percent_time = as.numeric(cochlear_implants_percent_time) * 10)
+         cochlear_implants_percent_time = as.numeric(cochlear_implants_percent_time) * 10,
+         hearingaids_yn = as.factor(case_when(hearing_aids_use == "Yes" ~ "Yes",
+                                               hearing_aids_use == "No, not anymore" ~ "No",
+                                               hearing_aids_use == "No, never" ~ "No",
+                                               TRUE ~ NA)),
+         cochlearimplants_yn = as.factor(case_when(cochlear_implants_use == "Yes" ~ "Yes",
+                                               cochlear_implants_use == "No, not anymore" ~ "No",
+                                               cochlear_implants_use == "No, they were not a candidate for cochlear implants" ~ "No",
+                                               cochlear_implants_use == "No, we decided not to use cochlear implants" ~ "No",
+                                               TRUE ~ NA)),
+         hearingdevices_yn = as.factor(case_when(hearing_aids_use == "Yes" | cochlear_implants_use == "Yes" ~ "Yes",
+                                                 hearingaids_yn == "No" & cochlearimplants_yn == "No" ~ "No",
+                                                 TRUE ~ NA)))
 
 # Now join with the non-child-specific information from the original dataset
 non_child_cols <- LanguageAccess %>%
