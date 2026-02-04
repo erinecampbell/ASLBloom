@@ -53,6 +53,41 @@ header-includes:
    - \usepackage{float}
 classoption : "doc"
 output : papaja::apa6_pdf
-bibliography: "BloomMyths.bib"
+
 ---
+
+```{r libraries, include=FALSE}
+
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, include=TRUE)
+library(tidyverse)
+library(table1)
+library(kableExtra)
+library(papaja)
+library(sjPlot)
+
+```
+
+```{r get-data}
+
+source("wrangling/wrangling2_advice.R")
+source("wrangling/join_em_together.R")
+
+```
+
+```{r advice-likelihoods}
+
+plot_model(likelihood_by_type_race, type = "pred", terms = c("race", "advice_category")) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1))
+
+plot_model(likelihood_by_type_ethnicity, type = "pred", terms = c("ethnicity", "advice_category")) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1))
+
+plot_model(likelihood_by_type_education, type = "pred", terms = c("caregiver_education_ordinal", "advice_category")) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1))
+
+```
+
 
