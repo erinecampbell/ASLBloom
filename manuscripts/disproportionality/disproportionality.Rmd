@@ -1,0 +1,58 @@
+---
+title : "Disproportionality in xxx"
+shorttitle : "Deaf Disproportionality"
+
+author:
+  - name          : "Erin Campbell"
+    affiliation   : "1"
+    corresponding : yes
+    address       : "2 Silber Way, Boston, MA, 02215"
+    email         : "[eecamp@bu.edu](mailto:eecamp@bu.edu){.email}"
+    
+  - name          : "Kaj Kraus"
+    affiliation   : "1"
+
+  - name          : "Josiah Shaffer"
+    affiliation   : "1"
+
+  - name          : "Endre Elvestad"
+    affiliation   : "2"    
+
+  - name          : "Christina Dobbs"
+    affiliation   : "1"
+  
+  - name          : "Naomi Caselli"
+    affiliation   : "1"
+
+
+
+affiliation:
+  - id            : "1"
+    institution   : "Boston University, Deaf Center"
+  - id            : "2"
+    institution   : "ASL Bloom"
+
+authornote: |
+ **Conflicts of Interest**: Endre and ASL Bloom
+
+abstract: |
+  x
+
+
+keywords          : "x"
+link-citations    : true
+floatsintext      : yes
+linenumbers       : yes
+draft             : no
+mask              : no
+
+figurelist        : no
+tablelist         : no
+footnotelist      : no
+header-includes:
+   - \usepackage{float}
+classoption : "doc"
+output : papaja::apa6_pdf
+bibliography: "BloomMyths.bib"
+---
+
