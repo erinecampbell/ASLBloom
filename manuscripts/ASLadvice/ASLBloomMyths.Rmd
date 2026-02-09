@@ -85,8 +85,9 @@ source("wrangling/join_em_together.R")
 
 ```{r helper-functions}
 get_p <- function(model, coef_num, digits = 3) {
-  p <- summary(model)$coefficients[coef_num, "Pr(>|z|)"]
-  papaja::printp(p, digits = digits)
+  summ <- summary(model)$coefficients
+  p_col <- if ("Pr(>|z|)" %in% colnames(summ)) "Pr(>|z|)" else "Pr(>|t|)"
+  papaja::printp(summ[coef_num, p_col], digits = digits)
 }
 
 ```
@@ -673,7 +674,7 @@ cowplot::plot_grid(HA_likelihood_graph, CI_likelihood_graph, rel_widths = c(.6,1
 
 We also observed differences in the likelihood of parents receiving advice based on children's hearing levels; see Figure \@ref(fig:hearing-likelihood-graphs). These analyses were run with reported hearing levels in one-on-one conversations and reported hearing levels in noisy environments, but we found the same pattern of results regardless of how hearing levels were reported. Specifically, more profound deafness was associated with an increased likelihood of receiving pro-ASL advice (B~1on1\ hearing~ = `r printnum(likelihood_by_type_hearing1on1$coefficients[[5]])`, *p*~1on1\ hearing~ = `r get_p(likelihood_by_type_hearing1on1, 5)`; B~hearing\ noisy~ = `r printnum(likelihood_by_type_hearingnoisy$coefficients[[5]])`, *p*~hearing\ noisy~ = `r get_p(likelihood_by_type_hearingnoisy, 5)`). Conversely, children with milder deafness were more likely to receive anti-ASL advice (B~1on1\ hearing~ = `r printnum(likelihood_by_type_hearing1on1$coefficients[[6]])`, *p*~1on1\ hearing~ = `r get_p(likelihood_by_type_hearing1on1, 6)`; B~hearing\ noisy~ = `r printnum(likelihood_by_type_hearingnoisy$coefficients[[6]])`, *p*~hearing\ noisy~ = `r get_p(likelihood_by_type_hearingnoisy, 6)`). 
 
-We observed somewhat divergent results based on children's hearing aid or cochlear implant use; see Figure \@ref(fig:device-likelihood-graphs). Relative to children *without* hearing aids, parents of children with hearing aids were marginally more likely to get pro-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[8]])`, *p* `r get_p(likelihood_by_type_device, 8)`) and significantly *less* likely to get anti-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[9]])`, *p* `r get_p(likelihood_by_type_device, 9)`)-- suggested that children with hearing aids are steered more towards ASL than children without hearing aids. For cochlear implants, however, children with cochlear implants were more likely to get anti-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[7]])`, *p* `r get_p(likelihood_by_type_device, 7)`) and less likely to get pro-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[6]])`, *p* `r get_p(likelihood_by_type_device, 6)`) than children without cochlear implants.  
+We observed somewhat divergent results based on children's hearing aid or cochlear implant use; see Figure \@ref(fig:device-likelihood-graphs). Relative to children *without* hearing aids, parents of children with hearing aids were marginally more likely to get pro-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[8]])`, *p* `r get_p(likelihood_by_type_device, 8)`) and significantly *less* likely to get anti-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[9]])`, *p* `r get_p(likelihood_by_type_device, 9)`)---suggesting that children with hearing aids are steered more towards ASL than children without hearing aids. For cochlear implants, however, children with cochlear implants were more likely to get anti-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[7]])`, *p* `r get_p(likelihood_by_type_device, 7)`) and less likely to get pro-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[6]])`, *p* `r get_p(likelihood_by_type_device, 6)`) than children without cochlear implants.  
 
 ## Predictors of Caregivers' Belief in Advice
 
@@ -685,7 +686,7 @@ belief_sources <- lm(belief_level ~ Audiologist + `Early Interventionist` + `Fri
 
 We then turned to caregivers' belief in the advice that they received. Overall, caregivers varied widely in their belief in the advice (DESCRIPTIVE STATS HERE). To analyze predictors of caregiver belief levels, we fit linear models mixed effect models predicting the belief rating (from 0 *not at all* to 10 *strongly believed*), based on the type of advice (Pro-ASL, Anti-ASL, or ASL-Neutral), the source of the advice, children's diagnoses, and caregiver demographics. We included the specific advice and the individual caregiver as random intercepts.
 
-Firstly, we found that caregivers were less likely to believe anti-ASL advice than neutral advice. We found that caregivers' belief levels varied based on the source of the advice, such that caregivers were more likely to believe anti-ASL advice that they heard from audiologists (B = stats), early intervention professionals (B stats), and physicians/pediatricians (B stats). Caregivers were *less* likely to believe advice that they heard from family members or friends (B stats) or from speech language pathologists (B stats). Caregivers with higher education levels were *less* likely to believe the advice (stats). We did not observe differences in belief levels based on child diagnoses, or caregiver gender, race, or ethnicity (all *p*s \> .05).
+Firstly, we found that caregivers in our sample were less likely to believe anti-ASL advice, relative to neutral advice (B = `r printnum(belief_by_source$coefficients[[9,1]])`, *p* `r print_p(belief_by_source$coefficients[[9,5]], add_equals=TRUE)`). We found that caregivers' belief levels varied based on the source of the advice, such that caregivers were more likely to believe advice that they heard from audiologists (B = `r printnum(belief_by_source$coefficients[[2,1]])`, *p* `r print_p(belief_by_source$coefficients[[2,5]], add_equals=TRUE)`), early intervention professionals (B = `r printnum(belief_by_source$coefficients[[3,1]])`, *p* `r print_p(belief_by_source$coefficients[[3,5]], add_equals=TRUE)`), and physicians/pediatricians (B = `r printnum(belief_by_source$coefficients[[5,1]])`, *p* `r print_p(belief_by_source$coefficients[[5,5]], add_equals=TRUE)`). Caregivers were *less* likely to believe advice that they heard from family members or friends (B = `r printnum(belief_by_source$coefficients[[4,1]])`, *p* `r print_p(belief_by_source$coefficients[[4,5]], add_equals=TRUE)`) or from speech language pathologists (B = `r printnum(belief_by_source$coefficients[[6,1]])`, *p* `r print_p(belief_by_source$coefficients[[6,5]], add_equals=TRUE)`). We did not observe differences in belief levels based on whether or not parents had heard the advice from a teacher (B = `r printnum(belief_by_source$coefficients[[7,1]])`, *p* `r print_p(belief_by_source$coefficients[[7,5]], add_equals=TRUE)`). We did not observe differences in belief levels based on child diagnoses, hearing levels, or hearing aid / cochlear implant use (all *p*s \> .05).
 
 ## Effects of Sign Language Advice
 
@@ -696,7 +697,7 @@ Firstly, we found that caregivers were less likely to believe anti-ASL advice th
 
 Lastly, we were interested in whether receiving certain types of advice was associated with caregivers' attitudes and beliefs towards sign language. We fit linear models predicting parents' responses to the attitude and belief questions, based on an interaction between the type of advice (Pro-ASL, Anti-ASL, ASL-Neutral -- with ASL-neutral as the reference level) and whether or not parents received the advice.
 
-Desire to learn enough sign language for practical purposes (such as communicating with their child) was higher among parents who received pro-ASL advice (B stats) and lower among parents who received anti-ASL advice (B stats). Our model did not account for significant variance in parents' desire to become fluent in ASL (*p* \> .05). Parents who received pro-ASL advice (B stats) reported a more positive attitude to learning ASL, whereas anti-ASL advice was associated with a more negative attitude towards learning (B stats). Relative to neutral advice, both pro-ASL and anti-ASL advice were associated with higher reported anxiety about signing with one’s child; however, pro-ASL advice was associated with lower anxiety about signing with deaf adults, whereas anti-ASL advice was associated with higher anxiety about signing with deaf adults (B stats). Pro-ASL advice was also associated with a more positive attitude towards deaf individuals who sign, whereas parents who heard anti-ASL advice reported a more negative attitude towards sign users. Our model did not account for significant variance in parents' reported effort towards learning ASL (*p* \> .05).
+Desire to learn enough sign language for practical purposes (such as communicating with their child) was higher among parents who received pro-ASL advice (B = `r printnum(effect_desirepractical$coefficients[[5]])`, `r get_p(effect_desirepractical, 5)`) and lower among parents who received anti-ASL advice (B = `r printnum(effect_desirepractical$coefficients[[6]])`, `r get_p(effect_desirepractical, 6)`). Our model did not account for significant variance in parents' desire to become fluent in ASL (*p*s \> .05). Parents who received pro-ASL advice (B = `r printnum(effect_attitudelearn$coefficients[[5]])`, `r get_p(effect_attitudelearn, 5)`) reported a more positive attitude to learning ASL, whereas anti-ASL advice was associated with a more negative attitude towards learning (B = `r printnum(effect_attitudelearn$coefficients[[6]])`, `r get_p(effect_attitudelearn, 6)`). Relative to neutral advice, both pro-ASL (B = `r printnum(effect_anxietychild$coefficients[[5]])`, `r get_p(effect_anxietychild, 5)`) and anti-ASL advice (B = `r printnum(effect_anxietychild$coefficients[[6]])`, `r get_p(effect_anxietychild, 6)`) were associated with higher reported anxiety about signing with one’s child; however, pro-ASL advice was associated with lower anxiety about signing with deaf adults (B = `r printnum(effect_anxietyadult$coefficients[[5]])`, `r get_p(effect_anxietyadult, 5)`), whereas anti-ASL advice was associated with higher anxiety about signing with deaf adults (B = `r printnum(effect_anxietyadult$coefficients[[6]])`, `r get_p(effect_anxietyadult, 6)`). Pro-ASL advice was also associated with a more positive attitude towards deaf individuals who sign (B = `r printnum(effect_attitudesigners$coefficients[[5]])`, `r get_p(effect_attitudesigners, 5)`), whereas parents who heard anti-ASL advice reported a more negative attitude towards sign users (B = `r printnum(effect_attitudesigners$coefficients[[6]])`, `r get_p(effect_attitudesigners, 6)`). Our model did not account for significant variance in parents' reported effort towards learning ASL (*p* \> .05).
 
 ```{r attitude-effects}
 
@@ -708,11 +709,11 @@ At the end of the advice survey, there was an optional open-ended prompt for par
 
 A prominent theme across responses was **exposure to conflicting advice** about communication approaches and intervention pathways. Parents described receiving inconsistent guidance from professionals, family members, and community sources, which often made decision-making feel uncertain and overwhelming.
 
-> "We received a lot of conflicting information of how to best support him. Thankfully we did a lot of our own research to reach our own conclusions." \>
+> "We received a lot of conflicting information of how to best support him. Thankfully we did a lot of our own research to reach our own conclusions."
 >
-> "Navigating the feedback around the role of sign and spoken language was one of the most fraught and difficult parts of our early days after [child]'s diagnosis. The conflicting opinions and lack of clear, high quality studies on the outcomes of each approach was frustrating." \>
+> "Navigating the feedback around the role of sign and spoken language was one of the most fraught and difficult parts of our early days after [child]'s diagnosis. The conflicting opinions and lack of clear, high quality studies on the outcomes of each approach was frustrating."
 >
-> "We get a lot of conflicting advice from lots of different people we know. It seems there is no one path for everyone and that every person is different." \>
+> "We get a lot of conflicting advice from lots of different people we know. It seems there is no one path for everyone and that every person is different." 
 >
 > "We have received so much conflicting advice. Our daughter's ENT surgeon said learning ASL would prevent her from being verbal. False. Our Deaf mentor family told us getting a CI was much riskier than it actually is. The worst has been older family members who refuse to learn any ASL because it's too difficult."
 
@@ -728,9 +729,9 @@ In addition to inconsistency, several parents described receiving **one-sided or
 
 Many parents described practical **barriers to learning ASL**, including limited availability of classes, lack of insurance coverage, and scheduling constraints that made it difficult to access resources during early childhood.
 
-> "I asked our insurance coordinator for ASL resources for her, and there are none. It is a lonely and frustrating journey trying to learn ASL by myself and "catch up" so my daughter can learn to communicate without her hearing aids." \>
+> "I asked our insurance coordinator for ASL resources for her, and there are none. It is a lonely and frustrating journey trying to learn ASL by myself and "catch up" so my daughter can learn to communicate without her hearing aids." 
 >
-> "I wish that deaf/HH kids could have access to another health professional, not just Audiologists who don't promote signing. Someone who can help the family with ASL resources." \>
+> "I wish that deaf/HH kids could have access to another health professional, not just Audiologists who don't promote signing. Someone who can help the family with ASL resources." 
 >
 > "the resources currently provided are only available to caregivers/parents during regular working hours when most of us will already have full time jobs and/or full time duties as caregivers."
 
@@ -748,9 +749,9 @@ We'd like to end with sharing parents' positive experiences. Some parents highli
 
 Other parents reflected on joy, communication breakthroughs, and positive identity:
 
-> "Signs were my son's first word - the first time it seemed he understood things had names" \>
+> "Signs were my son's first word - the first time it seemed he understood things had names" 
 >
-> "I am so glad I didn't listen to people that didn't think he could sign and that I kept signing to him anyway. He is profoundly deaf with no devices and without sign language I don't know what we would have done but he is so smart and communicates so much even with the limitations in my ASL""
+> "I am so glad I didn't listen to people that didn't think he could sign and that I kept signing to him anyway. He is profoundly deaf with no devices and without sign language I don't know what we would have done but he is so smart and communicates so much even with the limitations in my ASL"
 >
 > "Being the mother of deaf and hard of hearing children has empowered me in ways I never imagined I'd demonstrate. Wouldn't change their hearing for anything, and their hearing differences have introduced us to deaf culture, which is beautiful, vibrant, and rich."
 
@@ -825,5 +826,5 @@ Hearing families of deaf children reported improved communication with their chi
 # References
 
 ```{r trackdown}
-# trackdown::update_file(file="ASLBloomMyths.Rmd",gpath="trackdown/ASLBloomMyths",hide_code=TRUE)
+# trackdown::update_file(file="manuscripts/ASLadvice/ASLBloomMyths.Rmd",gpath="trackdown/ASLBloomMyths",hide_code=TRUE, path_output = "manuscripts/ASLadvice/ASLBloomMyths.pdf")
 ```

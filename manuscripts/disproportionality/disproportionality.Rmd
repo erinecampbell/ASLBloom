@@ -90,4 +90,4 @@ plot_model(likelihood_by_type_education, type = "pred", terms = c("caregiver_edu
 
 ```
 
-
+Hispanic or Latino caregivers were less likely to receive anti-ASL advice than caregivers who were not Hispanic or Latino (B = STATS). 
