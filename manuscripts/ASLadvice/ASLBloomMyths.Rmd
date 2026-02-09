@@ -72,6 +72,7 @@ library(table1)
 library(kableExtra)
 library(papaja)
 library(sjPlot)
+library(ggeffects)
 
 ```
 
@@ -82,37 +83,33 @@ source("wrangling/join_em_together.R")
 
 ```
 
+```{r helper-functions}
+get_p <- function(model, coef_num, digits = 3) {
+  p <- summary(model)$coefficients[coef_num, "Pr(>|z|)"]
+  papaja::printp(p, digits = digits)
+}
+
+```
+
 <!-- journal options: JSLHR (then JDSDE? or JEHDI?)-->
 
 # Introduction
 
-The vast majority of deaf children [90-95%; CITE] are born to hearing parents, into households where spoken languages are used for communication. In the United States, hearing parents are overwhelmingly and increasingly opting for a spoken-language-only approach [@ncham2021; cite]. Spoken language input is only partially accessible to deaf children, with the audibility varying on the listening conditions (e.g., background noise), children's hearing levels, and the use and efficacy of assistive listening devices. While some of these deaf children will learn spoken language facilely and fluently, many deaf children exhibit persistent spoken language delays [cite; cite; cite].
+The vast majority of deaf children [90-95%, @mitchell2004] are born to hearing parents, into households where spoken languages are used for communication. Many hearing parents, at the time of their child’s birth, have never met a deaf individual before [@reynolds2023; @dutra2020; cite; cite]. In the United States, hearing parents are overwhelmingly and increasingly opting for a spoken-language-only approach [@ncham2021; cite]. Spoken language input is only partially accessible to deaf children, with the audibility varying on the listening conditions (e.g., background noise), children's hearing levels, and the use and efficacy of assistive listening devices. While some of these deaf children will learn spoken language facilely and fluently, many deaf children exhibit persistent spoken language delays [cite; cite; cite].
 
-By contrast, deaf children with deaf signing caregivers have immediate, complete access to the language in their home environment. Sign language development among these children parallels spoken language development among hearing children. Deaf children in signing households babble in sign language [cite], produce their first words earlier than spoken language learners [cite], and otherwise go on to acquire the intricacies of their language at a similar timeline to their hearing peers [cite; cite]. However, for hearing parents, who are caring for a newborn and balancing other career and family responsibilities, learning to sign is not a trivial undertaking. Like other languages, learning sign language as an adult requires hours upon hours of practice.
+By contrast, deaf children with deaf signing caregivers have immediate, complete access to the language in their home environment. Sign language development among these children parallels spoken language development among hearing children. Deaf children in signing households babble in sign language [@petitto1991], produce their first words earlier than spoken language learners [cite], and otherwise go on to acquire the intricacies of their language at a similar timeline to their hearing peers [cite; cite]. However, for hearing parents, who are caring for a newborn and balancing other career and family responsibilities, learning to sign is not a trivial undertaking. Like other languages, learning sign language as an adult requires hours upon hours of practice.
 
-For hearing parents, the birth of a deaf child entails decision-making around their child's language: families weigh the costs and benefits of spoken language, sign language, both, and/or other communication systems, such as cued speech. Parents report feeling ill-equipped to make this choice [@reynolds2023; @harris2021], and language planning decisions are seen as time-sensitive and carrying long-term consequences [@harris2020; @moeller2013]. Many hearing parents, at the time of their child’s birth, have never met a deaf individual before [@reynolds2023; @dutra2020; cite; cite].
-
-That said, the effort taken to learn a sign language does not appear to be effort wasted. Hearing caregivers acquiring sign language overwhelmingly report that learning sign language is beneficial for their family [@lieberman2022]. Furthermore, children can learn sign language from non-fluent input [@singleton2004; @caselli2021], and as long as sign language input is provided early, children seem to have age-appropriate sign language vocabulary [@caselli2021].
+For hearing parents, the birth of a deaf child entails decision-making around their child's language: families weigh the costs and benefits of spoken language, sign language, both, and/or other communication systems, such as cued speech. Parents report feeling ill-equipped to make this choice [@reynolds2023; @harris2021], and language planning decisions are seen as time-sensitive and carrying long-term consequences [@harris2020; @moeller2013].
 
 ## Influences on Caregiver Decision-Making
 
-Parents frequently receive advice from a variety of sources on how they should approach language with their child; these sources include pediatricians, otolaryngologists, audiologists, speech-language pathologists, family, friends, the deaf community, and other caregivers of DHH children [@jones2024; @decker2012]. The information provided to parents and the attitudes of service professionals are two of the most influential factors contributing to parents' selection of language(s) for their deaf child [@eleweke2000; @decker2012; @li2003; @steinberg2003; @ching2018]. From the clinician perspective, professionals consider providing information and advice to families to be an important part of their role [@crowe2021]. Parents must then reconcile this advice with their own observations of their child’s behavior, their own attitudes towards language and deafness, their information-seeking, parents' fears and aspirations about the child's future, and the child’s developing autonomy [@cooper2025; @porter2018; @dutra2020; @crowe2014; @ching2018]. Parents of deaf children have mixed levels of trust regarding advice from professionals [@flowers2022], and parents still rate their own judgement as highly influential when deciding about language use [@decker2012].
+Parents frequently receive advice from a variety of sources on how they should approach language with their child; these sources include pediatricians, otolaryngologists, teachers, audiologists, speech-language pathologists, family, friends, the deaf community, and other caregivers of DHH children [@jones2024; @decker2012]. The information provided to parents and the attitudes of service professionals are two of the most influential factors contributing to parents' selection of language(s) for their deaf child [@eleweke2000; @decker2012; @li2003; @steinberg2003; @ching2018]. From the clinician perspective, professionals consider providing information and advice to families to be an important part of their role [@crowe2021]. Parents must then reconcile this advice with their own observations of their child’s behavior, their own attitudes towards language and deafness, their information-seeking, parents' fears and aspirations about the child's future, and the child’s developing autonomy [@cooper2025; @porter2018; @dutra2020; @crowe2014; @ching2018]. Parents of deaf children have mixed levels of trust regarding advice from professionals [@flowers2022], and parents still rate their own judgement as highly influential when deciding about language use [@decker2012].
 
 In some cases, professional attitudes towards language or intervention approaches can actually directly affect the child’s access: e.g., if a clinician delays making a referral or a teacher chooses not to use a communication method in the classroom with the child [@whicker2019]. Parents report choosing a communication approach because it was what they had been advised to do [@bruin2014] Can be tension between the parent and the teacher around the appropriate language(s) for the child [@wheeler2009].
 
 Given the strong influence of advice from professionals in parents' decision-making process, it is critically important that parents receive evidence-based guidance. Currently, it's not clear that this is always the case.
 
 SLPs report limited knowledge and confidence in working with children with cochlear implants [@matsumoto2021; @muncy2019; @compton2009; @ward2018; @cosby2009], with roughly half of school-based SLPs who serve children with CIs having no formal instruction or only one college lecture on CIs [@compton2009]. SLPs have limited training and skills in serving deaf individuals who primarily use ASL [@cripps2016]. Professionals report relying on research to guide the advice they give to families [@crowe2021].
-
-[it's not clear that all of this advice is evidence based]
-
-[geers... blech. what's the uptake is among parents?]
-
-[We hear this idea all the time] [lay ideas and in white papers that sign is bad] [research papers make these claims (sorta)]
-
-[bilingual lit, evidence from deaf kids]
-
-[]
 
 Parents who receive information from audiologists or speech pathologists tend to align more strongly with an audiological view of deafness (versus a social-cultural view of deafness) [@decker2012]. “Overall, caregivers' decisions were influenced by their children's audiological and intervention characteristics, communication with those around them, community participation, access to intervention and education services in English, and concerns about their children's future lives. The advice of speech-language pathologists, audiologists, and specialist teachers was more important to caregivers than advice from medical practitioners and nonprofessionals.” [@crowe2014] Some parents report that the recommendation from professionals was the most important factor in their communication decision making [@steinberg2003], followed by the services provided at the local school district. “Four themes emerged from thematic analysis of the interview data: (1) parents draw on a variety of experiences and information to make decisions; (2) parents’ preferred outcomes for their children drive their choices; (3) child’s preference and proficiency drive parental choice; and (4) parents’ fears and worries influence decisions.” [@ching2018]. Also in [@dutra2020]. Advice that plays into parents’ fears or aspirations for their child may thus be especially influential for parents decision-making.
 
@@ -124,7 +121,7 @@ Caregivers may encounter inconsistent or contradictory guidance from different i
 
 “All forty-one parents involved in this study said that soon after diagnosis they knew they wanted their infant to learn to speak. This was expressed by all parents including two who were also deaf. When speaking about their child, parents used terms like: “fitting in”, “having the same opportunities as other kids” or “going to the same school as her brother” in interviews with the first author and in their encounters with clinicians. In gathering information, ten parents in this study sought what they viewed as independent information before making decisions. They accessed deaf websites including those that were run by parents; they talked to family members and people they felt they could trust. Parents read articles and books on deafness, which were often provided by their child's therapist. One mother started an online parent forum, and it was through international connections that parents discovered that children in other parts of the world were routinely implanted under one year of age and given bilateral and unilateral implants. Parents began lobbying for changes to local medical practices. Another mother enrolled in a university deaf education course so that she could learn for herself and circumnavigate what she saw as professionals with agendas, ‘my goal really was to get the information that I needed to make decisions for my child’. One father and another mother also combined their lived experience with tertiary education and training to forge new careers in deaf education.” [@harris2021]
 
-Parents’ attitudes towards disability influence their goals for their child’s communication [@harris2021].
+Parents’ attitudes towards disability influence their goals for their child’s communication [@harris2021]. Many hearing parents, at the time of their child’s birth, have never met a deaf individual before [@reynolds2023; @dutra2020; cite; cite].
 
 ## The Present Study
 
@@ -156,9 +153,63 @@ All analysis was conducted in R (v4.5.0).
 
 ## Prevalence and Provenance of Anti-ASL Advice
 
-We used logistic regressions to predict whether parents would receive a given piece of advice. Parents in our sample were significantly more likely to receive pro-ASL than to receive ASL-neutral advice (STATS), and significantly less likely to receive anti-ASL advice (STATS); see Figure \@ref(fig:advice). Altogether, percent_antiASL% of parents received anti-ASL advice, most commonly that ASL would impede their child's spoken English (percent_ASLimpedeEnglish%). In our sample, percent_proASL% of parents received pro-ASL advice, most commonly that ASL would support their child's spoken language development. A further percent_conflictingASL% of parents received both pro-ASL advice and anti-ASL advice. This advice came from a variety of sources (see Figure \@ref(fig:from-whom)), with parents most commonly reporting pro-ASL advice from early interventionists, and both ASL-neutral and anti-ASL advice from speech language pathologists.
+```{r percents}
+total_parents <- ASLBloom_parentlevel %>% filter(!is.na(`Learning sign language can impede your child's spoken language development`)) %>% 
+  distinct(database_id) %>%
+  nrow()
 
-```{r advice, fig.cap="Top: Percentage of parents who reported receiving each type of advice about their child's language development. Bottom: Density distributions of parents' belief levels for each type of advice they received. Each ridge represents the distribution of belief ratings among parents who reported receiving that specific piece of advice. Higher values on the x-axis indicate stronger endorsement of the advice.", fig.width=9, fig.height=5}
+
+
+                                                
+percent_antiASL <- (ASLBloom_parentlevel %>% 
+  distinct(database_id, .keep_all = TRUE) %>%
+  filter(`Learning sign language can impede your child's spoken language development` == "received this advice"|
+         `It is risky for your child to learn more than one language`  == "received this advice" |
+         `Your child can wait to learn sign language`  == "received this advice" | 
+          `You will not be able to learn sign language well enough to support your child in learning sign language` == "received this advice") %>%
+  nrow()) / total_parents * 100
+
+percent_proASL <- (ASLBloom_parentlevel %>% 
+  distinct(database_id, .keep_all = TRUE) %>%
+  filter(`Learning sign language can benefit your child's spoken language development` == "received this advice"|
+         `Learning sign language will support strong academic outcomes`  == "received this advice" |
+         `Learning sign language will support your child's cognitive development`  == "received this advice" | 
+          `Learning sign language will support your child's social emotional development` == "received this advice" |
+           `Learning sign language early is crucial` == "received this advice") %>%
+  nrow()) / total_parents * 100
+
+percent_conflicting <- (ASLBloom_parentlevel %>% 
+  distinct(database_id, .keep_all = TRUE) %>%
+  filter((`Learning sign language can benefit your child's spoken language development` == "received this advice"|
+         `Learning sign language will support strong academic outcomes`  == "received this advice" |
+         `Learning sign language will support your child's cognitive development`  == "received this advice" | 
+          `Learning sign language will support your child's social emotional development` == "received this advice" |
+           `Learning sign language early is crucial` == "received this advice") &
+           (`Learning sign language can impede your child's spoken language development` == "received this advice"|
+         `It is risky for your child to learn more than one language`  == "received this advice" |
+         `Your child can wait to learn sign language`  == "received this advice" | 
+          `You will not be able to learn sign language well enough to support your child in learning sign language` == "received this advice")) %>%
+  nrow()) / total_parents * 100
+
+
+
+percent_ASLimpedeEnglish <- (ASLBloom_parentlevel %>% 
+  distinct(database_id, .keep_all = TRUE) %>%
+  filter(`Learning sign language can impede your child's spoken language development` == "received this advice") %>%
+  nrow()) / total_parents * 100
+
+percent_ASLsupportEnglish <- (ASLBloom_parentlevel %>% 
+  distinct(database_id, .keep_all = TRUE) %>%
+  filter(`Learning sign language can benefit your child's spoken language development` == "received this advice") %>%
+  nrow()) / total_parents * 100
+
+
+  
+```
+
+We used logistic regressions to predict whether parents would receive a given piece of advice. Parents in our sample were significantly more likely to receive pro-ASL than to receive ASL-neutral advice (STATS), and significantly less likely to receive anti-ASL advice (STATS); see Figure \@ref(fig:advice). Altogether, `r round(percent_antiASL, 0)`% of parents received anti-ASL advice, most commonly that ASL would impede their child's spoken English (`r round(percent_ASLimpedeEnglish, 0)`%). In our sample, `r round(percent_proASL, 0)`% of parents received pro-ASL advice, most commonly that ASL would *support* their child's spoken language development(`r round(percent_ASLsupportEnglish, 0)`%). A further `r round(percent_conflicting,0)`% of parents received both pro-ASL advice and anti-ASL advice. This advice came from a variety of sources (see Figure \@ref(fig:from-whom)), with parents most commonly reporting pro-ASL advice from early interventionists, and both ASL-neutral and anti-ASL advice from speech language pathologists.
+
+```{r advice, fig.cap="Left: Percentage of parents who reported receiving each type of advice about their child's language development. Right: Density distributions of parents' belief levels for each type of advice they received. Each ridge represents the distribution of belief ratings among parents who reported receiving that specific piece of advice. Higher values on the x-axis indicate stronger endorsement of the advice.", fig.width=10, fig.height=5}
 
 # put the other advice categories back in here
 # 3 buckets: pro-asl, anti-asl, asl-neutral
@@ -201,7 +252,7 @@ cowplot::plot_grid(prevalence_plot, belief_plot, nrow=1, rel_widths = c(1,.2))
 
 ```
 
-```{r from-whom, fig.height=9, fig.cap="Sources of advice reported by parents. Bars show the mean percentage of parents who reported receiving advice from each source, averaged across specific advice statements within each advice category (Pro-ASL, Anti-ASL, and ASL-Neutral). Error bars represent standard deviations. Percentages are calculated among parents who indicated receiving advice in the given category."}
+```{r from-whom, fig.height=8, fig.width=8, fig.cap="Sources of advice reported by parents. Bars show the mean percentage of parents who reported receiving advice from each source, averaged across specific advice statements within each advice category (Pro-ASL, Anti-ASL, and ASL-Neutral). Error bars represent standard deviations."}
 
 # divide this by category instead of by myth
 
@@ -243,7 +294,8 @@ plot_advice_sources <- function(data, category, title_text) {
       y = NULL
     ) +
     theme_minimal(base_size = 12) +
-    theme(legend.position = "none")
+    theme(legend.position = "none") +
+    coord_cartesian(xlim = c(0,100))
 }
 
 proASL_sources <- plot_advice_sources(
@@ -271,10 +323,6 @@ cowplot::plot_grid(
   nrow = 3
 )
 
-
-
-cowplot::plot_grid(proASL_sources, antiASL_sources, aslneutral_sources, nrow=3)
-
 ```
 
 ```{r predictors-of-myths}
@@ -295,54 +343,337 @@ likelihood_ed <- glm(advice_received ~   caregiver_education_ordinal,
 
 Next, we measured whether certain demographics were more likely to receive certain types of advice. We did this using a series of logistic regressions, comparing the likelihood of receiving different types of advice by children's disability status, hearing levels, and use of assistive listening devices.
 
-The likelihood of receiving anti-ASL advice significantly differed based on whether the child had other diagnoses, such that caregivers of children with autism were more likely to receive anti-ASL advice, and caregivers of children with intellectual disabilities (𝛽 = `r printnum(likelihood_by_type_diagnosis$coefficients[[2]])`, *p* = ), blindness / low vision (𝛽 = , *p* = STATS), or language disorders (𝛽 = , STATS) were *less* likely to be advised against ASL. Hispanic or Latino caregivers were less likely to receive anti-ASL advice than caregivers who were not Hispanic or Latino (𝛽 = STATS). We did not observe any differences by caregiver education or race (all *p*s \> .05).
+The likelihood of receiving anti-ASL advice significantly differed based on whether the child had other diagnoses (see Figure \@ref(fig:advice-likelihoods)), such that caregivers of children with autism were less likely to receive pro-ASL advice (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[10]])`, *p* `r get_p(likelihood_by_type_diagnosis, 10)`) and more likely to receive anti-ASL advice (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[11]])` *p* `r get_p(likelihood_by_type_diagnosis, 11)`) than caregivers of children without autism. Caregivers of children with intellectual disabilities were less likely to receive anti-ASL advice (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[13]])` *p* `r get_p(likelihood_by_type_diagnosis, 13)`). Caregivers of children with blindness / low vision (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[14]])` *p* `r get_p(likelihood_by_type_diagnosis, 14)`), caregivers of children with learning disorders (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[16]])`, *p* `r get_p(likelihood_by_type_diagnosis, 16)`), and caregivers of children with language delays/disorders (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[20]])` *p* `r get_p(likelihood_by_type_diagnosis, 20)`) were more likely to receive pro-ASL advice. Children whose parents received anti-ASL advice were more likely to have mental health diagnoses (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[19]])` *p* `r get_p(likelihood_by_type_diagnosis, 19)`), and children whose parents received pro-ASL advice were less likely to have mental health diagnoses (B = `r printnum(likelihood_by_type_diagnosis$coefficients[[18]])` *p* `r get_p(likelihood_by_type_diagnosis, 18)`).
 
 ```{r advice-likelihoods}
-plot_model(likelihood_by_type, type = "pred") +
-  theme_classic() +
-  coord_cartesian(ylim = c(0,1))
 
-plot_model(likelihood_by_type_diagnosis, type = "pred", terms = c("autism", "advice_category")) +
+ggplot(
+  ggpredict(likelihood_by_type, terms = "advice_category"),
+  aes(x = factor(x,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    y = predicted,
+    color = x,
+    fill = x)) +
+  geom_point(size = 3) +
+  geom_errorbar(aes(ymin = conf.low, ymax = conf.high), width = .1) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Advice category",
+    y = "Predicted probability"
+  ) +
+  theme(legend.position = "none")
 
-plot_model(likelihood_by_type_diagnosis, type = "pred", terms = c("intellectual_disability", "advice_category")) +
+
+ggplot(
+  ggpredict(
+    likelihood_by_type_diagnosis, terms = c("autism", "advice_category")),
+  aes(x = x,
+    y = predicted,
+    color = factor( group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(
+      group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_point(size = 3, position = position_dodge(width = .25)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .12,
+    position = position_dodge(width = .25)) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(x = "Has autism?",
+    y = "Predicted probability of receiving advice",
+    color = NULL,
+    fill = NULL)
 
-plot_model(likelihood_by_type_diagnosis, type = "pred", terms = c("blind_low_vision", "advice_category")) +
+ggplot(
+  ggpredict(
+    likelihood_by_type_diagnosis,
+    terms = c("intellectual_disability", "advice_category")),
+  aes(x = x,
+    y = predicted,
+    color = factor( group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(
+      group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_point(size = 3, position = position_dodge(width = .25)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .12,
+    position = position_dodge(width = .25)) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Has intellectual disability?",
+    y = "Predicted probability of receiving advice",
+    color = NULL,
+    fill = NULL)
 
-plot_model(likelihood_by_type_diagnosis, type = "pred", terms = c("learning_disorder", "advice_category")) +
+ggplot(
+  ggpredict(
+    likelihood_by_type_diagnosis, terms = c("blind_low_vision", "advice_category")),
+  aes(x = x, y = predicted,
+    color = factor(group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(
+      group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_point(size = 3, position = position_dodge(width = .25)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .12,
+    position = position_dodge(width = .25)) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Has blindness / low vision?",
+    y = "Predicted probability",
+    color = NULL,
+    fill = NULL)
 
-plot_model(likelihood_by_type_diagnosis, type = "pred", terms = c("mental_health", "advice_category")) +
+ggplot(
+  ggpredict(likelihood_by_type_diagnosis,
+    terms = c("learning_disorder", "advice_category")),
+  aes(x = x,
+    y = predicted,
+    color = factor( group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(
+      group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_point(size = 3, position = position_dodge(width = .25)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .12,
+    position = position_dodge(width = .25)) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs( x = "Has learning disability?",
+    y = "Predicted probability",
+    color = NULL,
+    fill = NULL)
 
-plot_model(likelihood_by_type_diagnosis, type = "pred", terms = c("language_disorder", "advice_category")) +
+ggplot(
+  ggpredict(likelihood_by_type_diagnosis,
+    terms = c("mental_health", "advice_category")),
+  aes(x = x,
+    y = predicted,
+    color = factor( group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(
+      group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_point(size = 3, position = position_dodge(width = .25)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .12,
+    position = position_dodge(width = .25)) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Has mental health diagnosis?",
+    y = "Predicted probability",
+    color = NULL,
+    fill = NULL)
 
-plot_model(likelihood_by_type_hearing1on1, type = "pred", terms = c("hearing_in_1on1_conversations", "advice_category")) +
+ggplot(
+  ggpredict(
+    likelihood_by_type_diagnosis,
+    terms = c("language_disorder", "advice_category")),
+  aes(x = x,
+    y = predicted,
+    color = factor( group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(
+      group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_point(size = 3, position = position_dodge(width = .25)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .12,
+    position = position_dodge(width = .25)) +
   theme_classic() +
-  coord_cartesian(ylim = c(0,1))
-
-plot_model(likelihood_by_type_hearingnoisy, type = "pred", terms = c("hearing_in_noisy_environments", "advice_category")) +
-  theme_classic() +
-  coord_cartesian(ylim = c(0,1))
-
-plot_model(likelihood_by_type_device, type = "pred", terms = c("hearingaids_yn", "advice_category")) +
-  theme_classic() +
-  coord_cartesian(ylim = c(0,1))
-
-plot_model(likelihood_by_type_device, type = "pred", terms = c("cochlearimplants_yn", "advice_category")) +
-  theme_classic() +
-  coord_cartesian(ylim = c(0,1))
-
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Has language disorder?",
+    y = "Predicted probability",
+    color = NULL,
+    fill = NULL) 
 ```
+
+```{r hearing-likelihood-graphs, fig.height=9, fig.width=5, fig.cap="Predicted probabilities of parents receiving different types of advice based on their children's hearing levels."}
+hearing1on1_likelihood_graph <- ggplot(ggpredict(likelihood_by_type_hearing1on1,
+    terms = c("hearing_in_1on1_conversations", "advice_category")),
+  aes(x = x,
+    y = predicted,
+    color = factor( group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(group,
+      levels = c(        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")))) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high),
+    alpha = .2,
+    color = NA) +
+  geom_line(linewidth = 1) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(x = "How well can your child hear in 1-on-1 conversations?",
+    y = "Predicted probability of receiving advice",
+    color = NULL,
+    fill = NULL) +
+  scale_x_continuous(breaks = seq(0, 10, 1),
+                                 labels = c("Not at all", rep("", 9), "Perfectly")) +
+  theme(legend.position = "none")
+
+hearingnoisy_likelihood_graph <- ggplot( ggpredict(
+    likelihood_by_type_hearingnoisy,
+    terms = c("hearing_in_noisy_environments", "advice_category")),
+  aes(x = x,  y = predicted,
+    color = factor( group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )),
+    fill = factor(
+      group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice" )))) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = .2, color = NA) +
+  geom_line(linewidth = 1) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(x = "How well can your child hear in noisy environments?",
+    y = "Predicted probability of receiving advice",
+    color = NULL,
+    fill = NULL)+
+  scale_x_continuous(breaks = seq(0, 10, 1),
+                                 labels = c("Not at all", rep("", 9), "Perfectly")) +
+  theme(legend.position = "top")
+
+cowplot::plot_grid(hearing1on1_likelihood_graph, hearingnoisy_likelihood_graph, nrow=2, rel_heights = c(.8,1))
+```
+
+```{r device-likelihood-graphs, fig.width = 8, fig.cap = "Predicted probabilities of parents receiving different types of advice based on their children's use of assistive listening devices."}
+
+HA_likelihood_graph <- ggplot(
+  ggpredict(likelihood_by_type_device, terms = c("hearingaids_yn", "advice_category")),
+  aes(x = x,y = predicted, color = factor(group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(group,
+      levels = c("Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")))) +
+  geom_point(size = 3, position = position_dodge(width = .2)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .1,
+    position = position_dodge(width = .2)) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Uses hearing aids",
+    y = "Predicted probability of receiving advice",
+    color = NULL,
+    fill = NULL ) +
+  theme(legend.position = "none")
+
+
+CI_likelihood_graph<- ggplot(
+  ggpredict(
+    likelihood_by_type_device,
+    terms = c("cochlearimplants_yn", "advice_category")),
+  aes(x = x, y = predicted,
+    color = factor(group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")),
+    fill = factor(group,
+      levels = c(
+        "Pro-ASL advice",
+        "ASL-Neutral advice",
+        "Anti-ASL advice")))) +
+  geom_point(size = 3, position = position_dodge(width = .2)) +
+  geom_errorbar(
+    aes(ymin = conf.low, ymax = conf.high),
+    width = .1,
+    position = position_dodge(width = .2)  ) +
+  theme_classic() +
+  coord_cartesian(ylim = c(0,1)) +
+  scale_color_manual(values = category_colors) +
+  scale_fill_manual(values = category_colors) +
+  labs(
+    x = "Has cochlear implant",
+    y = "Predicted probability of receiving advice",
+    color = NULL,
+    fill = NULL)
+
+cowplot::plot_grid(HA_likelihood_graph, CI_likelihood_graph, rel_widths = c(.6,1))
+```
+
+We also observed differences in the likelihood of parents receiving advice based on children's hearing levels; see Figure \@ref(fig:hearing-likelihood-graphs). These analyses were run with reported hearing levels in one-on-one conversations and reported hearing levels in noisy environments, but we found the same pattern of results regardless of how hearing levels were reported. Specifically, more profound deafness was associated with an increased likelihood of receiving pro-ASL advice (B~1on1\ hearing~ = `r printnum(likelihood_by_type_hearing1on1$coefficients[[5]])`, *p*~1on1\ hearing~ = `r get_p(likelihood_by_type_hearing1on1, 5)`; B~hearing\ noisy~ = `r printnum(likelihood_by_type_hearingnoisy$coefficients[[5]])`, *p*~hearing\ noisy~ = `r get_p(likelihood_by_type_hearingnoisy, 5)`). Conversely, children with milder deafness were more likely to receive anti-ASL advice (B~1on1\ hearing~ = `r printnum(likelihood_by_type_hearing1on1$coefficients[[6]])`, *p*~1on1\ hearing~ = `r get_p(likelihood_by_type_hearing1on1, 6)`; B~hearing\ noisy~ = `r printnum(likelihood_by_type_hearingnoisy$coefficients[[6]])`, *p*~hearing\ noisy~ = `r get_p(likelihood_by_type_hearingnoisy, 6)`). 
+
+We observed somewhat divergent results based on children's hearing aid or cochlear implant use; see Figure \@ref(fig:device-likelihood-graphs). Relative to children *without* hearing aids, parents of children with hearing aids were marginally more likely to get pro-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[8]])`, *p* `r get_p(likelihood_by_type_device, 8)`) and significantly *less* likely to get anti-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[9]])`, *p* `r get_p(likelihood_by_type_device, 9)`)-- suggested that children with hearing aids are steered more towards ASL than children without hearing aids. For cochlear implants, however, children with cochlear implants were more likely to get anti-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[7]])`, *p* `r get_p(likelihood_by_type_device, 7)`) and less likely to get pro-ASL advice (B = `r printnum(likelihood_by_type_device$coefficients[[6]])`, *p* `r get_p(likelihood_by_type_device, 6)`) than children without cochlear implants.  
 
 ## Predictors of Caregivers' Belief in Advice
 
@@ -354,7 +685,7 @@ belief_sources <- lm(belief_level ~ Audiologist + `Early Interventionist` + `Fri
 
 We then turned to caregivers' belief in the advice that they received. Overall, caregivers varied widely in their belief in the advice (DESCRIPTIVE STATS HERE). To analyze predictors of caregiver belief levels, we fit linear models mixed effect models predicting the belief rating (from 0 *not at all* to 10 *strongly believed*), based on the type of advice (Pro-ASL, Anti-ASL, or ASL-Neutral), the source of the advice, children's diagnoses, and caregiver demographics. We included the specific advice and the individual caregiver as random intercepts.
 
-Firstly, we found that caregivers were less likely to believe anti-ASL advice than neutral advice. We found that caregivers' belief levels varied based on the source of the advice, such that caregivers were more likely to believe anti-ASL advice that they heard from audiologists (𝛽 = stats), early intervention professionals (𝛽 stats), and physicians/pediatricians (𝛽 stats). Caregivers were *less* likely to believe advice that they heard from family members or friends (𝛽 stats) or from speech language pathologists (𝛽 stats). Caregivers with higher education levels were *less* likely to believe the advice (stats). We did not observe differences in belief levels based on child diagnoses, or caregiver gender, race, or ethnicity (all *p*s \> .05).
+Firstly, we found that caregivers were less likely to believe anti-ASL advice than neutral advice. We found that caregivers' belief levels varied based on the source of the advice, such that caregivers were more likely to believe anti-ASL advice that they heard from audiologists (B = stats), early intervention professionals (B stats), and physicians/pediatricians (B stats). Caregivers were *less* likely to believe advice that they heard from family members or friends (B stats) or from speech language pathologists (B stats). Caregivers with higher education levels were *less* likely to believe the advice (stats). We did not observe differences in belief levels based on child diagnoses, or caregiver gender, race, or ethnicity (all *p*s \> .05).
 
 ## Effects of Sign Language Advice
 
@@ -365,7 +696,7 @@ Firstly, we found that caregivers were less likely to believe anti-ASL advice th
 
 Lastly, we were interested in whether receiving certain types of advice was associated with caregivers' attitudes and beliefs towards sign language. We fit linear models predicting parents' responses to the attitude and belief questions, based on an interaction between the type of advice (Pro-ASL, Anti-ASL, ASL-Neutral -- with ASL-neutral as the reference level) and whether or not parents received the advice.
 
-Desire to learn enough sign language for practical purposes (such as communicating with their child) was higher among parents who received pro-ASL advice (𝛽 stats) and lower among parents who received anti-ASL advice (𝛽 stats). Our model did not account for significant variance in parents' desire to become fluent in ASL (*p* \> .05). Parents who received pro-ASL advice (𝛽 stats) reported a more positive attitude to learning ASL, whereas anti-ASL advice was associated with a more negative attitude towards learning (𝛽 stats). Relative to neutral advice, both pro-ASL and anti-ASL advice were associated with higher reported anxiety about signing with one’s child; however, pro-ASL advice was associated with lower anxiety about signing with deaf adults, whereas anti-ASL advice was associated with higher anxiety about signing with deaf adults (𝛽 stats). Pro-ASL advice was also associated with a more positive attitude towards deaf individuals who sign, whereas parents who heard anti-ASL advice reported a more negative attitude towards sign users. Our model did not account for significant variance in parents' reported effort towards learning ASL (*p* \> .05).
+Desire to learn enough sign language for practical purposes (such as communicating with their child) was higher among parents who received pro-ASL advice (B stats) and lower among parents who received anti-ASL advice (B stats). Our model did not account for significant variance in parents' desire to become fluent in ASL (*p* \> .05). Parents who received pro-ASL advice (B stats) reported a more positive attitude to learning ASL, whereas anti-ASL advice was associated with a more negative attitude towards learning (B stats). Relative to neutral advice, both pro-ASL and anti-ASL advice were associated with higher reported anxiety about signing with one’s child; however, pro-ASL advice was associated with lower anxiety about signing with deaf adults, whereas anti-ASL advice was associated with higher anxiety about signing with deaf adults (B stats). Pro-ASL advice was also associated with a more positive attitude towards deaf individuals who sign, whereas parents who heard anti-ASL advice reported a more negative attitude towards sign users. Our model did not account for significant variance in parents' reported effort towards learning ASL (*p* \> .05).
 
 ```{r attitude-effects}
 
@@ -377,7 +708,7 @@ At the end of the advice survey, there was an optional open-ended prompt for par
 
 A prominent theme across responses was **exposure to conflicting advice** about communication approaches and intervention pathways. Parents described receiving inconsistent guidance from professionals, family members, and community sources, which often made decision-making feel uncertain and overwhelming.
 
-> \> "We received a lot of conflicting information of how to best support him. Thankfully we did a lot of our own research to reach our own conclusions." \>
+> "We received a lot of conflicting information of how to best support him. Thankfully we did a lot of our own research to reach our own conclusions." \>
 >
 > "Navigating the feedback around the role of sign and spoken language was one of the most fraught and difficult parts of our early days after [child]'s diagnosis. The conflicting opinions and lack of clear, high quality studies on the outcomes of each approach was frustrating." \>
 >
@@ -435,8 +766,6 @@ there's good evidence out there but parents are still getting really conflicting
 
 ## who gets advice
 
-[disproportionality in special ed]
-
 ## Debunking anti-ASL myths
 
 There's a concerning disconnect between clinicians' goals -- to provide caregivers with high-quality, evidence-based advice to help deaf children thrive -- and their impact -- which is that over xxx% of caregivers in our sample (of ASL learners, mind you!) received advice that does not align with the current state of the evidence. We now review the evidence surrounding each claim.
@@ -474,6 +803,8 @@ Parental goals/attitudes, such as wanting to be able to share language and cultu
 Parents place high value on advice from speech-language pathologists [@jones2024].
 
 ## Challenges and barriers for parents learning ASL
+
+That said, the effort taken to learn a sign language does not appear to be effort wasted. Hearing caregivers acquiring sign language overwhelmingly report that learning sign language is beneficial for their family [@lieberman2022]. Furthermore, children can learn sign language from non-fluent input [@singleton2004; @caselli2021], and as long as sign language input is provided early, children seem to have age-appropriate sign language vocabulary [@caselli2021].
 
 ## Limitations
 
