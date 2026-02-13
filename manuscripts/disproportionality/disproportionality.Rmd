@@ -74,6 +74,9 @@ source("wrangling/join_em_together.R")
 
 ```
 
+## possible journals
+bilingual research journal,  
+
 ```{r advice-likelihoods}
 
 plot_model(likelihood_by_type_race, type = "pred", terms = c("race", "advice_category")) +
@@ -90,4 +93,26 @@ plot_model(likelihood_by_type_education, type = "pred", terms = c("caregiver_edu
 
 ```
 
+## possible selves theory
+I could be ... in my future. How open-ended are the futures that children can imagine themselves to be in?
+Children get messages about possible future selves from society, educators, family, clinicians
+
+shunting children off so they're not on your caseload, in your classroom
+
+
 Hispanic or Latino caregivers were less likely to receive anti-ASL advice than caregivers who were not Hispanic or Latino (B = STATS). 
+
+## critical discourse analysis
+of the qualitative responses: what's said *and* what's not said
+
+## fugitive pedagogy
+[find the book]
+segregation created a space to learn different things / skills
+
+# how are deaf children like and not like hearing bilingual children?
+parents told / advised against using their home language
+deaf children don't get ELS funding
+
+# Discussion
+
+## Unintended Consequences

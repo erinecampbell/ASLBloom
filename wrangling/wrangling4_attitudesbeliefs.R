@@ -19,7 +19,7 @@ ABG <- read_csv("data/raw/responses_4AttitudesBeliefsGoals.csv") %>%
 attitudes_data <- bind_rows(
   # Child 1
   ABG %>% 
-    select(database_id, submit_date_utc, num_children,
+    select(database_id, submit_date_utc, network_id, num_children,
            child_age = child1_age, 
            child_name = child1_name,
            spoken_english_importance = spoken_english_2, 
@@ -44,7 +44,7 @@ attitudes_data <- bind_rows(
   
   # Child 2
   ABG %>% 
-    select(database_id, submit_date_utc, num_children,
+    select(database_id, submit_date_utc, network_id, num_children,
            child_age = child2_age, 
            child_name = child2_name,
            spoken_english_importance = spoken_english_10, 
@@ -69,7 +69,7 @@ attitudes_data <- bind_rows(
   
   # Child 3
   ABG %>% 
-    select(database_id, submit_date_utc, num_children,
+    select(database_id, submit_date_utc, network_id, num_children,
            child_age = child3_age, 
            child_name = child3_name,
            spoken_english_importance = spoken_english_18, 
@@ -94,7 +94,7 @@ attitudes_data <- bind_rows(
   
   # Child 4
   ABG %>% 
-    select(database_id, submit_date_utc, num_children,
+    select(database_id, submit_date_utc, network_id, num_children,
            child_age = child4_age, 
            child_name = child4_name,
            spoken_english_importance = spoken_english_26, 
@@ -119,7 +119,7 @@ attitudes_data <- bind_rows(
   
   # Child 5
   ABG %>% 
-    select(database_id, submit_date_utc, num_children,
+    select(database_id, submit_date_utc, network_id, num_children,
            child_age = child5_age, 
            child_name = child5_name,
            spoken_english_importance = spoken_english_34, 

@@ -13,6 +13,7 @@ process_child_data <- function(child_num) {
     child_df <- ProgramsServices_raw %>% 
       select(database_id,
              submit_date_utc,
+             network_id,
              child_name = child1_name,
              child_age = child1_age,
              deaf_mentor = deaf_mentor_2,
@@ -147,7 +148,9 @@ programs_services_data <- bind_rows(child_data_list)
 barriers_data <- ProgramsServices_raw %>%
   select(
     database_id,
+    network_id,
     submit_date_utc,
+    
     # Parent barriers
     not_enough_time = not_enough_time_62,
     too_expensive = too_expensive_63,

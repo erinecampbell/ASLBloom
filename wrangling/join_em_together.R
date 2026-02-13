@@ -8,6 +8,8 @@ advice_full <- read_csv("data/wrangled/advice_full.csv")
 advice_parentlevel <- read_csv("data/wrangled/advice_parentlevel.csv")
 language_access_data <- read_csv("data/wrangled/language_access_data.csv")
 attitudes_data <- read_csv("data/wrangled/responses_4AttitudesBeliefsGoals_wrangled.csv")
+programsservicesbarriers_data <- read_csv("data/wrangled/programsservicesbarriers_data.csv") %>%
+  select(-database_id)
 
 ASLBloom_advicelevel <- left_join(demographics_data, advice_full) %>%
   left_join(language_access_data, by = c("database_id", "child_number", "child_name")) %>%
@@ -28,9 +30,12 @@ ASLBloom_advicelevel <- left_join(demographics_data, advice_full) %>%
     )
   )
 
-ASLBloom_parentlevel <- left_join(demographics_data, advice_parentlevel) %>%
+ASLBloom_parentlevel <- left_join(demographics_data, advice_parentlevel, by =c("database_id")) %>%
   left_join(language_access_data, by = c("database_id", "child_number", "child_name")) %>%
-  left_join(attitudes_data, by="database_id") 
+  left_join(attitudes_data, by=c("database_id", "child_number", "child_name"))%>%
+  left_join(programsservicesbarriers_data, by=c("child_number", "child_name", "network_id"="network_id.x")) %>%
+  distinct(database_id, network_id, child_number, .keep_all = TRUE) 
+write_csv(ASLBloom_parentlevel, "data/wrangled/ASLBloom_parentlevel.csv")
 
 parent_cant_sign <- ASLBloom_advicelevel %>% 
   filter(advice_type == "You will not be able to learn sign language well enough to support your child in learning sign language")

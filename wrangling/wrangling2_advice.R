@@ -136,7 +136,9 @@ advice_full <- advice_received %>%
           `Speech-Language Pathologist`,
           `Early Interventionist`,
           `Friends/Family`),
-        ~ .x == "Yes"), na.rm = TRUE))
+        ~ .x == "Yes"), na.rm = TRUE)) %>%
+  left_join((AdviceFromProfessionals %>% select(database_id, is_there_anything_else_you_would_like_to_share_about_your_experiences)), by=c("database_id")) 
+  
 write_csv(advice_full, "data/wrangled/advice_full.csv")
 
 
