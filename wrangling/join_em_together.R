@@ -142,6 +142,9 @@ effect_attitudesigners <-lm(attitude_to_sign_users~ advice_received*advice_categ
            data = (ASLBloom_advicelevel ))  
 effect_effort <-lm(effort~ advice_received*advice_category,
            data = (ASLBloom_advicelevel ))  # did not account for significant variance in the amount of effort parents reported towards learning ASL
+## connect this to the SPECIFIC advice that they heard
+
+
 
 
 

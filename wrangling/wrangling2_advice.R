@@ -219,6 +219,7 @@ summary(source_to_belief_random)
 advice_parentlevel <- advice_full %>% 
   select(-belief_question, -belief_level, -number_sources, -advice_category,
          -Audiologist, -`Early Interventionist`, -`Friends/Family`, -`Pediatrician/Primary Care Physician`, -`Speech-Language Pathologist`, -Teacher) %>%
+  distinct(database_id, advice_type, .keep_all = TRUE) %>%
   pivot_wider(names_from = advice_type, 
               values_from = advice_received) %>%
   mutate(any_antiASL = as.factor(case_when(`Learning sign language can impede your child's spoken language development` == "received this advice" |

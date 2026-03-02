@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.4)  9 FEB 2026 18:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.4)  2 MAR 2026 15:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -699,104 +699,87 @@ Underfull \vbox (badness 2799) has occurred while \output is active []
 Underfull \vbox (badness 1642) has occurred while \output is active []
 
 [5]
-<ASLBloomMyths_files/figure-latex/advice-1.pdf, id=138, 722.7pt x 361.35pt>
+<ASLBloomMyths_files/figure-latex/advice-1.pdf, id=138, 939.51pt x 722.7pt>
 File: ASLBloomMyths_files/figure-latex/advice-1.pdf Graphic file (type pdf)
 <use ASLBloomMyths_files/figure-latex/advice-1.pdf>
 Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-1.pdf  used on input line 333.
-(pdftex.def)             Requested size: 722.69823pt x 361.34912pt.
+(pdftex.def)             Requested size: 939.5077pt x 722.69823pt.
 <ASLBloomMyths_files/figure-latex/from-whom-1.pdf, id=139, 578.16pt x 578.16pt>
 File: ASLBloomMyths_files/figure-latex/from-whom-1.pdf Graphic file (type pdf)
 <use ASLBloomMyths_files/figure-latex/from-whom-1.pdf>
 Package pdftex.def Info: ASLBloomMyths_files/figure-latex/from-whom-1.pdf  used on input line 339.
 (pdftex.def)             Requested size: 578.15858pt x 578.15858pt.
-
-LaTeX Warning: Reference `fig:advice-likelihoods' on page 6 undefined on input line 345.
-
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-1.pdf, id=140, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-1.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-1.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-1.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-2.pdf, id=141, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-2.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-2.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-2.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-3.pdf, id=142, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-3.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-3.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-3.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-4.pdf, id=143, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-4.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-4.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-4.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-5.pdf, id=144, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-5.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-5.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-5.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-6.pdf, id=145, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-6.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-6.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-6.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<ASLBloomMyths_files/figure-latex/advice-likelihoods-7.pdf, id=146, 469.755pt x 325.215pt>
-File: ASLBloomMyths_files/figure-latex/advice-likelihoods-7.pdf Graphic file (type pdf)
-<use ASLBloomMyths_files/figure-latex/advice-likelihoods-7.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/advice-likelihoods-7.pdf  used on input line 347.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-
-Overfull \hbox (28.90814pt too wide) in paragraph at lines 347--348
-[][]
- []
-
-[6]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[7 <./ASLBloomMyths_files/figure-latex/advice-1.pdf> <./ASLBloomMyths_files/figure-latex/advice-likelihoods-1.pdf>] [8 <./ASLBloomMyths_files/figure-latex/from-whom-1.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[9 <./ASLBloomMyths_files/figure-latex/advice-likelihoods-2.pdf> <./ASLBloomMyths_files/figure-latex/advice-likelihoods-3.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-[10 <./ASLBloomMyths_files/figure-latex/advice-likelihoods-4.pdf> <./ASLBloomMyths_files/figure-latex/advice-likelihoods-5.pdf>]
-<ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf, id=210, 361.35pt x 650.43pt>
+<ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf, id=141, 361.35pt x 650.43pt>
 File: ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf Graphic file (type pdf)
 <use ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf  used on input line 351.
+Package pdftex.def Info: ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf  used on input line 349.
 (pdftex.def)             Requested size: 361.34912pt x 650.4284pt.
 
-LaTeX Warning: Float too large for page by 27.24701pt on input line 353.
+LaTeX Warning: Float too large for page by 27.24701pt on input line 351.
 
-<ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf, id=211, 578.16pt x 325.215pt>
+<ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf, id=142, 361.35pt x 325.215pt>
 File: ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf Graphic file (type pdf)
 <use ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf>
-Package pdftex.def Info: ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf  used on input line 357.
-(pdftex.def)             Requested size: 578.15858pt x 325.2142pt.
+Package pdftex.def Info: ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf  used on input line 355.
+(pdftex.def)             Requested size: 361.34912pt x 325.2142pt.
+<ASLBloomMyths_files/figure-latex/diagnosis-plots-1.pdf, id=143, 578.16pt x 361.35pt>
+File: ASLBloomMyths_files/figure-latex/diagnosis-plots-1.pdf Graphic file (type pdf)
+<use ASLBloomMyths_files/figure-latex/diagnosis-plots-1.pdf>
+Package pdftex.def Info: ASLBloomMyths_files/figure-latex/diagnosis-plots-1.pdf  used on input line 361.
+(pdftex.def)             Requested size: 578.15858pt x 361.34912pt.
+[6]
+Underfull \vbox (badness 3078) has occurred while \output is active []
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[7 <./ASLBloomMyths_files/figure-latex/advice-1.pdf>] [8 <./ASLBloomMyths_files/figure-latex/from-whom-1.pdf>] [9 <./ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf>] [10 <./ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf>]
+<ASLBloomMyths_files/figure-latex/myths-and-asl-timing-1.pdf, id=202, 469.755pt x 505.89pt>
+File: ASLBloomMyths_files/figure-latex/myths-and-asl-timing-1.pdf Graphic file (type pdf)
+<use ASLBloomMyths_files/figure-latex/myths-and-asl-timing-1.pdf>
+Package pdftex.def Info: ASLBloomMyths_files/figure-latex/myths-and-asl-timing-1.pdf  used on input line 379.
+(pdftex.def)             Requested size: 469.75386pt x 505.88875pt.
+[11 <./ASLBloomMyths_files/figure-latex/diagnosis-plots-1.pdf>] [12 <./ASLBloomMyths_files/figure-latex/myths-and-asl-timing-1.pdf>] [13] [14]
 
-[11 <./ASLBloomMyths_files/figure-latex/advice-likelihoods-6.pdf> <./ASLBloomMyths_files/figure-latex/advice-likelihoods-7.pdf>] [12 <./ASLBloomMyths_files/figure-latex/hearing-likelihood-graphs-1.pdf>] [13 <./ASLBloomMyths_files/figure-latex/device-likelihood-graphs-1.pdf>] [14] [15]
+LaTeX Warning: Citation `ref-ncham2021' on page 15 undefined on input line 467.
 
-LaTeX Warning: Citation `ref-ncham2021' on page 16 undefined on input line 445.
+[15]
+
+LaTeX Warning: Citation `ref-pontecorvo2024' on page 16 undefined on input line 497.
+
+
+LaTeX Warning: Citation `ref-oyseman2021' on page 16 undefined on input line 497.
+
+
+LaTeX Warning: Citation `ref-berger2024' on page 16 undefined on input line 497.
+
+
+LaTeX Warning: Citation `ref-pontecorvo2024' on page 16 undefined on input line 497.
+
+
+LaTeX Warning: Citation `ref-oyseman2021' on page 16 undefined on input line 497.
+
+
+LaTeX Warning: Citation `ref-pontecorvo2024' on page 16 undefined on input line 497.
+
+
+LaTeX Warning: Citation `ref-finton2024' on page 16 undefined on input line 497.
 
 [16]
 
-LaTeX Warning: Citation `ref-finton2024' on page 17 undefined on input line 467.
+LaTeX Warning: Citation `ref-hamilton2020' on page 17 undefined on input line 517.
+
+
+LaTeX Warning: Citation `ref-chenpichler2021' on page 17 undefined on input line 517.
 
 [17]
 
-LaTeX Warning: Citation `ref-ncham2021' on page 18 undefined on input line 479.
+LaTeX Warning: Citation `ref-ncham2021' on page 18 undefined on input line 523.
 
-[18] [19]
+[18]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[20]
+[19]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[21] [22] (./ASLBloomMyths.aux)
+[20] [21] (./ASLBloomMyths.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
@@ -806,18 +789,18 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 16577 strings out of 469514
- 273318 string characters out of 5468379
- 716209 words of memory out of 5000000
- 44861 multiletter control sequences out of 15000+600000
+ 16556 strings out of 469514
+ 271171 string characters out of 5468379
+ 716712 words of memory out of 5000000
+ 44835 multiletter control sequences out of 15000+600000
  725398 words of font info for 125 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  83i,11n,93p,3196b,612s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></Users/erinecampbell/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss8.pfb>
-Output written on ASLBloomMyths.pdf (22 pages, 420102 bytes).
+Output written on ASLBloomMyths.pdf (21 pages, 409388 bytes).
 PDF statistics:
- 502 PDF objects out of 1000 (max. 8388607)
- 433 compressed objects within 5 object streams
- 82 named destinations out of 1000 (max. 500000)
- 216 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 489 PDF objects out of 1000 (max. 8388607)
+ 431 compressed objects within 5 object streams
+ 87 named destinations out of 1000 (max. 500000)
+ 223 words of extra memory for PDF output out of 10000 (max. 10000000)
 
