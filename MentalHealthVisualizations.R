@@ -1,18 +1,36 @@
 library(tidyverse)
 library(patchwork)
 library(cowplot)
+library(viridis)
 
+# Read only the data you need
 attitudes_data <- read_csv("data/wrangled/responses_4AttitudesBeliefsGoals_wrangled.csv")
 demographics_data <- read_csv("data/wrangled/demographics_data.csv")
 
-attitude_data <- ASLBloom_combined %>%
-  filter(!is.na(mental_health)) %>%
-  select(network_id, mental_health,
-         # All 10 attitude measures
-         attitude_to_sign_users, attitude_sign_learn, effort,
+# Deduplicate attitudes to one row per parent (most recent submission)
+attitudes_deduped <- attitudes_data %>%
+  group_by(network_id) %>%
+  arrange(desc(submit_date_utc)) %>%
+  slice(1) %>%
+  ungroup() %>%
+  select(network_id, attitude_to_sign_users, attitude_sign_learn, effort,
          desire_fluent, desire_practical, anxiety_sign_child, anxiety_sign_adults,
-         believe_spoken, believe_fallback, believe_regardless_spoken_proficient) %>%
-  distinct() %>%
+         believe_spoken, believe_fallback, believe_regardless_spoken_proficient)
+
+# Join with demographics to get mental health
+analysis_clean <- demographics_data %>%
+  select(network_id, mental_health) %>%
+  distinct() %>%  # One row per parent for mental health
+  inner_join(attitudes_deduped, by = "network_id") %>%
+  filter(!is.na(mental_health)) %>%
+  mutate(
+    mental_health = factor(mental_health, 
+                           levels = c(0, 1),
+                           labels = c("No", "Yes"))
+  )
+
+# Create attitude_data for plotting
+attitude_data <- analysis_clean %>%
   pivot_longer(
     cols = -c(network_id, mental_health),
     names_to = "question",
@@ -20,21 +38,19 @@ attitude_data <- ASLBloom_combined %>%
   ) %>%
   filter(!is.na(score)) %>%
   mutate(
-    # Create clean labels
     question_label = case_when(
-      question == "attitude_to_sign_users" ~ "Attitude to\nSign Users",
-      question == "attitude_sign_learn" ~ "Attitude to\nLearning Sign",
-      question == "effort" ~ "Effort\nLearning Sign",
-      question == "desire_fluent" ~ "Desire to\nbe Fluent",
-      question == "desire_practical" ~ "Desire for\nPractical Sign",
-      question == "anxiety_sign_child" ~ "Anxiety Signing\nwith Child",
-      question == "anxiety_sign_adults" ~ "Anxiety Signing\nwith Adults",
-      question == "believe_spoken" ~ "Believe Should\nLearn Spoken",
-      question == "believe_fallback" ~ "Believe Sign\nis Fallback",
-      question == "believe_regardless_spoken_proficient" ~ "Believe Sign\nRegardless",
+      question == "attitude_to_sign_users" ~ "Attitude to Sign Users",
+      question == "attitude_sign_learn" ~ "Attitude to Learning Sign",
+      question == "effort" ~ "Effort Learning Sign",
+      question == "desire_fluent" ~ "Desire to be Fluent",
+      question == "desire_practical" ~ "Desire for Practical Sign",
+      question == "anxiety_sign_child" ~ "Anxiety Signing with Child",
+      question == "anxiety_sign_adults" ~ "Anxiety Signing with Adults",
+      question == "believe_spoken" ~ "Believe Should Learn Spoken",
+      question == "believe_fallback" ~ "Believe Sign is Fallback",
+      question == "believe_regardless_spoken_proficient" ~ "Believe Sign Regardless",
       TRUE ~ question
     ),
-    # Assign to groups
     group = case_when(
       question %in% c("attitude_to_sign_users", "attitude_sign_learn", "effort") ~ 
         "Social Connection & Identity",
@@ -48,6 +64,10 @@ attitude_data <- ASLBloom_combined %>%
                                      "Confidence & Fluency Goals", 
                                      "Beliefs About Communication"))
   )
+
+# Check your counts
+print(paste("Unique parents:", n_distinct(attitude_data$network_id)))
+print(paste("Total responses:", nrow(attitude_data)))
 
 # Function to create a single box plot
 create_single_boxplot <- function(data, question_name) {
@@ -110,7 +130,7 @@ social_plots <- (p1 | p2 | p3) +
       plot.title = element_text(hjust = 0.5, face = "bold", size = 10, color = "#2E4057")
     )
   )
-
+print(social_plots)
 # Create Confidence group (4 plots) - using wrap_plots to handle multiple plots
 confidence_plots <- wrap_plots(p4, p5, p6, p7, nrow = 1) +
   plot_annotation(
@@ -517,41 +537,42 @@ if(nrow(asl_data) > 0) {
 }
 
 #===============================================================================
-# VISUALIZATION 7: ALL ATTITUDES (Faceted) - FIXED ERROR
+# VISUALIZATION 7: ALL ATTITUDES (Faceted) - ORGANIZED BY GROUPINGS
 #===============================================================================
 
-cat("\n--- DISPLAYING VISUALIZATION 7: All Parent Attitudes ---\n")
+cat("\n--- DISPLAYING VISUALIZATION 7: All Parent Attitudes by Group ---\n")
 
-# Select attitude variables that actually exist and have data
-attitude_vars <- c(
+# Define the three groups
+social_vars <- c("attitude_to_sign_users", "attitude_sign_learn", "effort")
+confidence_vars <- c("desire_fluent", "desire_practical", "anxiety_sign_child", "anxiety_sign_adults")
+beliefs_vars <- c("believe_spoken", "believe_fallback", "believe_regardless_spoken_proficient")
+
+# Labels for all attitude variables
+attitude_labels <- c(
   "attitude_to_sign_users" = "Attitude to Sign Users",
   "attitude_sign_learn" = "Attitude to Learning Sign",
+  "effort" = "Effort Learning Sign",
   "desire_fluent" = "Desire to be Fluent",
   "desire_practical" = "Desire for Practical Sign",
   "anxiety_sign_child" = "Anxiety Signing with Child",
   "anxiety_sign_adults" = "Anxiety Signing with Adults",
-  "effort" = "Effort Learning Sign",
   "believe_spoken" = "Believe Should Learn Spoken",
   "believe_fallback" = "Believe Sign is Fallback",
   "believe_regardless_spoken_proficient" = "Believe Sign Regardless"
 )
 
-# Check which variables have data
-valid_vars <- c()
-for(var in names(attitude_vars)) {
-  if(var %in% names(analysis_clean) && sum(!is.na(analysis_clean[[var]])) > 0) {
-    valid_vars <- c(valid_vars, var)
-  }
-}
-
-cat("Valid attitude variables with data:", paste(valid_vars, collapse = ", "), "\n")
-
-if(length(valid_vars) > 0) {
-  # Filter to only valid variables
-  valid_attitude_vars <- attitude_vars[names(attitude_vars) %in% valid_vars]
+# Function to create faceted plot for a group
+create_group_facet <- function(data, vars, group_title, ncol = 2) {
+  # Filter to only valid variables in this group
+  valid_group_vars <- vars[vars %in% names(data)]
   
-  attitudes_long <- analysis_clean %>%
-    select(mental_health, all_of(valid_vars)) %>%
+  if(length(valid_group_vars) == 0) {
+    return(NULL)
+  }
+  
+  # Prepare data
+  plot_data <- data %>%
+    select(mental_health, all_of(valid_group_vars)) %>%
     pivot_longer(
       cols = -mental_health,
       names_to = "variable",
@@ -559,33 +580,47 @@ if(length(valid_vars) > 0) {
     ) %>%
     filter(!is.na(rating)) %>%
     mutate(
-      attitude_label = factor(valid_attitude_vars[variable], 
-                              levels = valid_attitude_vars)
+      attitude_label = factor(attitude_labels[variable], 
+                              levels = attitude_labels[valid_group_vars])
     )
   
-  if(nrow(attitudes_long) > 0 && length(unique(attitudes_long$attitude_label)) > 0) {
-    p7 <- ggplot(attitudes_long, aes(x = mental_health, y = rating, fill = mental_health)) +
-      geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-      geom_jitter(width = 0.1, alpha = 0.2, size = 1) +
-      facet_wrap(~ attitude_label, ncol = 2, scales = "free_y") +
-      scale_fill_manual(values = c("No" = "#3366CC", "Yes" = "#DC143C")) +
-      labs(title = "Parent Attitudes by Mental Health Status",
-           subtitle = paste("All attitude measures (1-10 scale) | n =", nrow(analysis_clean), "children"),
-           x = "Mental Health Diagnosis", y = "Rating (1-10)") +
-      theme_minimal(base_size = 12) +
-      theme(
-        legend.position = "bottom",
-        plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
-        plot.subtitle = element_text(hjust = 0.5, size = 12),
-        axis.text.x = element_text(angle = 45, hjust = 1),
-        strip.text = element_text(size = 10, face = "bold")
-      )
-    print(p7)
-  }
+  # Create plot
+  p <- ggplot(plot_data, aes(x = mental_health, y = rating, fill = mental_health)) +
+    geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+    geom_jitter(width = 0.1, alpha = 0.2, size = 1) +
+    facet_wrap(~ attitude_label, ncol = ncol) +
+    scale_fill_manual(values = c("No" = "#2E86AB", "Yes" = "#A23B72")) +
+    labs(
+      title = group_title,
+      x = "Mental Health Diagnosis", 
+      y = "Rating (1-10)",
+      fill = "Mental Health Diagnosis"
+    ) +
+    theme_minimal(base_size = 12) +
+    theme(
+      legend.position = "bottom",
+      plot.title = element_text(hjust = 0.5, face = "bold", size = 14, color = "#2E4057"),
+      axis.text.x = element_text(angle = 45, hjust = 1),
+      strip.text = element_text(size = 10, face = "bold"),
+      plot.margin = margin(10, 10, 10, 10)
+    ) +
+    scale_y_continuous(limits = c(0, 10), breaks = c(0, 2, 4, 6, 8, 10))
+  
+  return(p)
 }
 
+# Create plots for each group
+p_social_facet <- create_group_facet(analysis_clean, social_vars, "Social Connection & Identity", ncol = 2)
+p_confidence_facet <- create_group_facet(analysis_clean, confidence_vars, "Confidence & Fluency Goals", ncol = 2)
+p_beliefs_facet <- create_group_facet(analysis_clean, beliefs_vars, "Beliefs About Communication", ncol = 2)
+
+# Print each group
+if(!is.null(p_social_facet)) print(p_social_facet)
+if(!is.null(p_confidence_facet)) print(p_confidence_facet)
+if(!is.null(p_beliefs_facet)) print(p_beliefs_facet)
+
 #===============================================================================
-# VISUALIZATION 8: LANGUAGE PRIORITIES (Faceted) - FIXED ERROR
+# VISUALIZATION 8: LANGUAGE PRIORITIES (Faceted) - KEPT SEPARATE
 #===============================================================================
 
 cat("\n--- DISPLAYING VISUALIZATION 8: Language Priorities ---\n")
@@ -597,7 +632,6 @@ priority_vars <- c(
   "asl_importance" = "ASL"
 )
 
-# Check which priority variables have data
 valid_priority_vars <- c()
 for(var in names(priority_vars)) {
   if(var %in% names(analysis_clean) && sum(!is.na(analysis_clean[[var]])) > 0) {
@@ -608,7 +642,6 @@ for(var in names(priority_vars)) {
 cat("Valid priority variables with data:", paste(valid_priority_vars, collapse = ", "), "\n")
 
 if(length(valid_priority_vars) > 0) {
-  # Filter to only valid variables
   valid_priority_labels <- priority_vars[names(priority_vars) %in% valid_priority_vars]
   
   priorities_long <- analysis_clean %>%
@@ -629,11 +662,12 @@ if(length(valid_priority_vars) > 0) {
       geom_boxplot(alpha = 0.7, outlier.shape = NA) +
       geom_jitter(width = 0.1, alpha = 0.3, size = 2) +
       facet_wrap(~ priority_label, ncol = 2) +
-      scale_fill_manual(values = c("No" = "#3366CC", "Yes" = "#DC143C")) +
+      scale_fill_manual(values = c("No" = "#2E86AB", "Yes" = "#A23B72")) +
       scale_y_continuous(breaks = 1:5, limits = c(0.5, 5.5)) +
       labs(title = "Parent Language Priorities by Mental Health Status",
-           subtitle = "Importance ratings (1-5 scale: 1=Highly Important NOT, 5=Highly Important)",
-           x = "Mental Health Diagnosis", y = "Importance Rating (1-5)") +
+           subtitle = "Importance ratings (1-5 scale: 1=Not Important, 5=Highly Important)",
+           x = "Mental Health Diagnosis", y = "Importance Rating (1-5)",
+           fill = "Mental Health Diagnosis") +
       theme_minimal(base_size = 12) +
       theme(
         legend.position = "bottom",
@@ -681,16 +715,3 @@ cat("\n", strrep("=", 80), "\n", sep="")
 cat("VISUALIZATION COMPLETE\n")
 cat("All plots should now display with correct counts\n")
 cat(strrep("=", 80), "\n", sep="")
-
-
-
-###
-library(tidyverse)
-library(ggplot2)
-library(corrplot)
-library(viridis)
-
-programsservicesbarriers_data <- read_csv("data/wrangled/programsservicesbarriers_data.csv")
-demographics_data <- read_csv("data/wrangled/demographics_data.csv")
-languageaccess_dataset <- read_csv("data/wrangled/language_access_data.csv")
-###

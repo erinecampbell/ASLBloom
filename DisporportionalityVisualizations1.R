@@ -36,7 +36,9 @@ demographics_selected <- demographics_data %>%
     autism,
     blind_low_vision,
     mental_health,
-    has_other_diagnosis
+    has_other_diagnosis,
+    race,
+    ethnicity
   ) %>%
   group_by(network_id) %>%
   slice(1) %>%
@@ -54,7 +56,8 @@ programs_selected <- programsservicesbarriers_data %>%
     `Resources_don't_fit`,
     resources_unwanted_teaching_content,
     lack_of_childcare,
-    learn_relevant_content
+    learn_relevant_content,
+    peers_hearing_status
   ) %>%
   group_by(network_id) %>%
   slice(1) %>%
@@ -65,13 +68,6 @@ programs_selected <- programsservicesbarriers_data %>%
 access_combined <- language_access_selected %>%
   inner_join(demographics_selected, by = "network_id") %>%
   inner_join(programs_selected, by = "network_id")
-
-cat("\n\n=== JOIN RESULTS ===\n")
-cat(paste("Original languageaccess_dataset rows:", nrow(languageaccess_dataset), "\n"))
-cat(paste("Language_access_selected rows (unique network_ids):", nrow(language_access_selected), "\n"))
-cat(paste("Demographics_selected rows (unique network_ids):", nrow(demographics_selected), "\n"))
-cat(paste("Programs_selected rows (unique network_ids):", nrow(programs_selected), "\n"))
-cat(paste("Final combined rows (inner join):", nrow(access_combined), "\n"))
 
 # 4. Clean variables
 access_clean <- access_combined %>%
@@ -124,7 +120,190 @@ access_clean <- access_combined %>%
     hearing_in_noisy_environments = as.numeric(hearing_in_noisy_environments),
     hearing_in_1on1_conversations = as.numeric(hearing_in_1on1_conversations)
   )
+# 5 Race/Ethnicity by Hearing Status
+# Prepare race and peers data
+race_peers_data <- access_clean %>%
+  select(network_id, race, ethnicity, peers_hearing_status) %>%
+  # Clean race categories
+  mutate(
+    race_clean = case_when(
+      race == "White" ~ "White",
+      race == "Black or African American" ~ "Black",
+      race == "Multiracial" ~ "Multiracial",
+      race == "Asian or Pacific Islander" ~ "Asian/Pacific Islander",
+      race == "Native American, American Indian, or Alaska Native" ~ "Native American",
+      is.na(race) | race == "Unknown" ~ "Not Reported",
+      TRUE ~ "Other"
+    ),
+    ethnicity_clean = case_when(
+      ethnicity == "Hispanic or Latino" ~ "Hispanic/Latino",
+      ethnicity == "Not Hispanic or Latino" ~ "Not Hispanic/Latino",
+      TRUE ~ "Not Reported"
+    ),
+    peers_hearing_clean = case_when(
+      peers_hearing_status %in% c("Majority hearing") ~ "Majority hearing",
+      peers_hearing_status %in% c("Majority deaf") ~ "Majority deaf",
+      peers_hearing_status %in% c("Evenly mixed deaf / hearing") ~ "Evenly mixed deaf / hearing",
+      TRUE ~ "Other"
+    )
+  ) %>%
+  filter(peers_hearing_clean != "Other",
+         race_clean != "Not Reported",
+         race_clean != "Other",
+         ethnicity_clean != "Not Reported")
 
+# Calculate percentages for RACE by peers' hearing status
+race_summary <- race_peers_data %>%
+  group_by(race_clean, peers_hearing_clean) %>%
+  summarise(count = n(), .groups = 'drop') %>%
+  group_by(race_clean) %>%
+  mutate(
+    total = sum(count),
+    percentage = count / total * 100,
+    label = paste0(count)  # Labels show count only
+  ) %>%
+  ungroup()
+
+# Order races by total count
+race_order <- race_summary %>%
+  group_by(race_clean) %>%
+  summarise(total = sum(count)) %>%
+  arrange(desc(total)) %>%
+  pull(race_clean)
+
+race_summary$race_clean <- factor(race_summary$race_clean, levels = race_order)
+
+# Order peers hearing status
+peers_order <- c("Majority hearing", "Evenly mixed deaf / hearing", "Majority deaf", "Not Reported")
+race_summary$peers_hearing_clean <- factor(race_summary$peers_hearing_clean, levels = peers_order)
+
+# Create RACE stacked bar plot
+ggplot(race_summary, aes(x = race_clean, y = percentage, fill = peers_hearing_clean)) +
+  geom_col(position = "stack", width = 0.7, color = "white", size = 0.3) +
+  geom_text(aes(label = label, group = peers_hearing_clean),
+            position = position_stack(vjust = 0.5),
+            size = 4,
+            color = "black",
+            fontface = "bold") +
+  scale_fill_manual(values = c(
+    "Majority hearing" = "#2c7fb8",
+    "Evenly mixed deaf / hearing" = "#7fcdbb",
+    "Majority deaf" = "#edf8b1",
+    "Not Reported" = "#c7e9c0"
+  ), name = "Peers' Hearing Status") +
+  labs(
+    title = "Race by Peers' Hearing Status",
+    x = "Race",
+    y = "Percentage (%)"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 11),
+    axis.title = element_text(size = 12),
+    plot.title = element_text(size = 14, face = "bold"),
+    plot.subtitle = element_text(size = 10, color = "gray50"),
+    legend.position = "bottom",
+    legend.title = element_text(size = 10),
+    legend.text = element_text(size = 9),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank()
+  ) +
+  scale_y_continuous(labels = scales::percent_format(scale = 1), 
+                     breaks = seq(0, 100, by = 20),
+                     expand = expansion(mult = c(0, 0.05)))
+
+# Also create ETHNICITY stacked bar plot
+ethnicity_summary <- race_peers_data %>%
+  filter(ethnicity_clean != "Not Reported") %>%
+  group_by(ethnicity_clean, peers_hearing_clean) %>%
+  summarise(count = n(), .groups = 'drop') %>%
+  group_by(ethnicity_clean) %>%
+  mutate(
+    total = sum(count),
+    percentage = count / total * 100,
+    label = paste0(count)
+  ) %>%
+  ungroup()
+
+# Order ethnicities
+ethnicity_order <- ethnicity_summary %>%
+  group_by(ethnicity_clean) %>%
+  summarise(total = sum(count)) %>%
+  arrange(desc(total)) %>%
+  pull(ethnicity_clean)
+
+ethnicity_summary$ethnicity_clean <- factor(ethnicity_summary$ethnicity_clean, levels = ethnicity_order)
+ethnicity_summary$peers_hearing_clean <- factor(ethnicity_summary$peers_hearing_clean, levels = peers_order)
+
+# Create ETHNICITY stacked bar plot
+ggplot(ethnicity_summary, aes(x = ethnicity_clean, y = percentage, fill = peers_hearing_clean)) +
+  geom_col(position = "stack", width = 0.7, color = "white", size = 0.3) +
+  geom_text(aes(label = label, group = peers_hearing_clean),
+            position = position_stack(vjust = 0.5),
+            size = 4,
+            color = "black",
+            fontface = "bold") +
+  scale_fill_manual(values = c(
+    "Majority hearing" = "#2c7fb8",
+    "Evenly mixed deaf / hearing" = "#7fcdbb",
+    "Majority deaf" = "#edf8b1",
+    "Not Reported" = "#c7e9c0"
+  ), name = "Peers' Hearing Status") +
+  labs(
+    title = "Ethnicity by Peers' Hearing Status",
+    subtitle = "Each bar sums to 100% | Labels show count",
+    x = "Ethnicity",
+    y = "Percentage (%)"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 11),
+    axis.title = element_text(size = 12),
+    plot.title = element_text(size = 14, face = "bold"),
+    plot.subtitle = element_text(size = 10, color = "gray50"),
+    legend.position = "bottom",
+    legend.title = element_text(size = 10),
+    legend.text = element_text(size = 9),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank()
+  ) +
+  scale_y_continuous(labels = scales::percent_format(scale = 1), 
+                     breaks = seq(0, 100, by = 20),
+                     expand = expansion(mult = c(0, 0.05)))
+
+# Optional: Pause to view plots before continuing
+readline(prompt = "\nPress [Enter] to see next plot...")
+
+# 6. BARRIERS PLOT
+# Create barriers dataframe
+barrier_names <- c(
+  "Not Enough Time",
+  "Too Expensive",
+  "Can't Find Resources",
+  "Resources Far Away",
+  "Unwanted Teaching Content",
+  "Lack of Childcare"
+)
+barriers_df <- data.frame(
+  barrier = barrier_names,
+  percent = c(
+    mean(access_clean$not_enough_time == "Yes", na.rm = TRUE) * 100,
+    mean(access_clean$too_expensive == "Yes", na.rm = TRUE) * 100,
+    mean(access_clean$can_t_find_classes_resources == "Yes", na.rm = TRUE) * 100,
+    mean(access_clean$Resources_far_away == "Yes", na.rm = TRUE) * 100,
+    mean(access_clean$resources_unwanted_teaching_content == "Yes", na.rm = TRUE) * 100,
+    mean(access_clean$lack_of_childcare == "Yes", na.rm = TRUE) * 100
+  )
+)
+barriers_df <- barriers_df[order(barriers_df$percent), ]
+# Plot
+ggplot(barriers_df, aes(x = reorder(barrier, percent), y = percent)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(title = "Prevalence of Reported Barriers",
+       x = "Barrier Type",
+       y = "Percentage Reporting Barrier") +
+  theme_minimal()
 # 6. BARRIERS PLOT
 # Create barriers dataframe
 barrier_names <- c(
@@ -229,9 +408,53 @@ if(nrow(resources_hearing) > 0) {
 } else {
   cat("\nNo data for Resources by Hearing plot\n")
 }
+# 7.2.5 Hearing Ability - Comparing Hearing Aids vs Cochlear Implants
+# Boxplot: Do hearing aid users and CI users have different hearing levels?
+device_hearing <- access_clean %>%
+  filter(!is.na(hearingaids_yn) | !is.na(cochlearimplants_yn)) %>%
+  mutate(
+    device_type = case_when(
+      hearingaids_yn == "Yes" & cochlearimplants_yn == "Yes" ~ "Both HA and CI",
+      hearingaids_yn == "Yes" & cochlearimplants_yn != "Yes" ~ "Hearing Aids Only",
+      hearingaids_yn != "Yes" & cochlearimplants_yn == "Yes" ~ "Cochlear Implants Only",
+      hearingaids_yn == "No" & cochlearimplants_yn == "No" ~ "No Devices",
+      TRUE ~ NA_character_
+    )
+  ) %>%
+  filter(!is.na(device_type)) %>%
+  select(device_type,
+         hearing_in_noisy_environments,
+         hearing_in_1on1_conversations,
+         parent_learning_age_approx) %>%
+  pivot_longer(cols = c(hearing_in_noisy_environments, hearing_in_1on1_conversations, parent_learning_age_approx),
+               names_to = "measure",
+               values_to = "value") %>%
+  mutate(measure = case_when(
+    measure == "hearing_in_noisy_environments" ~ "Hearing in Noisy Environments (0-10)",
+    measure == "hearing_in_1on1_conversations" ~ "Hearing in 1-on-1 (0-10)",
+    measure == "parent_learning_age_approx" ~ "Parent Learning Age (years)"
+  )) %>%
+  filter(!is.na(device_type), !is.na(value))
+device_hearing$device_type <- factor(device_hearing$device_type,
+                                     levels = c("No Devices", "Hearing Aids Only", 
+                                                "Cochlear Implants Only", "Both HA and CI"))
 
-readline(prompt = "\nPress [Enter] to see next plot...")
-
+if(nrow(device_hearing) > 0) {
+  ggplot(device_hearing, aes(x = device_type, y = value, fill = device_type)) +
+    geom_violin(alpha = 0.5, width = 0.8) +
+    geom_boxplot(alpha = 0.7, width = 0.2, color = "black") +
+    facet_wrap(~measure, scales = "free_y") +
+    scale_fill_viridis(discrete = TRUE) +
+    labs(title = "Distribution of Hearing & Learning Measures by Device Type",
+         subtitle = "Comparing hearing abilities and learning age across device users",
+         x = "Device Type",
+         y = "Value") +
+    theme_minimal() +
+    theme(legend.position = "none",
+          axis.text.x = element_text(angle = 45, hjust = 1))
+} else {
+  cat("\nNo data for Device by Hearing plot\n")
+}
 # 7.3 Diagnosis effects
 # Do families with more diagnoses report more resource-finding difficulties?
 resources_diagnosis <- access_clean %>%
